@@ -124,6 +124,34 @@ final class AI_Lang
             return;
         }
 
+        // Send the cookie at most once per response. Several code paths may ask for it
+        // (URL sync, served-language sync, switch_lang); duplicates only add noise.
+        static $sentLang = null;
+        if ($sentLang === $lang) {
+            $_COOKIE['ai_translate_lang'] = $lang;
+            return;
+        }
+        if ($sentLang !== null) {
+            // A different value was already queued: drop it so only the latest remains.
+            $kept = [];
+            foreach (headers_list() as $h) {
+                if (stripos($h, 'Set-Cookie: ai_translate_lang=') !== 0) {
+                    $kept[] = $h;
+                }
+            }
+            $cookies = [];
+            foreach ($kept as $h) {
+                if (stripos($h, 'Set-Cookie:') === 0) {
+                    $cookies[] = $h;
+                }
+            }
+            header_remove('Set-Cookie');
+            foreach ($cookies as $h) {
+                header($h, false);
+            }
+        }
+        $sentLang = $lang;
+
         $secure = is_ssl();
         $expire = time() + 30 * DAY_IN_SECONDS;
         
