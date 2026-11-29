@@ -124,29 +124,7 @@ add_action('template_redirect', function () {
     $reqPath = ai_translate_request_path();
     $defaultLang = \AITranslate\AI_Lang::default();
     
-    // CRITICAL: If we're on /{default}/ and cookie doesn't match, render page FIRST
-    // This prevents redirect before cookie is set
     $langFromUrl = ai_translate_lang_in_path($reqPath);
-    if ($langFromUrl !== null) {
-        if ($defaultLang && ai_translate_same_lang($langFromUrl, (string) $defaultLang)) {
-            $cookieLang = isset($_COOKIE['ai_translate_lang']) ? strtolower(sanitize_key((string) $_COOKIE['ai_translate_lang'])) : '';
-            // If cookie doesn't match, set language and render page (don't redirect yet)
-            if ($cookieLang !== '' && !ai_translate_same_lang($cookieLang, (string) $defaultLang)) {
-                \AITranslate\AI_Lang::set_cookie((string) $defaultLang);
-                \AITranslate\AI_Lang::set_current((string) $defaultLang);
-                // Add JavaScript redirect to site root after page renders
-                add_action('wp_footer', function() {
-                    echo '<script>window.location.replace(' . wp_json_encode(home_url('/')) . ');</script>';
-                }, 999);
-                // Continue to render page - Rule 3 below will be skipped
-                // Set final language and start OB
-                \AITranslate\AI_Lang::set_current((string) $defaultLang);
-                ai_translate_use_locale_of((string) $defaultLang);
-                \AITranslate\AI_OB::instance()->start();
-                return; // Stop here - don't execute Rule 3 redirect
-            }
-        }
-    }
 
     if ($langFromUrl !== null) {
         // SECURITY: Prevent unauthorized translation and DoS by refusing languages that are neither
