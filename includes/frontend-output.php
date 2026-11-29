@@ -213,7 +213,12 @@ add_action('template_redirect', function () {
     // and could bounce against WooCommerce/CPT canonical redirects.)
     if ($langFromUrl !== null && $defaultLang && strtolower($langFromUrl) === strtolower((string) $defaultLang)) {
         if ($reqPath !== '/') {
-            \AITranslate\AI_Lang::set_cookie((string) $defaultLang);
+            // Only write the cookie on the redirect when a different preference exists (it must be
+            // overridden before the next request). With no cookie the redirect target sets it itself,
+            // so setting it here as well would send the same cookie twice in one redirect chain.
+            if ($cookieLang !== '' && !ai_translate_same_lang($cookieLang, (string) $defaultLang)) {
+                \AITranslate\AI_Lang::set_cookie((string) $defaultLang);
+            }
             \AITranslate\AI_Lang::set_current((string) $defaultLang);
             nocache_headers();
             wp_safe_redirect(home_url(ai_translate_strip_lang_prefix($reqPath, $langFromUrl)), 302);
