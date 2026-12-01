@@ -5,7 +5,7 @@
  * Description: AI based translation plugin. Adding 35 languages in a few clicks. Fast caching, SEO-friendly, and cost-effective.
  * Author: NetCare
  * Author URI: https://netcare.nl/
- * Version: 2.4.4
+ * Version: 2.4.5
  * Requires at least: 6.2
  * Tested up to: 7.2
  * Requires PHP: 8.0
