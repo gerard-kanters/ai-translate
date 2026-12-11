@@ -194,6 +194,7 @@ require_once __DIR__ . '/includes/class-ai-dom.php';
 require_once __DIR__ . '/includes/class-ai-segment-store.php';
 require_once __DIR__ . '/includes/class-ai-batch.php';
 require_once __DIR__ . '/includes/class-ai-seo.php';
+require_once __DIR__ . '/includes/class-ai-svg.php';
 require_once __DIR__ . '/includes/class-ai-url.php';
 require_once __DIR__ . '/includes/class-ai-ob.php';
 require_once __DIR__ . '/includes/class-ai-slugs.php';
