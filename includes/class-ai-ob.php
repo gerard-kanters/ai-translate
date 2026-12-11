@@ -554,6 +554,11 @@ final class AI_OB
         if (!empty($metaSegments) && isset($apiPlan['segments']) && is_array($apiPlan['segments'])) {
             $apiPlan['segments'] = array_merge($apiPlan['segments'], $metaSegments);
         }
+        // Text inside SVG images from the media library goes into the same API call.
+        $svgPlan = AI_SVG::plan($html, (string) $lang);
+        if (!empty($svgPlan['segments']) && isset($apiPlan['segments']) && is_array($apiPlan['segments'])) {
+            $apiPlan['segments'] = array_merge($apiPlan['segments'], $svgPlan['segments']);
+        }
         $res = AI_Batch::translate_plan($apiPlan, AI_Lang::default(), $lang, $this->site_context());
         $translations = is_array(($res['segments'] ?? null)) ? $res['segments'] : [];
         if (empty($translations)) {
@@ -584,6 +589,9 @@ final class AI_OB
                 );
             }
             
+            // Write translated SVG copies and point the images at them.
+            $html2 = AI_SVG::apply($html2, $svgPlan, $translations);
+
             // Update HTML lang attribute (and dir for RTL target languages) in the
             // preserved original HTML to match target language
             $html2 = self::apply_html_lang_dir($html2, $lang);
