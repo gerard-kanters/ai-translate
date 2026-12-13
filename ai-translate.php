@@ -192,6 +192,7 @@ require_once __DIR__ . '/includes/class-ai-cache.php';
 require_once __DIR__ . '/includes/class-ai-cache-meta.php';
 require_once __DIR__ . '/includes/class-ai-dom.php';
 require_once __DIR__ . '/includes/class-ai-segment-store.php';
+require_once __DIR__ . '/includes/class-ai-identical.php';
 require_once __DIR__ . '/includes/class-ai-batch.php';
 require_once __DIR__ . '/includes/class-ai-seo.php';
 require_once __DIR__ . '/includes/class-ai-svg.php';
@@ -204,6 +205,11 @@ require_once __DIR__ . '/includes/class-ai-settings-sanitizer.php';
 \AITranslate\AI_Prewarm::init();
 require_once __DIR__ . '/includes/class-ai-404-recovery.php';
 require_once __DIR__ . '/includes/class-ai-sitemap.php';
+
+if (defined('WP_CLI') && WP_CLI) {
+    require_once __DIR__ . '/includes/class-ai-cli.php';
+    \WP_CLI::add_command('ai-translate identical-segments', [ new \AITranslate\AI_CLI(), 'identical_segments' ]);
+}
 
 // Initialize sitemap integration
 \AITranslate\AI_Sitemap::init();

@@ -163,6 +163,143 @@ class AI_Segment_Store
     }
 
     /**
+     * Delete specific segments of one language.
+     *
+     * @param string[] $hashes
+     * @return int Number of rows deleted.
+     */
+    public static function delete_hashes(string $lang, array $hashes): int
+    {
+        global $wpdb;
+        $hashes = array_values(array_unique(array_filter($hashes, 'is_string')));
+        if ($hashes === []) {
+            return 0;
+        }
+        self::ensure_table();
+        $table = self::table_name();
+        $deleted = 0;
+        foreach (array_chunk($hashes, 200) as $chunk) {
+            $placeholders = implode(',', array_fill(0, count($chunk), '%s'));
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table name and placeholder list are built here
+            $n = $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE lang = %s AND seg_hash IN ($placeholders)", array_merge([$lang], $chunk)));
+            $deleted += is_int($n) ? $n : 0;
+        }
+        return $deleted;
+    }
+
+    /**
+     * Provisional translations: results that stayed identical to the source even after the
+     * strict retry (see AI_Identical). They are used for PROVISIONAL_TTL and then tried again,
+     * instead of being stored permanently. When the model gives the same identical answer on
+     * PROMOTE_AFTER separate occasions, the text is evidently the same in both languages
+     * ("Workflows", "Basis"): the entry is then marked confirmed and kept for the normal cache
+     * duration, so it stops costing API calls.
+     *
+     * Kept in one non-autoloaded option: lang => hash => [t: text, u: use until, n: times seen,
+     * k: remember until, c: confirmed].
+     */
+    private const PROVISIONAL_OPTION = 'ai_translate_seg_provisional';
+    public const PROVISIONAL_TTL = DAY_IN_SECONDS;
+    public const PROMOTE_AFTER = 3;
+    private const PROVISIONAL_MEMORY = 30 * DAY_IN_SECONDS;
+    private const PROVISIONAL_MAX_PER_LANG = 1000;
+
+    /**
+     * Provisional translations that may still be used.
+     *
+     * @param string[] $hashes
+     * @return array<string,array{text:string,confirmed:bool}> hash => translation and whether it is confirmed
+     */
+    public static function get_provisional(string $lang, array $hashes): array
+    {
+        if ($hashes === []) {
+            return [];
+        }
+        $all = get_option(self::PROVISIONAL_OPTION, []);
+        if (!is_array($all) || !isset($all[$lang]) || !is_array($all[$lang])) {
+            return [];
+        }
+        $now = time();
+        $found = [];
+        foreach ($hashes as $hash) {
+            $entry = $all[$lang][$hash] ?? null;
+            if (is_array($entry) && isset($entry['t'], $entry['u']) && (int) $entry['u'] >= $now) {
+                $found[(string) $hash] = [ 'text' => (string) $entry['t'], 'confirmed' => !empty($entry['c']) ];
+            }
+        }
+        return $found;
+    }
+
+    /**
+     * Record translations that stayed identical after the retry.
+     *
+     * @param array<string,array{text:string,type?:string}> $rows hash => translation and segment type.
+     * @param int $confirmedTtl How long a confirmed entry is used (the cache duration setting).
+     * @return string[] Hashes that are now confirmed (seen PROMOTE_AFTER times).
+     */
+    public static function record_provisional(string $lang, array $rows, int $confirmedTtl = 0): array
+    {
+        if ($rows === []) {
+            return [];
+        }
+        $all = get_option(self::PROVISIONAL_OPTION, []);
+        if (!is_array($all)) {
+            $all = [];
+        }
+        $entries = isset($all[$lang]) && is_array($all[$lang]) ? $all[$lang] : [];
+        $now = time();
+        foreach ($entries as $hash => $entry) {
+            if (!is_array($entry) || (int) ($entry['k'] ?? 0) < $now) {
+                unset($entries[$hash]);
+            }
+        }
+        $confirmedTtl = max($confirmedTtl, self::PROVISIONAL_MEMORY);
+        $confirmed = [];
+        foreach ($rows as $hash => $row) {
+            $text = trim((string) ($row['text'] ?? ''));
+            if ($text === '' || !is_string($hash)) {
+                continue;
+            }
+            $seen = isset($entries[$hash]) ? (int) ($entries[$hash]['n'] ?? 0) + 1 : 1;
+            if ($seen >= self::PROMOTE_AFTER) {
+                $entries[$hash] = [ 't' => $text, 'u' => $now + $confirmedTtl, 'n' => $seen, 'k' => $now + $confirmedTtl, 'c' => 1 ];
+                $confirmed[] = $hash;
+                continue;
+            }
+            $entries[$hash] = [ 't' => $text, 'u' => $now + self::PROVISIONAL_TTL, 'n' => $seen, 'k' => $now + self::PROVISIONAL_MEMORY ];
+        }
+        if (count($entries) > self::PROVISIONAL_MAX_PER_LANG) {
+            uasort($entries, static function ($a, $b) {
+                return (int) ($b['k'] ?? 0) <=> (int) ($a['k'] ?? 0);
+            });
+            $entries = array_slice($entries, 0, self::PROVISIONAL_MAX_PER_LANG, true);
+        }
+        if ($entries === []) {
+            unset($all[$lang]);
+        } else {
+            $all[$lang] = $entries;
+        }
+        update_option(self::PROVISIONAL_OPTION, $all, false);
+        return $confirmed;
+    }
+
+    /**
+     * Forget provisional translations of one language, or of all languages.
+     */
+    public static function delete_provisional(?string $lang = null): void
+    {
+        if ($lang === null) {
+            delete_option(self::PROVISIONAL_OPTION);
+            return;
+        }
+        $all = get_option(self::PROVISIONAL_OPTION, []);
+        if (is_array($all) && isset($all[$lang])) {
+            unset($all[$lang]);
+            update_option(self::PROVISIONAL_OPTION, $all, false);
+        }
+    }
+
+    /**
      * Delete all segments of one language and stop reading old transients for it.
      */
     public static function delete_lang(string $lang): void
@@ -173,6 +310,7 @@ class AI_Segment_Store
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE lang = %s", $lang));
         self::disable_legacy($lang);
+        self::delete_provisional($lang);
     }
 
     /**
@@ -186,6 +324,7 @@ class AI_Segment_Store
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         $wpdb->query("TRUNCATE TABLE $table");
         self::disable_legacy(null);
+        self::delete_provisional(null);
     }
 
     /**

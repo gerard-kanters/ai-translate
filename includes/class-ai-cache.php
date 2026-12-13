@@ -114,9 +114,11 @@ final class AI_Cache
      *
      * @param string $key
      * @param string $html
+     * @param int    $ttl  Optional shorter lifetime in seconds. The file's modification time is
+     *                     set back so it expires after $ttl instead of the normal cache duration.
      * @return void
      */
-    public static function set($key, $html)
+    public static function set($key, $html, $ttl = 0)
     {
         $file = self::file_path($key);
         $dir = dirname($file);
@@ -143,6 +145,13 @@ final class AI_Cache
         
         if (!$result) {
             return;
+        }
+
+        $ttl = (int) $ttl;
+        $expiry_seconds = AI_Translate_Core::cache_expiration_hours() * HOUR_IN_SECONDS;
+        if ($ttl > 0 && $ttl < $expiry_seconds) {
+            // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- best effort; a failed touch only means the normal lifetime
+            @touch($file, time() - $expiry_seconds + $ttl);
         }
 
         // Track cache metadata for admin table
