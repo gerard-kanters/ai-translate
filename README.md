@@ -3,7 +3,7 @@ Contributors: gkanters
 Tags: translation, multilingual, woocommerce, seo, artificial intelligence
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -214,8 +214,8 @@ Once a week the plugin downloads a small public file with the preferred model pe
 
 
 
-### 2.4.5
-
+### 2.4.6
+- New: text inside SVG images from the media library is now translated. Each language gets its own translated copy of the image, and longer translations get a slightly smaller font so the text still fits.
 - Fix: chatbots and other scripts on translated pages failed with "Security check failed" or "Unauthorized access to conversation". The cached page contained values that are different for every visitor or expire (nonces, session and user IDs, timestamps). The plugin now replaces them with the values of the current visit when a cached page is served.
 - Fix: on translated pages, backslashes in inline scripts were lost (for example the formula delimiters of a chatbot), so text in parentheses was turned into broken, very wide formulas and the chat window scrolled sideways. Scripts are now restored exactly as the original.
 - Wordpress 7.2 compliant
