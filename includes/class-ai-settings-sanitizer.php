@@ -32,6 +32,7 @@ final class AI_Settings_Sanitizer
         'multi_domain_caching' => false,
         'keep_slugs_in_english' => false,
         'woocommerce_keep_product_names' => false,
+        'show_credit_link' => true,
         // Off unless the admin switches it on, also after an update.
         ZDR_SETTING => false,
     ];
