@@ -36,6 +36,8 @@ require_once $includes . 'class-ai-dom.php';
 require_once $includes . 'class-ai-cache.php';
 require_once $includes . 'class-ai-slugs.php';
 require_once $includes . 'class-ai-segment-store.php';
+require_once $includes . 'class-ai-identical.php';
+require_once $includes . 'class-ai-cli.php';
 require_once $includes . 'class-ai-rest-strings.php';
 require_once $includes . 'class-ai-settings-sanitizer.php';
 require_once $includes . 'class-ai-seo.php';

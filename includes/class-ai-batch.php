@@ -108,37 +108,17 @@ final class AI_Batch
                 }
                 if ($cached !== false) {
                     $cachedText = (string) $cached;
-                    $srcLen = mb_strlen($trimmed);
                     $cachedLen = mb_strlen($cachedText);
                     $cacheInvalid = false;
                     
-                    $srcLower = mb_strtolower(trim($trimmed));
-                    $cachedLower = mb_strtolower(trim($cachedText));
-                    // Check if source and target languages are the same - if so, identical is always valid
-                    $sourceLangLower = $source !== null ? strtolower((string) $source) : '';
-                    $targetLangLower = strtolower($targetLang);
-                    $isSameLanguage = $sourceLangLower !== '' && $sourceLangLower === $targetLangLower;
-                    
-                    // For ALL languages and ALL lengths: check if translation is exactly identical
-                    // Only invalidate when text is longer than 15 chars and not whitelisted (brand terms allowed)
-                    // Short UI texts (≤15 chars) like "Send Message", "Submit", "Cancel" can legitimately be identical
-                    // If source and target languages are the same, identical is always valid (e.g., EN→EN)
-                    // Also accept if text contains whitelisted brand names (case-insensitive)
-                    // Also accept if text looks like a person name (starts with "- " or contains "van " or "de ")
-                    $containsWhitelisted = false;
-                    foreach ($identicalWhitelist as $brand) {
-                        if (stripos($srcLower, $brand) !== false) {
-                            $containsWhitelisted = true;
-                            break;
-                        }
-                    }
-                    // Check if text looks like a person name (starts with "- " or contains "van " or "de ")
-                    $looksLikeName = (strpos($trimmed, '- ') === 0) || 
-                                     preg_match('/\b(van|de|der|den|het|een)\s+/i', $trimmed);
-                    if (!$isSameLanguage && $srcLen > 15 && $srcLower === $cachedLower && !in_array($srcLower, $identicalWhitelist, true) && !$containsWhitelisted && !$looksLikeName) {
+                    // A cached "translation" equal to its source is only valid when the text may
+                    // legitimately stay the same (brand, address, number, code, same language).
+                    // Anything else was a failed attempt stored by an older version: translate again.
+                    $containsWhitelisted = AI_Identical::matches_whitelist($trimmed, $identicalWhitelist);
+                    if (AI_Identical::is_suspect($trimmed, $cachedText, $targetLang, $identicalWhitelist, $source !== null ? (string) $source : null)) {
                         $cacheInvalid = true;
                     }
-                    
+
                     // For non-Latin target languages the result must contain non-ASCII characters
                     // in the target script. If the response is pure Latin (transliteration), invalidate.
                     if (!$cacheInvalid) {
@@ -177,6 +157,32 @@ final class AI_Batch
             AI_Segment_Store::set_many($targetLang, $migrateToStore);
         }
 
+        // Texts that stayed identical even after the strict retry are used provisionally for a
+        // day (see AI_Segment_Store::record_provisional) instead of calling the API on every view.
+        $provisionalUsed = false;
+        if ($workSegments !== []) {
+            $workHashes = [];
+            foreach ($workSegments as $ws) {
+                $workHashes[$ws['id']] = AI_Segment_Store::hash($ws['type'], $ws['text'], $targetLang);
+            }
+            $provisional = AI_Segment_Store::get_provisional($targetLang, array_values($workHashes));
+            if ($provisional !== []) {
+                $remaining = [];
+                foreach ($workSegments as $ws) {
+                    $h = $workHashes[$ws['id']];
+                    if (isset($provisional[$h])) {
+                        $cachedPrimary[$ws['id']] = $provisional[$h]['text'];
+                        if (!$provisional[$h]['confirmed']) {
+                            $provisionalUsed = true;
+                        }
+                    } else {
+                        $remaining[] = $ws;
+                    }
+                }
+                $workSegments = $remaining;
+            }
+        }
+
         // Skip API calls entirely when everything is already cached
         if (empty($workSegments)) {
             $final = [];
@@ -189,7 +195,7 @@ final class AI_Batch
                     $final[$oid] = $tr;
                 }
             }
-            return ['segments' => $final, 'map' => []];
+            return ['segments' => $final, 'map' => [], 'provisional' => $provisionalUsed];
         }
 
         // Optimized chunk sizes: larger batches = fewer API calls = faster translations
@@ -418,7 +424,7 @@ final class AI_Batch
                     }
                 }
             }
-            return self::finalizePrimaryTranslations($translationsPrimary, $cachedPrimary, $primarySegById, $idsByPrimary, $targetLang, $identicalWhitelist, $system, $model, $provider, $apiKey, $endpoint, $timeoutSeconds, $settings, $target, $expiry);
+            return self::finalizePrimaryTranslations($translationsPrimary, $cachedPrimary, $primarySegById, $idsByPrimary, $targetLang, $identicalWhitelist, $system, $model, $provider, $apiKey, $endpoint, $timeoutSeconds, $settings, $target, $expiry, $source !== null ? (string) $source : null, $provisionalUsed);
         }
 
         // Sequential fallback (when parallel not available)
@@ -488,15 +494,15 @@ final class AI_Batch
             self::cacheTranslations($translations, $primarySegById, $targetLang);
         }
         
-        return self::finalizePrimaryTranslations($translationsPrimary, $cachedPrimary, $primarySegById, $idsByPrimary, $targetLang, $identicalWhitelist, $system, $model, $provider, $apiKey, $endpoint, $timeoutSeconds, $settings, $target, $expiry);
+        return self::finalizePrimaryTranslations($translationsPrimary, $cachedPrimary, $primarySegById, $idsByPrimary, $targetLang, $identicalWhitelist, $system, $model, $provider, $apiKey, $endpoint, $timeoutSeconds, $settings, $target, $expiry, $source !== null ? (string) $source : null, $provisionalUsed);
     }
 
-    private static function finalizePrimaryTranslations(array $translationsPrimary, array $cachedPrimary, array $primarySegById, array $idsByPrimary, string $targetLang, array $identicalWhitelist, string $system, string $model, string $provider, string $apiKey, string $endpoint, int $timeoutSeconds, array $settings, string $target, int $expiry): array
+    private static function finalizePrimaryTranslations(array $translationsPrimary, array $cachedPrimary, array $primarySegById, array $idsByPrimary, string $targetLang, array $identicalWhitelist, string $system, string $model, string $provider, string $apiKey, string $endpoint, int $timeoutSeconds, array $settings, string $target, int $expiry, ?string $source = null, bool $provisionalUsed = false): array
     {
         $needsRetry = [];
         foreach ($primarySegById as $pid => $meta) {
             if (isset($translationsPrimary[$pid])) {
-                if (self::needsTranslationRetry((string) $meta['text'], (string) $translationsPrimary[$pid], $targetLang, $identicalWhitelist)) {
+                if (self::needsTranslationRetry((string) $meta['text'], (string) $translationsPrimary[$pid], $targetLang, $identicalWhitelist, $source)) {
                     $needsRetry[] = $pid;
                 }
             } elseif (!isset($cachedPrimary[$pid])) {
@@ -510,6 +516,28 @@ final class AI_Batch
             $retryTranslations = self::retryFailedSegments($needsRetry, $primarySegById, $system, $model, $provider, $apiKey, $endpoint, $timeoutSeconds, $settings, $target);
             foreach ($retryTranslations as $k => $v) {
                 $translationsPrimary[(string) $k] = $v;
+            }
+        }
+        // Still identical after the (single) strict retry and not a legitimate case: use it for
+        // this page view only. It is remembered provisionally, so the next attempt comes after a
+        // day instead of on every request, and it never enters the permanent store on first sight.
+        $provisionalRows = [];
+        foreach ($translationsPrimary as $pid => $tr) {
+            $pid = (string) $pid;
+            if (!isset($primarySegById[$pid])) {
+                continue;
+            }
+            if (AI_Identical::is_suspect((string) $primarySegById[$pid]['text'], (string) $tr, $targetLang, $identicalWhitelist, $source)) {
+                $provisionalRows[AI_Segment_Store::hash($primarySegById[$pid]['type'], $primarySegById[$pid]['text'], $targetLang)] = [
+                    'text' => (string) $tr,
+                    'type' => $primarySegById[$pid]['type'],
+                ];
+            }
+        }
+        if ($provisionalRows !== []) {
+            $promoted = AI_Segment_Store::record_provisional($targetLang, $provisionalRows, $expiry);
+            if (count($promoted) < count($provisionalRows)) {
+                $provisionalUsed = true;
             }
         }
         self::cacheTranslations($translationsPrimary, $primarySegById, $targetLang);
@@ -526,7 +554,7 @@ final class AI_Batch
                 $final[$oid] = $tr;
             }
         }
-        return ['segments' => $final, 'map' => []];
+        return ['segments' => $final, 'map' => [], 'provisional' => $provisionalUsed];
     }
 
     /**
@@ -638,7 +666,7 @@ final class AI_Batch
                     }
                     $src = $primary[$id]['text'];
                     // Same sanity checks the normal path applies to cached translations
-                    if (mb_strlen($src) > 15 && mb_strtolower(trim($value)) === mb_strtolower($src)) {
+                    if (AI_Identical::is_suspect($src, $value, $lang, self::getBrandWhitelist(), $source !== null ? (string) $source : null)) {
                         continue;
                     }
                     if (AI_Lang::is_non_latin($lang) && preg_match('/[^\x00-\x7F]/', $value) !== 1) {
@@ -720,6 +748,11 @@ final class AI_Batch
             }
             $tr = trim((string) $tr);
             if ($tr === '') {
+                continue;
+            }
+            // Never store a failed attempt (identical to the source without a legitimate reason)
+            // permanently; finalizePrimaryTranslations() keeps those provisionally.
+            if (AI_Identical::is_suspect((string) $primarySegById[$pid]['text'], $tr, $targetLang, self::getBrandWhitelist(), (string) AI_Lang::default())) {
                 continue;
             }
             $storeRows[AI_Segment_Store::hash($primarySegById[$pid]['type'], $primarySegById[$pid]['text'], $targetLang)] = [
@@ -804,22 +837,16 @@ final class AI_Batch
      * @param string $tr             Translated text.
      * @param string $targetLang     Target language code.
      * @param array  $brandWhitelist Lowercased brand names to accept as identical.
+     * @param ?string $sourceLang    Source language code.
      * @return bool True if the translation should be retried.
      */
-    private static function needsTranslationRetry(string $src, string $tr, string $targetLang, array $brandWhitelist): bool
+    private static function needsTranslationRetry(string $src, string $tr, string $targetLang, array $brandWhitelist, ?string $sourceLang = null): bool
     {
-        $srcLen = mb_strlen($src);
         $trLen = mb_strlen($tr);
-        $srcLower = mb_strtolower(trim($src));
+        $containsWhitelisted = AI_Identical::matches_whitelist($src, $brandWhitelist);
 
-        $containsWhitelisted = false;
-        foreach ($brandWhitelist as $brand) {
-            if (stripos($srcLower, $brand) !== false) {
-                $containsWhitelisted = true;
-                break;
-            }
-        }
-        if ($srcLen > 15 && trim($tr) === trim($src) && !$containsWhitelisted) {
+        // Identical to the source, at any length, without a legitimate reason: retry once.
+        if (AI_Identical::is_suspect($src, $tr, $targetLang, $brandWhitelist, $sourceLang)) {
             return true;
         }
         // For non-Latin target languages the translation must contain non-ASCII characters

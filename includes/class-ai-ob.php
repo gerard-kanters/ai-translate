@@ -561,6 +561,9 @@ final class AI_OB
         }
         $res = AI_Batch::translate_plan($apiPlan, AI_Lang::default(), $lang, $this->site_context());
         $translations = is_array(($res['segments'] ?? null)) ? $res['segments'] : [];
+        // Some texts were only translated provisionally (identical to the source after a retry):
+        // cache this page for a short time so they are tried again soon.
+        $hasProvisional = !empty($res['provisional']);
         if (empty($translations)) {
             if ($lockAcquired) {
                 self::release_cache_lock($lockKey);
@@ -698,15 +701,16 @@ final class AI_OB
         $contentMatchesLang = $this->content_matches_target_lang($html3, $lang);
         if (!$bypassUserCache && !$hasDynamicQueryParams && !$noCachePage && !$isNeverCachedRoute && $isCacheable) {
             $retryKey = 'ai_tr_retry_' . md5($key);
+            $pageTtl = $hasProvisional ? AI_Segment_Store::PROVISIONAL_TTL : 0;
             if ($contentMatchesLang) {
-                AI_Cache::set($key, $html3);
+                AI_Cache::set($key, $html3, $pageTtl);
                 delete_transient($retryKey);
             } else {
                 $retries = (int) get_transient($retryKey);
                 $retries++;
                 set_transient($retryKey, $retries, 14 * DAY_IN_SECONDS);
                 if ($retries >= 3) {
-                    AI_Cache::set($key, $html3);
+                    AI_Cache::set($key, $html3, $pageTtl);
                 }
             }
         }
