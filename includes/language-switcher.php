@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 /**
  * Generate language switcher HTML (shared between shortcode and menu)
  */
-function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = true, $show_codes = true, $class = '') {
+function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = true, $show_codes = true, $class = '', $credit = false) {
     // Get plugin settings
     $enabled_languages = \AITranslate\AI_Translate_Core::enabled_languages();
     $default_language = \AITranslate\AI_Translate_Core::default_language();
@@ -91,6 +91,9 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
             if ($show_flags) $output .= '<img src="' . esc_url($flags_url . $lang_code . '.png') . '" alt="' . esc_attr($lang_label) . '" class="ai-language-flag" width="20" height="14" />';
             if ($show_codes) $output .= '<span class="ai-language-code">' . esc_html($lang_label) . '</span>';
             $output .= '</a>';
+        }
+        if ($credit) {
+            $output .= '<div class="ai-language-credit" role="none"><a href="' . esc_url('https://netcare.nl/product/ai-translate-voor-wordpress/') . '" target="_blank" rel="noopener" tabindex="-1">AI Translate</a></div>';
         }
         $output .= '</div></div>';
     }

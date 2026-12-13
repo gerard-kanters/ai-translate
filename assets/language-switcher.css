@@ -296,6 +296,30 @@
     font-weight: 600;
 }
 
+/* Optional credit link (opt-in setting), kept small and quiet */
+.ai-language-switcher-floating .ai-language-credit {
+    margin-top: 4px;
+    padding: 4px 10px 0;
+    border-top: 1px solid #f0f0f0;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.ai-language-switcher-floating .ai-language-credit a {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #9ca3af !important;
+    text-decoration: none !important;
+    background: none !important;
+}
+
+.ai-language-switcher-floating .ai-language-credit a:hover,
+.ai-language-switcher-floating .ai-language-credit a:focus {
+    color: #6b7280 !important;
+    text-decoration: underline !important;
+}
+
 .ai-language-switcher-pos-bottom-left {
     bottom: 20px;
     left: 20px;
@@ -420,7 +444,7 @@
     font-weight: 600;
 }
 
-.ai-language-item:last-child {
+.ai-language-item:last-of-type {
     border-bottom: none;
 }
 

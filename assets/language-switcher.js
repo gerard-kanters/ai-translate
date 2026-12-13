@@ -139,7 +139,8 @@
                 closeAllDropdowns();
                 openDropdown(switcher);
                 const menu = switcher.querySelector('.ai-language-switcher-menu');
-                const lastItem = menu.querySelector('.ai-language-item:last-child');
+                const items = menu.querySelectorAll('.ai-language-item');
+                const lastItem = items.length ? items[items.length - 1] : null;
                 if (lastItem) {
                     lastItem.focus();
                 }
