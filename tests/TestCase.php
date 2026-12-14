@@ -21,6 +21,7 @@ abstract class TestCase extends PHPUnitTestCase
         \AITranslate\AI_Translate_Core::_reset();
         \AITranslate\AI_Batch::_reset();
         \AITranslate\AI_Lang::_reset();
+        \AITranslate\AI_Slugs::flush_row_cache();
     }
 
     protected function tearDown(): void

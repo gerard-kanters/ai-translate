@@ -158,6 +158,41 @@ final class AI_OB
     }
 
     /**
+     * Give the language switcher links in cached HTML the hrefs of the current render.
+     *
+     * The switcher links to other languages (/de/kontakt/ on /pt/contacto/), so
+     * update_cached_permalinks() (current language only) does not reach them. A page cached
+     * before a slug or link change would keep links that 301. WordPress renders the page on
+     * every request, also on a cache hit, so the fresh hrefs are in $source_html; they are
+     * copied per data-lang. Only the href changes; cache files themselves stay unchanged.
+     */
+    private static function refresh_cached_switcher_links(string $html, string $source_html): string
+    {
+        $pattern = '/<a\b(?=[^>]*\bclass="ai-language-item")[^>]*>/i';
+        if (strpos($html, 'ai-language-item') === false || !preg_match_all($pattern, $source_html, $tags)) {
+            return $html;
+        }
+        $hrefs = [];
+        foreach ($tags[0] as $tag) {
+            if (preg_match('/\bdata-lang="([a-z0-9_-]+)"/i', $tag, $l) && preg_match('/\bhref="([^"]*)"/i', $tag, $h)) {
+                $hrefs[strtolower($l[1])] = $h[1];
+            }
+        }
+        if ($hrefs === []) {
+            return $html;
+        }
+        return preg_replace_callback($pattern, static function ($m) use ($hrefs) {
+            if (!preg_match('/\bdata-lang="([a-z0-9_-]+)"/i', $m[0], $l) || !isset($hrefs[strtolower($l[1])])) {
+                return $m[0];
+            }
+            $href = $hrefs[strtolower($l[1])];
+            return (string) preg_replace_callback('/\bhref="[^"]*"/i', static function () use ($href) {
+                return 'href="' . $href . '"';
+            }, $m[0], 1);
+        }, $html);
+    }
+
+    /**
      * Replace the WordPress site_url host with the current request host in cached HTML.
      * Prevents cross-origin AJAX failures when a site is accessed via an alias domain.
      *
@@ -445,7 +480,7 @@ final class AI_OB
 
             if ($cached !== false) {
                 $processing = false;
-                return $this->post_process_cached_content(self::refresh_cached_nonces(self::refresh_cached_stylesheets($cached, $html), $html));
+                return $this->post_process_cached_content(self::refresh_cached_switcher_links(self::refresh_cached_nonces(self::refresh_cached_stylesheets($cached, $html), $html), $html));
             }
         }
 
@@ -471,7 +506,7 @@ final class AI_OB
                 $cached = AI_Cache::get($key);
                 if ($cached !== false) {
                     $processing = false;
-                    return $this->post_process_cached_content(self::refresh_cached_nonces(self::refresh_cached_stylesheets($cached, $html), $html));
+                    return $this->post_process_cached_content(self::refresh_cached_switcher_links(self::refresh_cached_nonces(self::refresh_cached_stylesheets($cached, $html), $html), $html));
                 }
             }
             $lockAcquired = true;
