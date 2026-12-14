@@ -272,6 +272,33 @@ final class AI_SEOInjectTest extends TestCase
         $this->assertSame('https://example.com/de/product/', $this->attr($x, '//link[@rel="canonical"]', 'href'));
     }
 
+    public function test_separate_blog_page_hreflang_uses_its_translated_slug_not_the_homepage(): void
+    {
+        $_SERVER['REQUEST_URI'] = '/de/blog-de/';
+        Functions\when('is_front_page')->justReturn(false);
+        Functions\when('is_home')->justReturn(true);
+        Functions\when('get_option')->alias(function ($key, $default = false) {
+            if ($key === 'page_for_posts') {
+                return 42;
+            }
+            return ($key === 'home' || $key === 'siteurl') ? self::HOME : $default;
+        });
+        Functions\when('get_permalink')->justReturn(self::HOME . '/blog/');
+        Functions\when('ai_translate_build_translated_path')->alias(
+            fn($id, $lang, $default) => (int) $id === 42
+                ? ($lang === $default ? '/blog/' : '/' . $lang . '/blog-' . $lang . '/')
+                : null
+        );
+
+        // og:url present, so only the hreflang path is exercised here.
+        [, $x] = $this->render('<title>Blog</title><meta property="og:url" content="https://example.com/de/blog-de/">', 'de');
+
+        $this->assertSame('https://example.com/blog/', $this->attr($x, '//link[@hreflang="nl"]', 'href'));
+        $this->assertSame('https://example.com/de/blog-de/', $this->attr($x, '//link[@hreflang="de"]', 'href'));
+        $this->assertSame('https://example.com/en/blog-en/', $this->attr($x, '//link[@hreflang="en"]', 'href'));
+        $this->assertSame('https://example.com/blog/', $this->attr($x, '//link[@hreflang="x-default"]', 'href'));
+    }
+
     public function test_search_results_get_no_hreflang(): void
     {
         $this->onArchive('/en/');

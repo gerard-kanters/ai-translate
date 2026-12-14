@@ -71,6 +71,25 @@ final class AI_SlugsTest extends TestCase
         $this->assertNull(AI_Slugs::get_or_generate(10, 'de'));
     }
 
+    public function test_slugs_of_all_languages_of_a_post_come_from_one_query(): void
+    {
+        // The language switcher and hreflang ask for every language on each page view.
+        $this->stubPrepare();
+        $version = md5('contact');
+        $this->wpdb->shouldReceive('get_results')->once()->andReturn([
+            ['post_id' => 12, 'lang' => 'de', 'source_slug' => 'contact', 'translated_slug' => 'kontakt', 'source_version' => $version],
+            ['post_id' => 12, 'lang' => 'fr', 'source_slug' => 'contact', 'translated_slug' => 'contactez-nous', 'source_version' => $version],
+        ]);
+        $this->wpdb->shouldNotReceive('get_row');
+        Functions\when('get_option')->justReturn(0);
+        Functions\when('get_post')->justReturn((object) ['ID' => 12, 'post_name' => 'contact', 'post_title' => 'Contact']);
+
+        $this->assertSame('kontakt', AI_Slugs::get_or_generate(12, 'de', false));
+        $this->assertSame('contactez-nous', AI_Slugs::get_or_generate(12, 'fr', false));
+        $this->assertNull(AI_Slugs::get_or_generate(12, 'es', false));
+        $this->assertSame('contact', AI_Slugs::get_or_generate(12, 'nl', false));
+    }
+
     public function test_slash_only_returns_null(): void
     {
         $result = AI_Slugs::resolve_path_to_post('de', '/');

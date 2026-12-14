@@ -1026,14 +1026,19 @@ final class AI_SEO
      */
     private static function buildHreflangUrl($currentUrl, $targetLang, $default, $post_id)
     {
-        // For homepage
-        if (is_front_page() || is_home()) {
+        // A separate posts page (is_home without is_front_page) has its own (translated) slug,
+        // not the homepage URL. is_singular() is false there, so callers pass post_id 0.
+        $blogPageId = self::separateBlogPageId();
+        if ($blogPageId > 0) {
+            $post_id = $blogPageId;
+        } elseif (is_front_page() || is_home()) {
+            // For homepage
             if (strtolower($targetLang) === strtolower($default)) {
                 return self::homeRoot();
             }
             return home_url('/' . $targetLang . '/');
         }
-        
+
         // For singular posts/pages with slug translation
         if ($post_id > 0 && function_exists('ai_translate_build_translated_path')) {
             $path = ai_translate_build_translated_path((int) $post_id, $targetLang, $default, '/');
@@ -1177,6 +1182,20 @@ final class AI_SEO
      *
      * @return string
      */
+    /**
+     * Post ID of the posts page when the current view is a separate blog index
+     * (static front page plus a posts page), otherwise 0.
+     *
+     * @return int
+     */
+    private static function separateBlogPageId()
+    {
+        if (!is_home() || is_front_page()) {
+            return 0;
+        }
+        return max(0, (int) get_option('page_for_posts'));
+    }
+
     private static function currentPageUrlAbsolute()
     {
         if (is_singular()) {
@@ -1185,6 +1204,11 @@ final class AI_SEO
                 $p = get_permalink($postId);
                 if (is_string($p) && $p !== '') return (string) $p;
             }
+        }
+        $blogPageId = self::separateBlogPageId();
+        if ($blogPageId > 0) {
+            $p = get_permalink($blogPageId);
+            if (is_string($p) && $p !== '') return (string) $p;
         }
         if (is_front_page() || is_home()) {
             return self::homeRoot();

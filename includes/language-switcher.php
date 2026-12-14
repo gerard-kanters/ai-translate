@@ -48,6 +48,8 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
         $path_no_lang = '/';
     }
     $path_no_lang = ai_translate_canonical_path($path_no_lang);
+    // Link to the translated slug (same URL as hreflang) instead of the default-language slug.
+    $switcher_post_id = ai_translate_switcher_post_id();
 
     $flags_url = plugin_dir_url(AI_TRANSLATE_PLUGIN_FILE) . 'assets/flags/';
 
@@ -58,8 +60,7 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
             if ($lang_code === $current_lang) continue;
 
             $lang_label = strtoupper($lang_code);
-            $sub = ai_translate_site_path();
-            $lang_url = $lang_code === $default_language ? esc_url($sub . $path_no_lang) : esc_url($sub . '/' . $lang_code . $path_no_lang);
+            $lang_url = esc_url(ai_translate_switcher_href($lang_code, $default_language, $path_no_lang, $switcher_post_id));
 
             $output .= '<a href="' . $lang_url . '" class="ai-language-item" data-lang="' . esc_attr($lang_code) . '" data-ai-trans-skip="1">';
             if ($show_flags) $output .= '<img src="' . esc_url($flags_url . $lang_code . '.png') . '" alt="' . esc_attr($lang_label) . '" class="ai-language-flag" width="20" height="14" />';
@@ -84,8 +85,7 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
             if ($lang_code === $current_lang) continue;
 
             $lang_label = strtoupper($lang_code);
-            $sub = ai_translate_site_path();
-            $lang_url = $lang_code === $default_language ? esc_url($sub . $path_no_lang) : esc_url($sub . '/' . $lang_code . $path_no_lang);
+            $lang_url = esc_url(ai_translate_switcher_href($lang_code, $default_language, $path_no_lang, $switcher_post_id));
 
             $output .= '<a href="' . $lang_url . '" class="ai-language-item" role="menuitem" data-lang="' . esc_attr($lang_code) . '" data-ai-trans-skip="1">';
             if ($show_flags) $output .= '<img src="' . esc_url($flags_url . $lang_code . '.png') . '" alt="' . esc_attr($lang_label) . '" class="ai-language-flag" width="20" height="14" />';

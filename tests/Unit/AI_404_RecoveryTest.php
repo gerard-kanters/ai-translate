@@ -56,15 +56,21 @@ final class AI_404_RecoveryTest extends TestCase
      *
      * @param array<int|string> $ids
      */
-    private function stubFindByTranslatedSlug(array $ids): void
+    private function stubFindByTranslatedSlug(array $ids, array $slugRows = []): void
     {
         $rows = [];
         foreach ($ids as $id) {
             $rows[] = ['post_id' => (string) $id];
         }
-        // First call: slug-map. Second call: history. We stub both with the same set;
-        // tests that need a different shape can override locally.
-        $this->wpdb->shouldReceive('get_results')->andReturn($rows, []);
+        // The slug rows of one post (AI_Slugs::get_row, all languages in one query) get
+        // $slugRows. Otherwise first call: slug-map, second call: history.
+        $calls = 0;
+        $this->wpdb->shouldReceive('get_results')->andReturnUsing(function ($query) use ($rows, $slugRows, &$calls) {
+            if ($query === 'SELECT * FROM %i WHERE post_id = %d') {
+                return $slugRows;
+            }
+            return $calls++ === 0 ? $rows : [];
+        });
     }
 
     public function test_paths_without_language_or_unknown_language_return_null(): void
@@ -84,7 +90,12 @@ final class AI_404_RecoveryTest extends TestCase
 
     public function test_single_publish_match_redirects_to_translated_url(): void
     {
-        $this->stubFindByTranslatedSlug([42]);
+        $this->stubFindByTranslatedSlug([42], [[
+            'translated_slug' => 'about-us',
+            'source_slug' => 'over-ons',
+            'source_version' => md5('over-ons'),
+            'lang' => 'en',
+        ]]);
 
         Functions\when('get_post')->alias(function ($id) {
             return (object) [
@@ -94,12 +105,6 @@ final class AI_404_RecoveryTest extends TestCase
                 'post_name' => 'over-ons',
             ];
         });
-        $this->wpdb->shouldReceive('get_row')->andReturn([
-            'translated_slug' => 'about-us',
-            'source_slug' => 'over-ons',
-            'source_version' => md5('over-ons'),
-            'lang' => 'en',
-        ]);
 
         $url = AI_404_Recovery::resolve('/en/over-ons/');
         $this->assertSame('https://example.test/en/about-us/', $url);
@@ -133,14 +138,18 @@ final class AI_404_RecoveryTest extends TestCase
             ];
         });
         AI_Lang::_setEnabled(['nl', 'en', 'it']);
-        $this->wpdb->shouldReceive('get_row')->andReturn(null);
 
         $this->assertNull(AI_404_Recovery::resolve('/it/over-ons/'));
     }
 
     public function test_self_redirect_returns_null(): void
     {
-        $this->stubFindByTranslatedSlug([42]);
+        $this->stubFindByTranslatedSlug([42], [[
+            'translated_slug' => 'about-us',
+            'source_slug' => 'over-ons',
+            'source_version' => md5('over-ons'),
+            'lang' => 'en',
+        ]]);
 
         Functions\when('get_post')->alias(function ($id) {
             return (object) [
@@ -150,12 +159,6 @@ final class AI_404_RecoveryTest extends TestCase
                 'post_name' => 'over-ons',
             ];
         });
-        $this->wpdb->shouldReceive('get_row')->andReturn([
-            'translated_slug' => 'about-us',
-            'source_slug' => 'over-ons',
-            'source_version' => md5('over-ons'),
-            'lang' => 'en',
-        ]);
 
         $this->assertNull(AI_404_Recovery::resolve('/en/about-us/'));
     }

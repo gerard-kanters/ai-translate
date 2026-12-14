@@ -7,6 +7,16 @@ namespace AITranslate;
  */
 final class AI_Slugs
 {
+    /** Most posts whose slug rows are kept in memory at once (a warm-up run loops over many). */
+    private const ROW_CACHE_MAX_POSTS = 50;
+
+    /**
+     * Slug-map rows read in this request: post id => language => row.
+     *
+     * @var array<int,array<string,array<string,mixed>>>
+     */
+    private static $rowCache = [];
+
     /**
      * Create slug map table if not exists.
      *
@@ -1114,10 +1124,25 @@ final class AI_Slugs
     private static function get_row($post_id, $lang)
     {
         global $wpdb;
-        $table = self::table_name();
+        $post_id = (int) $post_id;
         $schema = self::detect_schema();
         $colLang = $schema === 'original' ? 'language_code' : 'lang';
-        $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM %i WHERE post_id = %d AND %i = %s", $table, $post_id, $colLang, $lang), ARRAY_A);
+        // The language switcher and hreflang ask for every language of the same post on each
+        // page view. Read all rows of the post in one query and keep them for this request.
+        if (!isset(self::$rowCache[$post_id])) {
+            if (count(self::$rowCache) >= self::ROW_CACHE_MAX_POSTS) {
+                self::$rowCache = [];
+            }
+            $rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM %i WHERE post_id = %d", self::table_name(), $post_id), ARRAY_A);
+            $byLang = [];
+            foreach (is_array($rows) ? $rows : [] as $r) {
+                if (is_array($r) && isset($r[$colLang])) {
+                    $byLang[(string) $r[$colLang]] = $r;
+                }
+            }
+            self::$rowCache[$post_id] = $byLang;
+        }
+        $row = self::$rowCache[$post_id][(string) $lang] ?? null;
         if (!is_array($row)) {
             return null;
         }
@@ -1197,6 +1222,17 @@ final class AI_Slugs
                 ['%d','%s','%s','%s','%s','%s']
             );
         }
+        unset(self::$rowCache[(int) $post_id]);
+    }
+
+    /**
+     * Forget the slug-map rows read in this request (tests, or after bulk changes to the table).
+     *
+     * @return void
+     */
+    public static function flush_row_cache(): void
+    {
+        self::$rowCache = [];
     }
 
     /**

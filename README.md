@@ -3,7 +3,7 @@ Contributors: gkanters
 Tags: translation, multilingual, woocommerce, seo, artificial intelligence
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.4.6
+Stable tag: 2.4.7
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -213,6 +213,10 @@ Once a week the plugin downloads a small public file with the preferred model pe
 ## Changelog
 
 
+
+### 2.4.7
+- Fix: the language switcher now links straight to the translated page address (for example /de/kontakt/ instead of /de/contact/), the same address as the hreflang tags, also on pages that were already cached. Visitors and search engines no longer go through a redirect, so Google Search Console stops reporting these links as "Page with redirect".
+- Fix: on sites with a separate blog page, the hreflang tags of that page pointed to the homepage of each language. They now point to the blog page itself, in each language.
 
 ### 2.4.6
 - New: text inside SVG images from the media library is now translated. Each language gets its own translated copy of the image, and longer translations get a slightly smaller font so the text still fits.
