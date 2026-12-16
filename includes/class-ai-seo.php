@@ -176,8 +176,8 @@ final class AI_SEO
         }
         
         if ($shouldReplace && $desc !== '') {
-            $finalDesc = self::maybeTranslateMeta($desc, $default, $lang);
-            $finalDesc = self::truncateUtf8($finalDesc, self::META_DESCRIPTION_MAX, '...');
+            $finalDesc = self::maybeTranslateMeta($desc, $default, $lang, self::metaDescriptionTarget($lang));
+            $finalDesc = self::truncateMetaDescription($finalDesc, self::META_DESCRIPTION_MAX, $lang);
             if ($finalDesc !== '') {
                 if ($existingMetaDesc !== null) {
                     $existingMetaDesc->setAttribute('content', $finalDesc);
@@ -193,9 +193,9 @@ final class AI_SEO
             if ($isTranslatedLang && $existingMetaDesc !== null && $desc === '') {
                 $existingContent = trim((string) $existingMetaDesc->getAttribute('content'));
                 if ($existingContent !== '') {
-                    $finalDesc = self::maybeTranslateMeta($existingContent, $default, $lang);
+                    $finalDesc = self::maybeTranslateMeta($existingContent, $default, $lang, self::metaDescriptionTarget($lang));
                     if (!$seoManaged) {
-                        $finalDesc = self::truncateUtf8($finalDesc, self::META_DESCRIPTION_MAX, '...');
+                        $finalDesc = self::truncateMetaDescription($finalDesc, self::META_DESCRIPTION_MAX, $lang);
                     }
                     if ($finalDesc !== '') {
                         $existingMetaDesc->setAttribute('content', $finalDesc);
@@ -305,8 +305,8 @@ final class AI_SEO
             if ($shouldReplaceOgDesc && !($seoManaged && !$ogDescMissing)) {
                 $ogDesc = self::computeMetaDescription();
                 if ($ogDesc !== '') {
-                    $ogDesc = self::maybeTranslateMeta($ogDesc, $default, $lang);
-                    $ogDesc = self::truncateUtf8($ogDesc, self::META_DESCRIPTION_MAX, '...');
+                    $ogDesc = self::maybeTranslateMeta($ogDesc, $default, $lang, self::metaDescriptionTarget($lang));
+                    $ogDesc = self::truncateMetaDescription($ogDesc, self::META_DESCRIPTION_MAX, $lang);
                 }
             }
 
@@ -387,9 +387,9 @@ final class AI_SEO
                     if ($ogDescElem instanceof \DOMElement) {
                         $existingContent = trim((string) $ogDescElem->getAttribute('content'));
                         if ($existingContent !== '') {
-                            $translatedOgDesc = self::maybeTranslateMeta($existingContent, $default, $lang);
+                            $translatedOgDesc = self::maybeTranslateMeta($existingContent, $default, $lang, self::metaDescriptionTarget($lang));
                             if (!$seoManaged) {
-                                $translatedOgDesc = self::truncateUtf8($translatedOgDesc, self::META_DESCRIPTION_MAX, '...');
+                                $translatedOgDesc = self::truncateMetaDescription($translatedOgDesc, self::META_DESCRIPTION_MAX, $lang);
                             }
                             if ($translatedOgDesc !== '') {
                                 $ogDescElem->setAttribute('content', trim($translatedOgDesc));
@@ -676,9 +676,10 @@ final class AI_SEO
      * @param string $text
      * @param string $default
      * @param string $lang
+     * @param int    $maxChars Length the model is asked to stay within (0 = no limit), for meta descriptions.
      * @return string
      */
-    private static function maybeTranslateMeta($text, $default, $lang)
+    private static function maybeTranslateMeta($text, $default, $lang, int $maxChars = 0)
     {
         if (!is_string($text) || $text === '') {
             return '';
@@ -699,6 +700,9 @@ final class AI_SEO
         $ctx = [
             'website_context' => self::get_website_context(),
         ];
+        if ($maxChars > 0) {
+            $ctx['max_chars'] = $maxChars;
+        }
         $res = AI_Batch::translate_plan($plan, $default, $lang, $ctx);
         $segs = isset($res['segments']) && is_array($res['segments']) ? $res['segments'] : [];
         $translated = isset($segs['m']) ? (string) $segs['m'] : $text;
@@ -1128,26 +1132,96 @@ final class AI_SEO
     }
 
     /**
-     * Truncate a UTF-8 string at character boundary.
+     * Length a translated meta description should stay within, asked of the model so it rarely
+     * needs cutting: Chinese, Japanese and Korean characters take about twice the width of Latin
+     * ones in search results.
      *
-     * @param string $text
-     * @param int $max
-     * @param string $suffix
+     * @param string $lang
+     * @return int
+     */
+    private static function metaDescriptionTarget($lang): int
+    {
+        return in_array(self::baseLang($lang), ['zh', 'ja', 'ko'], true) ? 80 : 155;
+    }
+
+    /**
+     * Base language code: "zh-CN" and "pt_BR" become "zh" and "pt".
+     *
+     * @param string $lang
      * @return string
      */
-    private static function truncateUtf8($text, $max, $suffix)
+    private static function baseLang($lang): string
     {
-        $text = (string) $text;
-        if ($text === '') return '';
-        if (mb_strlen($text) <= $max) return $text;
-        $tr = mb_substr($text, 0, $max);
-        $lastSpace = mb_strrpos($tr, ' ');
-        if ($lastSpace !== false) {
-            $tr = mb_substr($tr, 0, $lastSpace);
-        } else {
-            $tr = mb_substr($tr, 0, max(0, $max - mb_strlen($suffix)));
+        $parts = preg_split('/[-_]/', strtolower((string) $lang));
+        return (string) ($parts[0] ?? '');
+    }
+
+    /**
+     * Shorten a meta description to at most $max characters without cutting a word in half.
+     * Prefers the last sentence end within the limit (no suffix then), then a word boundary:
+     * a space, or for languages written without spaces (Chinese, Japanese, Thai) a punctuation
+     * mark. Anything but a sentence end gets a single "…".
+     *
+     * @param string $text
+     * @param int    $max
+     * @param string $lang
+     * @return string
+     */
+    private static function truncateMetaDescription($text, $max, $lang)
+    {
+        $text = trim((string) $text);
+        if ($text === '' || mb_strlen($text) <= $max) {
+            return $text;
         }
-        return rtrim($tr) . $suffix;
+        $suffix = "\u{2026}";
+
+        // A sentence end in the second half of the limit: ". ! ?" followed by whitespace,
+        // or a full-width mark, which needs no space after it.
+        $minSentence = (int) floor($max * 0.4);
+        $window = mb_substr($text, 0, $max + 1);
+        if (preg_match_all('/[.!?](?=\s)|[\x{3002}\x{FF01}\x{FF1F}]/u', $window, $m, PREG_OFFSET_CAPTURE)) {
+            for ($i = count($m[0]) - 1; $i >= 0; $i--) {
+                $end = mb_strlen(substr($window, 0, $m[0][$i][1])) + 1;
+                if ($end > $max) {
+                    continue;
+                }
+                if ($end >= $minSentence) {
+                    return rtrim(mb_substr($text, 0, $end));
+                }
+                break;
+            }
+        }
+
+        // Otherwise cut at a word boundary, leaving room for the suffix.
+        $room = $max - mb_strlen($suffix);
+        $cut = mb_substr($text, 0, $room);
+        $next = mb_substr($text, $room, 1);
+        $noSpaces = in_array(self::baseLang($lang), ['zh', 'ja', 'th'], true);
+
+        $breakAt = null;
+        if ($noSpaces) {
+            if (preg_match_all('/[\x{3001}\x{FF0C}\x{3002},]/u', $cut, $p, PREG_OFFSET_CAPTURE)) {
+                $last = end($p[0]);
+                $breakAt = mb_strlen(substr($cut, 0, $last[1]));
+            }
+        }
+        if ($breakAt === null) {
+            if (preg_match('/\s/u', $next)) {
+                $breakAt = mb_strlen($cut);
+            } else {
+                $lastSpace = mb_strrpos($cut, ' ');
+                if ($lastSpace !== false && $lastSpace > 0) {
+                    $breakAt = $lastSpace;
+                }
+            }
+        }
+        if ($breakAt !== null && $breakAt > 0) {
+            $cut = mb_substr($cut, 0, $breakAt);
+        }
+
+        // Drop a dangling comma, dash or colon before the ellipsis.
+        $cut = preg_replace('/[\s,;:\-\x{2013}\x{2014}\x{3001}\x{FF0C}]+$/u', '', $cut);
+        return $cut . $suffix;
     }
 
     /**

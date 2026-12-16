@@ -137,4 +137,40 @@ final class LanguageRedirectTest extends TestCase
         ai_translate_use_locale_of('');
         $this->assertSame('en_US', $filter('en_US'));
     }
+
+    public function test_the_query_string_is_kept_after_the_language_path(): void
+    {
+        // Cookie redirect from /?nc=a1 went to /en/ without the query string.
+        $this->assertSame('https://example.com/en/?nc=a1', ai_translate_append_query('https://example.com/en/', 'nc=a1'));
+        // The language code must never end up behind the query string (/?psi=2en/).
+        $this->assertSame('/en/?psi=2', ai_translate_append_query(ai_translate_lang_prefixed_path('en', '/'), 'psi=2'));
+        $this->assertSame('/en/over-ons/?a=1&b%5B%5D=2', ai_translate_append_query('/en/over-ons/', '?a=1&b%5B%5D=2'));
+    }
+
+    public function test_an_existing_query_and_fragment_are_respected(): void
+    {
+        $this->assertSame('/en/?x=1&nc=a1', ai_translate_append_query('/en/?x=1', 'nc=a1'));
+        $this->assertSame('/en/?nc=a1#top', ai_translate_append_query('/en/#top', 'nc=a1'));
+        $this->assertSame('/en/', ai_translate_append_query('/en/', ''));
+    }
+
+    public function test_internal_language_parameters_are_dropped(): void
+    {
+        $this->assertSame('/en/?utm_source=x', ai_translate_append_query('/en/', 'lang=en&utm_source=x&switch_lang=en&_lang_switch=1'));
+        $this->assertSame('/en/', ai_translate_append_query('/en/', 'LANG=en'));
+        $this->assertSame('/en/?language=en', ai_translate_append_query('/en/', 'language=en'), 'only exact names');
+    }
+
+    public function test_redirect_target_uses_the_query_of_the_current_request(): void
+    {
+        $_SERVER['REQUEST_URI'] = '/?nc=a1';
+        Functions\when('esc_url_raw')->returnArg();
+        Functions\when('wp_unslash')->returnArg();
+        Functions\when('wp_parse_url')->alias(static fn ($url, $c = -1) => parse_url($url, $c));
+        try {
+            $this->assertSame('https://example.com/en/?nc=a1', ai_translate_redirect_target('https://example.com/en/'));
+        } finally {
+            unset($_SERVER['REQUEST_URI']);
+        }
+    }
 }
