@@ -29,6 +29,54 @@ function ai_translate_lang_prefixed_path(string $lang, string $path): string
 }
 
 /**
+ * Append a query string to a redirect target, after the path (and before any #fragment).
+ * Parameters only the plugin uses itself (lang, switch_lang, ...) are dropped, so a redirect
+ * never loops on them. Without this, /?nc=a1 with a language cookie went to /en/ and lost ?nc=a1.
+ *
+ * @param string   $url   Redirect target (absolute URL or path), may already have a query.
+ * @param string   $query Raw query string of the request, without "?".
+ * @param string[] $drop  Parameter names to leave out.
+ */
+function ai_translate_append_query(string $url, string $query, array $drop = ['lang', 'switch_lang', '_lang_switch', 'full_reset']): string
+{
+    $query = ltrim($query, '?');
+    if ($query === '') {
+        return $url;
+    }
+    $kept = [];
+    foreach (explode('&', $query) as $pair) {
+        if ($pair === '') {
+            continue;
+        }
+        $name = urldecode((string) strstr($pair . '=', '=', true));
+        $base = (string) preg_replace('/\[.*$/', '', $name);
+        if (in_array(strtolower($base), $drop, true)) {
+            continue;
+        }
+        $kept[] = $pair;
+    }
+    if ($kept === []) {
+        return $url;
+    }
+    $fragment = '';
+    $hashPos = strpos($url, '#');
+    if ($hashPos !== false) {
+        $fragment = substr($url, $hashPos);
+        $url = substr($url, 0, $hashPos);
+    }
+    $sep = strpos($url, '?') === false ? '?' : '&';
+    return $url . $sep . implode('&', $kept) . $fragment;
+}
+
+/**
+ * A redirect target with the query string of the current request appended.
+ */
+function ai_translate_redirect_target(string $url): string
+{
+    return ai_translate_append_query($url, (string) wp_parse_url(ai_translate_request_uri(), PHP_URL_QUERY));
+}
+
+/**
  * The path without its leading language segment, with a trailing slash ("/nl/over-ons" gives "/over-ons/").
  * Only the segment equal to $lang is removed; the root gives "/".
  */

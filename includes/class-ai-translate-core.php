@@ -2167,7 +2167,7 @@ final class AI_Translate_Core
      *
      * @param string|null $source_language The expected source language code (nullable/empty if unknown).
      * @param string $target_language The desired target language code.
-     * @param array $context Optional context array; supports 'website_context' and 'is_title'.
+     * @param array $context Optional context array; supports 'website_context', 'is_title' and 'max_chars'.
      * @return string
      */
     public static function build_translation_system_prompt($source_language, $target_language, array $context = [])
@@ -2178,6 +2178,10 @@ final class AI_Translate_Core
             ? "\n\nWebsite context: " . (string) $context['website_context']
             : '';
         $titleHint = isset($context['is_title']) && $context['is_title'] ? "\n- If the text is a title or menu label, keep it concise and natural." : '';
+        $maxChars = isset($context['max_chars']) ? (int) $context['max_chars'] : 0;
+        $lengthHint = $maxChars > 0
+            ? sprintf("\n- Each translated text is a meta description and MUST be at most %d characters long, spaces and punctuation included. If a faithful translation would be longer, rephrase it more concisely and end with a complete sentence; do not cut it off.", $maxChars)
+            : '';
 
         $prompt = sprintf(
             'You are a professional translation engine. Translate text from %s to %s.
@@ -2186,7 +2190,7 @@ final class AI_Translate_Core
         - The input text is in %s. You MUST translate every segment to %s. NEVER return source text unchanged.
         - Do NOT analyze or detect the language. Translate from %s to %s as instructed.
         - Even if input appears to already be in %s, still translate it to ensure proper %s output.
-        - Every word must be translated. The output MUST be entirely in %s.%s%s
+        - Every word must be translated. The output MUST be entirely in %s.%s%s%s
         
         TRANSLATION QUALITY STANDARDS:
         - Preserve the original meaning, intent, nuance, and tone of the %s source text. Do NOT add or remove information.
@@ -2219,6 +2223,7 @@ final class AI_Translate_Core
             $targetLangName,
             $websiteContext,
             $titleHint,
+            $lengthHint,
             $sourceLangName,
             $targetLangName,
             $targetLangName,

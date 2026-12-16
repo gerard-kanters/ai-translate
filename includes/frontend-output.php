@@ -49,7 +49,7 @@ add_action('template_redirect', function () {
     }
     $permalink = get_permalink($post);
     if ($permalink) {
-        wp_safe_redirect($permalink, 301);
+        wp_safe_redirect(ai_translate_redirect_target($permalink), 301);
         exit;
     }
 }, 1);
@@ -82,7 +82,7 @@ add_action('template_redirect', function () {
     }
 
     nocache_headers();
-    wp_safe_redirect(esc_url_raw($target_url), 301);
+    wp_safe_redirect(esc_url_raw(ai_translate_redirect_target($target_url)), 301);
     exit;
 }, 999);
 
@@ -199,7 +199,7 @@ add_action('template_redirect', function () {
             }
             \AITranslate\AI_Lang::set_current((string) $defaultLang);
             nocache_headers();
-            wp_safe_redirect(home_url(ai_translate_strip_lang_prefix($reqPath, $langFromUrl)), 302);
+            wp_safe_redirect(ai_translate_redirect_target(home_url(ai_translate_strip_lang_prefix($reqPath, $langFromUrl))), 302);
             exit;
         }
     }
@@ -210,7 +210,7 @@ add_action('template_redirect', function () {
             // Returning visitor with non-default language preference - redirect to their preferred URL
             nocache_headers();
             ai_translate_add_vary_headers();
-            wp_safe_redirect(home_url('/' . $cookieLang . '/'), 302);
+            wp_safe_redirect(ai_translate_redirect_target(home_url('/' . $cookieLang . '/')), 302);
             exit;
         }
         // Cookie is set to default language - serve default language page
@@ -234,7 +234,7 @@ add_action('template_redirect', function () {
         strtolower($cookieLang) !== strtolower((string) $defaultLang) && !$hasSearchParam) {
         nocache_headers();
         ai_translate_add_vary_headers();
-        wp_safe_redirect(home_url(ai_translate_lang_prefixed_path($cookieLang, $reqPath)), 302);
+        wp_safe_redirect(ai_translate_redirect_target(home_url(ai_translate_lang_prefixed_path($cookieLang, $reqPath))), 302);
         exit;
     }
 
@@ -269,7 +269,7 @@ add_action('template_redirect', function () {
                 nocache_headers();
                 ai_translate_add_vary_headers();
                 // For root: redirect to /{lang}/; for non-root: redirect to /{lang}{path}
-                wp_safe_redirect(home_url(ai_translate_lang_prefixed_path($detected, $reqPath)), 302);
+                wp_safe_redirect(ai_translate_redirect_target(home_url(ai_translate_lang_prefixed_path($detected, $reqPath))), 302);
                 exit;
             }
             // If detected == default, no redirect needed, just set language below
@@ -281,7 +281,7 @@ add_action('template_redirect', function () {
         if ($defaultLang && strtolower($cookieLang) !== strtolower((string) $defaultLang)) {
             nocache_headers();
             ai_translate_add_vary_headers();
-            wp_safe_redirect(home_url('/' . $cookieLang . '/'), 302);
+            wp_safe_redirect(ai_translate_redirect_target(home_url('/' . $cookieLang . '/')), 302);
             exit;
         }
     }
