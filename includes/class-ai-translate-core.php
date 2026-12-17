@@ -2167,7 +2167,8 @@ final class AI_Translate_Core
      *
      * @param string|null $source_language The expected source language code (nullable/empty if unknown).
      * @param string $target_language The desired target language code.
-     * @param array $context Optional context array; supports 'website_context', 'is_title' and 'max_chars'.
+     * @param array $context Optional context array; supports 'website_context', 'is_title', 'max_chars'
+     *                       and 'glossary_texts' (source texts; limits glossary rules to terms they contain).
      * @return string
      */
     public static function build_translation_system_prompt($source_language, $target_language, array $context = [])
@@ -2236,7 +2237,8 @@ final class AI_Translate_Core
             $sourceLangName
         );
 
-        $prompt .= self::build_glossary_prompt_hint((string) $target_language);
+        $glossaryTexts = isset($context['glossary_texts']) && is_array($context['glossary_texts']) ? $context['glossary_texts'] : null;
+        $prompt .= self::build_glossary_prompt_hint((string) $target_language, $glossaryTexts);
 
         return $prompt;
     }
@@ -2246,13 +2248,29 @@ final class AI_Translate_Core
      * Parses the 'glossary' setting (one term per line: "Bike = de: Fahrrad, nl: Fiets")
      * and enforces the configured translation of each source term for that language.
      *
-     * @param string $target_language Target language code.
-     * @return string Prompt fragment (empty when no rules apply to the target language).
+     * When texts are given, only rules whose source term occurs in one of them
+     * (see glossary_term_matches) are included.
+     *
+     * @param string             $target_language Target language code.
+     * @param array<string>|null $texts           Source texts of the request, or null for all rules.
+     * @return string Prompt fragment (empty when no rules apply).
      */
-    private static function build_glossary_prompt_hint($target_language)
+    private static function build_glossary_prompt_hint($target_language, ?array $texts = null)
     {
         $rules = [];
         foreach (self::glossary_rules((string) $target_language) as [$source, $term]) {
+            if ($texts !== null) {
+                $found = false;
+                foreach ($texts as $text) {
+                    if (self::glossary_term_matches((string) $text, $source)) {
+                        $found = true;
+                        break;
+                    }
+                }
+                if (!$found) {
+                    continue;
+                }
+            }
             $rules[] = sprintf("Translate '%s' exactly as '%s'", $source, $term);
         }
         if (empty($rules)) {
@@ -2323,11 +2341,47 @@ final class AI_Translate_Core
         }
         $matched = [];
         foreach ($rules as [$source, $term]) {
-            if (mb_stripos($text, $source) !== false) {
+            if (self::glossary_term_matches($text, $source)) {
                 $matched[] = $source . '=' . $term;
             }
         }
         return $matched === [] ? '' : substr(md5(implode("\n", $matched)), 0, 8);
+    }
+
+    /**
+     * Whether a glossary source term occurs in a text as a whole word (case-insensitive).
+     *
+     * A term edge that is a letter or digit must not touch another letter or digit, so "AIR"
+     * does not match "populair" or "repair". Scripts written without spaces between words
+     * (Chinese, Japanese, Thai, Lao, Khmer, Myanmar) have no word boundaries: when the term's
+     * edge or the neighbouring character belongs to such a script, plain substring matching
+     * applies. Hyphens, dots, spaces and digits inside a term are matched literally.
+     *
+     * @param string $text Source text.
+     * @param string $term Glossary source term.
+     * @return bool
+     */
+    public static function glossary_term_matches(string $text, string $term): bool
+    {
+        if ($term === '' || $text === '') {
+            return false;
+        }
+        static $patterns = [];
+        if (!isset($patterns[$term])) {
+            $word = '[\p{L}\p{N}\p{M}]';
+            $noSpace = '[\p{Han}\p{Hiragana}\p{Katakana}\p{Thai}\p{Lao}\p{Khmer}\p{Myanmar}\x{3005}\x{30FC}]';
+            // Boundary checks only for an edge that is a letter/digit outside the no-space scripts
+            $wordEdge = '(?!' . $noSpace . ')' . $word;
+            $left = preg_match('/^' . $wordEdge . '/u', $term) === 1 ? '(?:(?<!' . $word . ')|(?<=' . $noSpace . '))' : '';
+            $right = preg_match('/' . $wordEdge . '\p{M}*$/u', $term) === 1 ? '(?:(?!' . $word . ')|(?=' . $noSpace . '))' : '';
+            $patterns[$term] = '/' . $left . preg_quote($term, '/') . $right . '/iu';
+        }
+        $result = @preg_match($patterns[$term], $text);
+        if ($result === false) {
+            // Invalid UTF-8 in text or term: fall back to the plain substring check.
+            return mb_stripos($text, $term) !== false;
+        }
+        return $result === 1;
     }
 
     /**

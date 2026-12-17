@@ -49,8 +49,6 @@ final class AI_Batch
             return ['segments' => [], 'map' => []];
         }
 
-        // Build prompt with minimal deterministic context
-        $system = self::buildSystemPrompt($source, $target, $context);
         $endpointPath = AI_Translate_Core::get_model_endpoint_path($model);
         $endpoint = rtrim($baseUrl, '/') . $endpointPath;
         $isResponses = ($endpointPath === '/responses');
@@ -197,6 +195,9 @@ final class AI_Batch
             }
             return ['segments' => $final, 'map' => [], 'provisional' => $provisionalUsed];
         }
+
+        // Build prompt with minimal deterministic context; glossary rules only for terms in these texts
+        $system = self::buildSystemPrompt($source, $target, $context + ['glossary_texts' => array_column($workSegments, 'text')]);
 
         // Optimized chunk sizes: larger batches = fewer API calls = faster translations
         // Modern models (GPT-4, GPT-5, Gemini, Claude) handle 15-20 segments easily
@@ -629,7 +630,7 @@ final class AI_Batch
         foreach (array_chunk($jobs, 13, true) as $chunk) {
             $requests = [];
             foreach ($chunk as $lang => $work) {
-                $system = self::buildSystemPrompt($source, $lang, $context);
+                $system = self::buildSystemPrompt($source, $lang, $context + ['glossary_texts' => array_column($work, 'text')]);
                 $body = self::buildApiBody($model, $system, self::buildUserPayload($work), $provider, $isResponses);
                 $requests[$lang] = [
                     'url' => $endpoint,
