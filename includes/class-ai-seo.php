@@ -311,35 +311,29 @@ final class AI_SEO
             }
 
             $ogImage = '';
+            $ogImageInfo = null;
             if ($ogImageMissing || $shouldReplaceOgImage) {
                 if ($shouldReplaceOgImage) {
                     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook prefixed with plugin slug equivalent (ai_translate)
                     $logoId = apply_filters('ai_translate_homepage_logo_id', null);
                     if ($logoId && $logoId > 0) {
-                        $url = wp_get_attachment_image_url($logoId, 'large');
-                        if (is_string($url) && $url !== '') {
-                            $ogImage = (string) $url;
-                        }
+                        $ogImageInfo = self::socialImage((int) $logoId);
                     }
                 }
-                if ($ogImage === '' && is_singular()) {
+                if ($ogImageInfo === null && is_singular()) {
                     $postId = get_queried_object_id();
                     if ($postId && has_post_thumbnail($postId)) {
-                        $imgId = get_post_thumbnail_id($postId);
-                        $url = wp_get_attachment_image_url($imgId, 'large');
-                        if (is_string($url) && $url !== '') {
-                            $ogImage = (string) $url;
-                        }
+                        $ogImageInfo = self::socialImage((int) get_post_thumbnail_id($postId));
                     }
                 }
-                if ($ogImage === '') {
+                if ($ogImageInfo === null) {
                     $logoId = get_theme_mod('custom_logo');
                     if ($logoId) {
-                        $url = wp_get_attachment_image_url($logoId, 'large');
-                        if (is_string($url) && $url !== '') {
-                            $ogImage = (string) $url;
-                        }
+                        $ogImageInfo = self::socialImage((int) $logoId);
                     }
+                }
+                if ($ogImageInfo !== null) {
+                    $ogImage = $ogImageInfo['url'];
                 }
             }
 
@@ -411,6 +405,9 @@ final class AI_SEO
                     $meta->setAttribute('content', esc_url_raw($ogImage));
                     $head->appendChild($meta);
                     $head->appendChild($doc->createTextNode("\n"));
+                }
+                if ($ogImageInfo !== null) {
+                    self::syncOgImageProperties($xpath, $ogImageInfo);
                 }
             }
             if ($isTranslatedLang) {
@@ -1129,6 +1126,136 @@ final class AI_SEO
         $q = sprintf('//meta[translate(@property, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")="%s"]', strtolower($prop));
         $nodes = $xpath->query($q);
         return !($nodes && $nodes->length > 0);
+    }
+
+    /** Largest original file used for og:image; bigger files are often refused by social platforms. */
+    private const SOCIAL_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+
+    /**
+     * Image of an attachment that social platforms can show (JPEG, PNG or GIF).
+     *
+     * Plugins that map uploads to AVIF or WebP make wp_get_attachment_image_url() return such a
+     * file, which LinkedIn and others do not display. In that case the original upload is used
+     * when it is JPEG, PNG or GIF and below 5 MB, otherwise a JPEG copy of the size from the
+     * attachment's 'sources' metadata. Without either the regular image is kept.
+     *
+     * @param int    $attachmentId
+     * @param string $size
+     * @return array{url:string,width:int,height:int,mime:string}|null
+     */
+    public static function socialImage(int $attachmentId, string $size = 'large'): ?array
+    {
+        if ($attachmentId <= 0) {
+            return null;
+        }
+        $src = wp_get_attachment_image_src($attachmentId, $size);
+        if (!is_array($src) || !is_string($src[0] ?? null) || $src[0] === '') {
+            return null;
+        }
+        $url = (string) $src[0];
+        $current = [
+            'url' => $url,
+            'width' => (int) ($src[1] ?? 0),
+            'height' => (int) ($src[2] ?? 0),
+            'mime' => self::imageMimeFromName($url),
+        ];
+        if (!in_array($current['mime'], ['image/avif', 'image/webp'], true)) {
+            return $current;
+        }
+
+        $originalUrl = wp_get_original_image_url($attachmentId);
+        $originalPath = wp_get_original_image_path($attachmentId);
+        if (is_string($originalUrl) && $originalUrl !== '' && is_string($originalPath) && $originalPath !== '') {
+            $mime = self::imageMimeFromName($originalPath);
+            $bytes = @filesize($originalPath);
+            if (self::isSocialMime($mime) && is_int($bytes) && $bytes > 0 && $bytes < self::SOCIAL_IMAGE_MAX_BYTES) {
+                $dims = wp_getimagesize($originalPath);
+                return [
+                    'url' => $originalUrl,
+                    'width' => is_array($dims) ? (int) ($dims[0] ?? 0) : 0,
+                    'height' => is_array($dims) ? (int) ($dims[1] ?? 0) : 0,
+                    'mime' => $mime,
+                ];
+            }
+        }
+
+        $meta = wp_get_attachment_metadata($attachmentId);
+        if (is_array($meta)) {
+            $sized = $meta['sizes'][$size] ?? null;
+            $entry = is_array($sized) ? $sized : $meta;
+            $file = $entry['sources']['image/jpeg']['file'] ?? '';
+            if (is_string($file) && $file !== '') {
+                $base = substr($url, 0, (int) strrpos($url, '/') + 1);
+                return [
+                    'url' => $base . wp_basename($file),
+                    'width' => (int) ($entry['width'] ?? 0),
+                    'height' => (int) ($entry['height'] ?? 0),
+                    'mime' => 'image/jpeg',
+                ];
+            }
+        }
+
+        return $current;
+    }
+
+    /**
+     * Keep og:image:width, og:image:height, og:image:type and og:image:secure_url in line with
+     * the image written to og:image, where the page already has those tags.
+     *
+     * @param \DOMXPath $xpath
+     * @param array{url:string,width:int,height:int,mime:string} $image
+     */
+    private static function syncOgImageProperties(\DOMXPath $xpath, array $image): void
+    {
+        $values = [
+            'og:image:width' => $image['width'] > 0 ? (string) $image['width'] : '',
+            'og:image:height' => $image['height'] > 0 ? (string) $image['height'] : '',
+            'og:image:type' => $image['mime'],
+            'og:image:secure_url' => stripos($image['url'], 'https://') === 0 ? esc_url_raw($image['url']) : '',
+        ];
+        foreach ($values as $prop => $value) {
+            if ($value === '') {
+                continue;
+            }
+            $nodes = $xpath->query(sprintf('//meta[translate(@property, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")="%s"]', $prop));
+            if ($nodes && $nodes->length > 0) {
+                $node = $nodes->item(0);
+                if ($node instanceof \DOMElement) {
+                    $node->setAttribute('content', $value);
+                }
+            }
+        }
+    }
+
+    /**
+     * Image type from a file name or URL, by extension.
+     *
+     * @param string $name
+     * @return string
+     */
+    private static function imageMimeFromName(string $name): string
+    {
+        $path = (string) wp_parse_url($name, PHP_URL_PATH);
+        $ext = strtolower(pathinfo($path !== '' ? $path : $name, PATHINFO_EXTENSION));
+        $map = [
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'jpe' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'avif' => 'image/avif',
+        ];
+        return $map[$ext] ?? '';
+    }
+
+    /**
+     * @param string $mime
+     * @return bool
+     */
+    private static function isSocialMime(string $mime): bool
+    {
+        return in_array($mime, ['image/jpeg', 'image/png', 'image/gif'], true);
     }
 
     /**

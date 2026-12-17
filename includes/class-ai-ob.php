@@ -487,7 +487,7 @@ final class AI_OB
         // Implement cache locking to prevent race conditions from concurrent requests
         // When multiple spiders/crawlers hit the same uncached page simultaneously,
         // only the first request generates the translation while others wait
-        $lockKey = 'ai_translate_lock_' . md5($key);
+        $lockKey = self::cache_lock_key($key);
         $maxLockWait = 30; // Maximum seconds to wait for lock
         $lockAcquired = false;
 
@@ -1615,6 +1615,40 @@ final class AI_OB
         // which uses headers and status codes, not external HTTP requests.
         // This check is not critical for the plugin's core functionality.
         return false;
+    }
+
+    /**
+     * Name of the page-generation lock for a page cache key.
+     *
+     * @param string $cacheKey Key from AI_Cache::key().
+     * @return string
+     */
+    public static function cache_lock_key($cacheKey)
+    {
+        return 'ai_translate_lock_' . md5((string) $cacheKey);
+    }
+
+    /**
+     * Whether another request is generating the page for this lock right now.
+     * Reads past the per-request option cache, so a caller that polls sees the lock go away.
+     *
+     * @param string $lockKey From cache_lock_key().
+     * @return bool
+     */
+    public static function is_cache_lock_held($lockKey)
+    {
+        $ttl = 120;
+        if (wp_using_ext_object_cache()) {
+            return wp_cache_get($lockKey, 'ai_translate_locks', true) !== false;
+        }
+
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- must bypass the option cache to see a lock taken by another request
+        $since = $wpdb->get_var($wpdb->prepare(
+            "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1",
+            '_ai_tr_lock_' . md5((string) $lockKey)
+        ));
+        return $since !== null && is_numeric($since) && (time() - (int) $since) <= $ttl;
     }
 
     /**
