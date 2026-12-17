@@ -353,6 +353,22 @@ function warm_cache_route_id($post_id)
 }
 
 /**
+ * Whether a fetched page is in the requested language, judged by its <html lang>.
+ * A page without a lang attribute is given the benefit of the doubt.
+ *
+ * @param string $html      Response body.
+ * @param string $lang_code Requested language code (e.g. 'cs').
+ * @return bool
+ */
+function warm_cache_body_in_language($html, $lang_code)
+{
+    if (!preg_match('/<html\b[^>]*\blang=["\']?([a-zA-Z]{2,3})/i', (string) $html, $m)) {
+        return true;
+    }
+    return strtolower($m[1]) === strtolower((string) $lang_code);
+}
+
+/**
  * Warm cache for multiple languages in parallel using curl_multi.
  *
  * @param int $post_id Post ID to warm cache for
@@ -414,6 +430,15 @@ function warm_cache_batch($post_id, $base_path, $lang_codes)
         } catch (\Throwable $e) {
             $responses = [];
         }
+    }
+
+    // How long this batch may wait, in total, for pages another request is still translating.
+    // Stays well inside the execution time limit (150s for the AJAX request).
+    $wait_deadline = microtime(true) + 60;
+    $time_limit = (int) ini_get('max_execution_time');
+    if ($time_limit > 0) {
+        $request_start = isset($_SERVER['REQUEST_TIME_FLOAT']) ? (float) $_SERVER['REQUEST_TIME_FLOAT'] : microtime(true);
+        $wait_deadline = min($wait_deadline, $request_start + $time_limit - 15);
     }
 
     foreach ($lang_codes as $lang_code) {
@@ -494,7 +519,31 @@ function warm_cache_batch($post_id, $base_path, $lang_codes)
                         break;
                     }
                 }
-                
+
+                // Another request (a second warmer, the warm-up after publishing, a visitor) may
+                // be translating this page right now. Ours then gave up waiting on its lock and got
+                // the untranslated page. Wait for that request to write the file instead of
+                // reporting a failure.
+                $lock_key = AI_OB::cache_lock_key($cache_key);
+                if (!$found && $cache_file && AI_OB::is_cache_lock_held($lock_key)) {
+                    while (microtime(true) < $wait_deadline && AI_OB::is_cache_lock_held($lock_key)) {
+                        usleep(500000);
+                        clearstatcache(true, $cache_file);
+                        if (file_exists($cache_file)) {
+                            break;
+                        }
+                    }
+                    clearstatcache(true, $cache_file);
+                    if (file_exists($cache_file)) {
+                        AI_Cache_Meta::insert($post_id, $lang_code, $cache_file, md5($cache_key));
+                        $results[$lang_code] = array('success' => true, 'error' => '');
+                        $found = true;
+                    } elseif (AI_OB::is_cache_lock_held($lock_key)) {
+                        $results[$lang_code] = array('success' => false, 'skipped' => true, 'error' => '');
+                        continue;
+                    }
+                }
+
                 if (!$found) {
                     // Provide more detailed error message
                     $error_detail = __('Cache file not generated', 'ai-translate');
@@ -524,11 +573,14 @@ function warm_cache_batch($post_id, $base_path, $lang_codes)
                     }
 
                     // Fallback: take the HTML response we just fetched and write it to cache directly
-                    // Only if it looks like valid, complete HTML (not binary/gzip/truncated).
+                    // Only if it looks like valid, complete HTML (not binary/gzip/truncated) and is
+                    // in the requested language: when translation was skipped (lock timeout, API
+                    // failure) the response is the untranslated page, which must not be cached.
                     // CURLOPT_ENCODING already handles gzip decompression.
                     if (!empty($response_body)
                         && stripos($response_body, '<html') !== false
                         && stripos($response_body, '</body>') !== false
+                        && warm_cache_body_in_language($response_body, $lang_code)
                     ) {
                         \AITranslate\AI_Cache::set($cache_key, $response_body);
                         if ($cache_file && file_exists($cache_file)) {
@@ -812,6 +864,9 @@ function ajax_warm_post_cache()
             foreach ($results as $lang_code => $result) {
                 if ($result['success']) {
                     $warmed++;
+                } elseif (!empty($result['skipped'])) {
+                    // Another request is still generating this page; it will cache it.
+                    $skipped++;
                 } else {
                     $errors[] = sprintf(/* translators: %1$s: string value, %2$s: string value */ __('Error for %1$s: %2$s', 'ai-translate'), $lang_code, $result['error']);
                 }
