@@ -53,27 +53,9 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
 
     $flags_url = plugin_dir_url(AI_TRANSLATE_PLUGIN_FILE) . 'assets/flags/';
 
-    // Languages that are translated (detectable) but not listed in the switcher. They are
-    // rendered hidden; language-switcher.js shows the one matching the visitor's browser
-    // language. Done client-side so cached HTML stays the same for every visitor.
-    $browser_only = array_values(array_diff(
-        array_map('sanitize_key', array_map('strval', \AITranslate\AI_Translate_Core::detectable_languages())),
-        array_map('sanitize_key', array_map('strval', $enabled_languages))
-    ));
-    $browser_items = static function ($menuitem) use ($browser_only, $current_lang, $default_language, $path_no_lang, $switcher_post_id, $show_flags, $show_codes, $flags_url) {
-        $html = '';
-        foreach ($browser_only as $lang_code) {
-            if ($lang_code === '' || $lang_code === $current_lang) continue;
-            $lang_label = strtoupper($lang_code);
-            $lang_url = esc_url(ai_translate_switcher_href($lang_code, $default_language, $path_no_lang, $switcher_post_id));
-            $html .= '<a href="' . $lang_url . '" class="ai-language-item"' . ($menuitem ? ' role="menuitem"' : '') . ' data-lang="' . esc_attr($lang_code) . '" data-ai-browser-lang="1" data-ai-trans-skip="1" hidden>';
-            if ($show_flags) $html .= '<img src="' . esc_url($flags_url . $lang_code . '.png') . '" alt="' . esc_attr($lang_label) . '" class="ai-language-flag" width="20" height="14" loading="lazy" />';
-            if ($show_codes) $html .= '<span class="ai-language-code">' . esc_html($lang_label) . '</span>';
-            $html .= '</a>';
-        }
-        return $html;
-    };
-
+    // The visitor's own language, when translated but not listed here, is added in the
+    // browser by language-switcher.js (from the page's hreflang links), so the HTML stays
+    // identical for every visitor and can be cached.
     if ($type === 'inline') {
         $output = '<div class="ai-language-switcher-inline ' . esc_attr($class) . '" data-current-lang="' . esc_attr($current_lang) . '" data-ai-trans-skip="1">';
         foreach ($enabled_languages as $lang_code) {
@@ -88,7 +70,6 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
             if ($show_codes) $output .= '<span class="ai-language-code">' . esc_html($lang_label) . '</span>';
             $output .= '</a>';
         }
-        $output .= $browser_items(false);
         $output .= '</div>';
     } else {
         $unique_id = 'ai-trans-' . wp_generate_password(8, false);
@@ -114,7 +95,6 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
             if ($show_codes) $output .= '<span class="ai-language-code">' . esc_html($lang_label) . '</span>';
             $output .= '</a>';
         }
-        $output .= $browser_items(true);
         if ($credit) {
             $output .= '<div class="ai-language-credit" role="none"><a href="' . esc_url('https://netcare.nl/product/ai-translate-voor-wordpress/') . '" target="_blank" rel="noopener" tabindex="-1">AI Translate</a></div>';
         }

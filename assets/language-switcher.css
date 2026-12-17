@@ -410,7 +410,9 @@
     overflow-y: auto;
 }
 
-.ai-language-item[hidden] {
+/* Leftover hidden items in pages cached by an earlier version; language-switcher.js removes them. */
+.ai-language-item[data-ai-browser-lang],
+.menu-item-language-switcher .ai-language-switcher-inline .ai-language-item[data-ai-browser-lang] {
     display: none !important;
 }
 
