@@ -61,9 +61,11 @@
     }
 
     /**
-     * Show the visitor's own language when it is translated but not listed in the switcher.
-     * Walks the browser languages in order of preference: stops at the first one the switcher
-     * already offers (or that is the current page language), or reveals its hidden item.
+     * Add the visitor's own language to the switcher when the site translates it (it has an
+     * hreflang link in <head>) but the switcher does not list it. Built in the browser only:
+     * the server HTML is the same for everyone, so page caches never hold this item.
+     * Walks the browser languages in order of preference and stops at the first one that is
+     * the current language, already listed, or translated.
      */
     function revealBrowserLanguage() {
         const prefs = (navigator.languages && navigator.languages.length)
@@ -80,23 +82,64 @@
             return;
         }
 
+        // Translated languages and their URL for this page, from the hreflang links.
+        const alternates = {};
+        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(link) {
+            const code = (link.getAttribute('hreflang') || '').toLowerCase();
+            const href = link.getAttribute('href') || '';
+            if (/^[a-z]{2}$/.test(code) && href) {
+                alternates[code] = href;
+            }
+        });
+
+        const pageLang = (document.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase();
+
         document.querySelectorAll('.ai-language-switcher-dropdown, .ai-language-switcher-inline').forEach(function(switcher) {
-            if (!switcher.querySelector('.ai-language-item[data-ai-browser-lang]')) {
+            // Pages cached by an earlier version hold hidden items for these languages; they
+            // would count as "already listed", so drop them before checking.
+            switcher.querySelectorAll('.ai-language-item[data-ai-browser-lang]').forEach(function(old) {
+                old.parentNode.removeChild(old);
+            });
+            const template = switcher.querySelector('.ai-language-item[data-lang]');
+            if (!template) {
                 return;
             }
-            const current = (switcher.getAttribute('data-current-lang') || '').toLowerCase();
+            const current = (switcher.getAttribute('data-current-lang') || pageLang).toLowerCase();
             for (let i = 0; i < codes.length; i++) {
                 const code = codes[i];
-                if (code === current || switcher.querySelector('.ai-language-item[data-lang="' + code + '"]:not([data-ai-browser-lang])')) {
+                if (code === current || switcher.querySelector('.ai-language-item[data-lang="' + code + '"]')) {
                     return;
                 }
-                const extra = switcher.querySelector('.ai-language-item[data-ai-browser-lang][data-lang="' + code + '"]');
-                if (extra) {
-                    extra.removeAttribute('hidden');
+                if (alternates[code]) {
+                    addSwitcherItem(template, code, alternates[code]);
                     return;
                 }
             }
         });
+    }
+
+    /**
+     * Copy an existing switcher item for another language and place it after the last item.
+     */
+    function addSwitcherItem(template, code, href) {
+        const oldCode = (template.getAttribute('data-lang') || '').toLowerCase();
+        const label = code.toUpperCase();
+        const item = template.cloneNode(true);
+        item.setAttribute('href', href);
+        item.setAttribute('data-lang', code);
+        item.classList.remove('current');
+        item.removeAttribute('aria-current');
+        item.querySelectorAll('img').forEach(function(img) {
+            const src = img.getAttribute('src') || '';
+            img.setAttribute('src', src.replace(new RegExp('/' + oldCode + '\\.png(?=$|\\?)'), '/' + code + '.png'));
+            img.setAttribute('alt', label);
+        });
+        item.querySelectorAll('.ai-language-code').forEach(function(span) {
+            span.textContent = label;
+        });
+        const items = template.parentNode.querySelectorAll('.ai-language-item');
+        const last = items[items.length - 1];
+        last.parentNode.insertBefore(item, last.nextSibling);
     }
 
     /**
