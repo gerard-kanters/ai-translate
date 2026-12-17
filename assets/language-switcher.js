@@ -14,6 +14,8 @@
      * Initialize all language switcher dropdowns
      */
     function initLanguageSwitchers() {
+        revealBrowserLanguage();
+
         const switchers = document.querySelectorAll('.ai-language-switcher-dropdown');
 
         switchers.forEach(function(switcher) {
@@ -54,6 +56,45 @@
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeAllDropdowns();
+            }
+        });
+    }
+
+    /**
+     * Show the visitor's own language when it is translated but not listed in the switcher.
+     * Walks the browser languages in order of preference: stops at the first one the switcher
+     * already offers (or that is the current page language), or reveals its hidden item.
+     */
+    function revealBrowserLanguage() {
+        const prefs = (navigator.languages && navigator.languages.length)
+            ? navigator.languages
+            : [navigator.language || ''];
+        const codes = [];
+        prefs.forEach(function(p) {
+            const code = String(p || '').slice(0, 2).toLowerCase();
+            if (code && codes.indexOf(code) === -1) {
+                codes.push(code);
+            }
+        });
+        if (!codes.length) {
+            return;
+        }
+
+        document.querySelectorAll('.ai-language-switcher-dropdown, .ai-language-switcher-inline').forEach(function(switcher) {
+            if (!switcher.querySelector('.ai-language-item[data-ai-browser-lang]')) {
+                return;
+            }
+            const current = (switcher.getAttribute('data-current-lang') || '').toLowerCase();
+            for (let i = 0; i < codes.length; i++) {
+                const code = codes[i];
+                if (code === current || switcher.querySelector('.ai-language-item[data-lang="' + code + '"]:not([data-ai-browser-lang])')) {
+                    return;
+                }
+                const extra = switcher.querySelector('.ai-language-item[data-ai-browser-lang][data-lang="' + code + '"]');
+                if (extra) {
+                    extra.removeAttribute('hidden');
+                    return;
+                }
             }
         });
     }
