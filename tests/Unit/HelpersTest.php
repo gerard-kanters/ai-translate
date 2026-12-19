@@ -12,6 +12,7 @@ use function AITranslate\lang_is_offered;
 use function AITranslate\ajax_guard;
 use function AITranslate\locale_fallbacks;
 use function AITranslate\per_domain_text;
+use function AITranslate\language_columns;
 
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\ajax_guard')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\locale_fallbacks')]
@@ -417,5 +418,20 @@ final class HelpersTest extends TestCase
         $this->assertSame('Shared', per_domain_text($settings, 'homepage_meta_description', 'c.com'), 'missing falls back');
         $this->assertSame('', per_domain_text($settings, 'homepage_meta_description', 'c.com', false), 'the admin field shows only the domain value');
         $this->assertSame('Shared', per_domain_text(['multi_domain_caching' => true, 'homepage_meta_description' => 'Shared', 'homepage_meta_description_per_domain' => 'broken'], 'homepage_meta_description', 'a.com'));
+    }
+
+    public function test_language_columns_always_gives_three_columns(): void
+    {
+        $this->assertSame([['nl' => 'Dutch'], [], []], language_columns(['nl' => 'Dutch']));
+        $this->assertSame([[], [], []], language_columns([]));
+    }
+
+    public function test_language_columns_puts_the_overflow_in_the_last_column(): void
+    {
+        $languages = ['a' => 'A', 'b' => 'B', 'c' => 'C', 'd' => 'D', 'e' => 'E', 'f' => 'F', 'g' => 'G'];
+        $this->assertSame(
+            [['a' => 'A', 'b' => 'B'], ['c' => 'C', 'd' => 'D'], ['e' => 'E', 'f' => 'F', 'g' => 'G']],
+            language_columns($languages, 2)
+        );
     }
 }

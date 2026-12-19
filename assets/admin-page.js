@@ -307,11 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 opt.selected = true;
                 selectedModel.appendChild(opt);
             }
-            var customOpt = document.createElement('option');
-            customOpt.value = 'custom';
-            customOpt.textContent = strings.selectCustom || 'Select...';
-            if (!model) customOpt.selected = true;
-            selectedModel.appendChild(customOpt);
+            appendCustomOption(!model);
             
             // Trigger change event
             var event = new Event('change');
@@ -326,13 +322,138 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 700);
         } else {
             // No provider selected
-            var placeholderOpt = document.createElement('option');
-            placeholderOpt.value = '';
-            placeholderOpt.textContent = strings.selectApiProviderFirst || 'Select API Provider first...';
-            placeholderOpt.disabled = true;
-            placeholderOpt.selected = true;
-            selectedModel.appendChild(placeholderOpt);
+            setModelPlaceholder(strings.selectApiProviderFirst || 'Select API Provider first...');
         }
+    }
+
+    /**
+     * Replace the model list by one disabled, selected line (a hint or the reason there is no list).
+     * @param {string} text
+     */
+    function setModelPlaceholder(text) {
+        if (!selectedModel) {
+            return;
+        }
+        selectedModel.innerHTML = '';
+        var opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = text;
+        opt.disabled = true;
+        opt.selected = true;
+        selectedModel.appendChild(opt);
+    }
+
+    /**
+     * @param {string[]} models
+     * @param {string} selected - Model to select, if it is in the list
+     */
+    function appendModelOptions(models, selected) {
+        models.forEach(function (modelId) {
+            var opt = document.createElement('option');
+            opt.value = modelId;
+            opt.textContent = modelId;
+            opt.selected = modelId === selected;
+            selectedModel.appendChild(opt);
+        });
+    }
+
+    /** The "custom" entry at the end of a custom provider's list, which opens the manual model field. */
+    function appendCustomOption(selected) {
+        var customOpt = document.createElement('option');
+        customOpt.value = 'custom';
+        customOpt.textContent = strings.selectCustom || 'Select...';
+        customOpt.selected = selected;
+        selectedModel.appendChild(customOpt);
+    }
+
+    /** What came with the model list: which models always think, and prices. */
+    function applyModelInfo(info) {
+        alwaysThinkingModels = info.always_thinking || {};
+        modelPrices = info.prices || {};
+        updateThinkingWarning();
+        // The list is in: the manual model field belongs only to a selected "custom" entry.
+        toggleCustomModelField();
+    }
+
+    /**
+     * Request for ai_translate_get_models, or null while the API URL or key is missing (a hint is shown then).
+     * @param {?string} provider - Provider to ask for; null sends none
+     * @returns {?FormData}
+     */
+    function buildModelsRequest(provider) {
+        var apiKey = apiKeyInput ? apiKeyInput.value.trim() : '';
+        if (!getSelectedApiUrl() || !apiKey) {
+            setModelPlaceholder(strings.enterApiKeyFirst || 'Enter API Key first...');
+            if (apiStatusSpan) apiStatusSpan.textContent = strings.enterApiKeyToLoadModels || 'Enter API Key first to load models.';
+            // Hide custom model field when no API key
+            if (customModelDiv) {
+                customModelDiv.style.display = 'none';
+            }
+            return null;
+        }
+        if (apiStatusSpan) apiStatusSpan.textContent = strings.loadingModels || 'Loading models...';
+
+        var data = new FormData();
+        data.append('action', 'ai_translate_get_models');
+        data.append('nonce', aiTranslateAdmin.getModelsNonce);
+        data.append('api_key', apiKey);
+        if (provider !== null) {
+            data.append('api_provider', provider);
+            if (provider === 'custom' && customApiUrlInput) {
+                data.append('custom_api_url_value', customApiUrlInput.value);
+            }
+        }
+        return data;
+    }
+
+    /** Whether an error from the models request points at a wrong or refused API key. */
+    function isInvalidKeyError(message) {
+        var lower = message.toLowerCase();
+        return lower.indexOf('onjuiste key') === 0 ||
+            ['invalid', 'unauthorized', 'authentication', '401', '403', 'forbidden'].some(function (word) {
+                return lower.indexOf(word) !== -1;
+            });
+    }
+
+    /** Status line for a models request without a list. */
+    function modelErrorStatus(message, invalidKey) {
+        if (invalidKey) {
+            var lower = message.toLowerCase();
+            if (lower.indexOf('invalid key') === 0 || lower.indexOf('onjuiste key') === 0) {
+                return message; // PHP already said it
+            }
+            return (strings.invalidKey || 'Invalid key') + (message ? ': ' + message : '');
+        }
+        return (strings.noModelsFound || 'No models found') + ': ' + (message || strings.unknownError || 'Unknown error');
+    }
+
+    /**
+     * The models request gave no list. A provider without a /models endpoint gets the manual model
+     * field; otherwise the status says why. With replaceList the dropdown shows the reason as well.
+     */
+    function showModelsUnavailable(resp, replaceList) {
+        var errorMessage = (resp.data && resp.data.message) ? resp.data.message : '';
+        if (resp.data && resp.data.no_models_endpoint) {
+            if (selectedModel) {
+                selectedModel.innerHTML = '';
+                var manualOpt = document.createElement('option');
+                manualOpt.value = 'custom';
+                manualOpt.textContent = strings.enterModelManually || 'Enter model name manually';
+                manualOpt.selected = true;
+                selectedModel.appendChild(manualOpt);
+            }
+            alwaysThinkingModels = {};
+            modelPrices = {};
+            updateThinkingWarning();
+            if (customModelDiv) customModelDiv.style.display = '';
+            if (apiStatusSpan) apiStatusSpan.textContent = errorMessage || (strings.enterModelManually || 'Enter model name manually');
+            return;
+        }
+        var invalidKey = isInvalidKeyError(errorMessage);
+        if (replaceList) {
+            setModelPlaceholder(invalidKey ? (strings.invalidKey || 'Invalid key') : (strings.noModelsFound || 'No models found'));
+        }
+        if (apiStatusSpan) apiStatusSpan.textContent = modelErrorStatus(errorMessage, invalidKey);
     }
 
     /**
@@ -341,38 +462,9 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param {string} currentModel - Currently selected model to maintain selection
      */
     function loadModelsForProvider(provider, currentModel) {
-        var apiUrl = getSelectedApiUrl();
-        var apiKey = apiKeyInput ? apiKeyInput.value.trim() : '';
-        var strings = aiTranslateAdmin.strings || {};
-
-        if (!apiUrl || !apiKey) {
-            if (selectedModel) {
-                selectedModel.innerHTML = '';
-                var placeholderOpt = document.createElement('option');
-                placeholderOpt.value = '';
-                placeholderOpt.textContent = strings.enterApiKeyFirst || 'Enter API Key first...';
-                placeholderOpt.disabled = true;
-                placeholderOpt.selected = true;
-                selectedModel.appendChild(placeholderOpt);
-            }
-            if (apiStatusSpan) apiStatusSpan.textContent = strings.enterApiKeyToLoadModels || 'Enter API Key first to load models.';
-            // Hide custom model field when no API key
-            if (customModelDiv) {
-                customModelDiv.style.display = 'none';
-            }
+        var data = buildModelsRequest(provider);
+        if (!data) {
             return;
-        }
-
-        if (apiStatusSpan) apiStatusSpan.textContent = strings.loadingModels || 'Loading models...';
-
-        var data = new FormData();
-        data.append('action', 'ai_translate_get_models');
-        data.append('nonce', aiTranslateAdmin.getModelsNonce);
-        data.append('api_key', apiKey);
-        data.append('api_provider', provider);
-
-        if (provider === 'custom' && customApiUrlInput) {
-            data.append('custom_api_url_value', customApiUrlInput.value);
         }
 
         fetch(ajaxurl, {
@@ -407,34 +499,14 @@ document.addEventListener('DOMContentLoaded', function () {
                             modelsPerProvider[provider] = currentModel;
                         }
                         if (!hasCurrentModel && provider !== 'custom') {
-                            var selectModelOpt = document.createElement('option');
-                            selectModelOpt.value = '';
-                            selectModelOpt.textContent = strings.selectModel || 'Select a model...';
-                            selectModelOpt.disabled = true;
-                            selectModelOpt.selected = true;
-                            selectedModel.appendChild(selectModelOpt);
+                            setModelPlaceholder(strings.selectModel || 'Select a model...');
                         }
-
-                        resp.data.models.forEach(function (modelId) {
-                            var opt = document.createElement('option');
-                            opt.value = modelId;
-                            opt.textContent = modelId;
-                            if (modelId === currentModel) opt.selected = true;
-                            selectedModel.appendChild(opt);
-                        });
-                        alwaysThinkingModels = resp.data.always_thinking || {};
-                        modelPrices = resp.data.prices || {};
-                        updateThinkingWarning();
-                        // The list is in: the manual model field belongs only to a selected "custom" entry.
-                        toggleCustomModelField();
+                        appendModelOptions(resp.data.models, currentModel);
+                        applyModelInfo(resp.data);
 
                         // Only add "custom" option for custom provider
                         if (provider === 'custom') {
-                            var customOpt = document.createElement('option');
-                            customOpt.value = 'custom';
-                            customOpt.textContent = strings.selectCustom || 'Select...';
-                            if (currentModel === 'custom') customOpt.selected = true;
-                            selectedModel.appendChild(customOpt);
+                            appendCustomOption(currentModel === 'custom');
                         }
                         
                         // Don't set status here - let auto-validation handle it
@@ -449,86 +521,12 @@ document.addEventListener('DOMContentLoaded', function () {
                             }
                         }, 200);
                     } else {
-                        // Check if error is due to invalid API key (401, 403, or unauthorized message)
-                        var isInvalidKey = false;
-                        var noModelsEndpoint = !!(resp.data && resp.data.no_models_endpoint);
-                        var errorMessage = '';
-                        if (resp.data && resp.data.message) {
-                            errorMessage = resp.data.message;
-                            // Check if errorMessage already starts with "Invalid key" (from PHP)
-                            var errorLower = errorMessage.toLowerCase();
-                            if (errorLower.indexOf('invalid key') === 0 || 
-                                errorLower.indexOf('onjuiste key') === 0 ||
-                                errorLower.indexOf('unauthorized') !== -1 ||
-                                errorLower.indexOf('invalid') !== -1 ||
-                                errorLower.indexOf('authentication') !== -1 ||
-                                errorLower.indexOf('401') !== -1 ||
-                                errorLower.indexOf('403') !== -1 ||
-                                errorLower.indexOf('forbidden') !== -1) {
-                                isInvalidKey = true;
-                            }
-                        }
-
-                        if (noModelsEndpoint) {
-                            // Provider does not support /models — show manual input directly.
-                            if (selectedModel) {
-                                selectedModel.innerHTML = '';
-                                var manualOpt = document.createElement('option');
-                                manualOpt.value = 'custom';
-                                manualOpt.textContent = strings.enterModelManually || 'Enter model name manually';
-                                manualOpt.selected = true;
-                                selectedModel.appendChild(manualOpt);
-                            }
-                            alwaysThinkingModels = {};
-                            modelPrices = {};
-                            updateThinkingWarning();
-                            if (customModelDiv) customModelDiv.style.display = '';
-                            if (apiStatusSpan) apiStatusSpan.textContent = errorMessage || (strings.enterModelManually || 'Enter model name manually');
-                        } else {
-                            if (selectedModel) {
-                                selectedModel.innerHTML = '';
-                                var errorOpt = document.createElement('option');
-                                errorOpt.value = '';
-                                errorOpt.textContent = isInvalidKey ? (strings.invalidKey || 'Invalid key') : (strings.noModelsFound || 'No models found');
-                                errorOpt.disabled = true;
-                                errorOpt.selected = true;
-                                selectedModel.appendChild(errorOpt);
-                            }
-                            var statusMessage;
-                            if (isInvalidKey) {
-                                // If errorMessage already contains "Invalid key", use it directly
-                                var errorLower = errorMessage.toLowerCase();
-                                if (errorLower.indexOf('invalid key') === 0 || errorLower.indexOf('onjuiste key') === 0) {
-                                    statusMessage = errorMessage;
-                                } else {
-                                    statusMessage = (strings.invalidKey || 'Invalid key');
-                                    if (errorMessage) {
-                                        statusMessage += ': ' + errorMessage;
-                                    }
-                                }
-                            } else {
-                                statusMessage = (strings.noModelsFound || 'No models found');
-                                if (errorMessage) {
-                                    statusMessage += ': ' + errorMessage;
-                                } else {
-                                    statusMessage += ': ' + (strings.unknownError || 'Unknown error');
-                                }
-                            }
-                            if (apiStatusSpan) apiStatusSpan.textContent = statusMessage;
-                        }
+                        showModelsUnavailable(resp, true);
                     }
                 }
             })
             .catch(function (e) {
-                if (selectedModel) {
-                    selectedModel.innerHTML = '';
-                    var errorOpt = document.createElement('option');
-                    errorOpt.value = '';
-                    errorOpt.textContent = strings.errorLoadingModels || 'Error loading models';
-                    errorOpt.disabled = true;
-                    errorOpt.selected = true;
-                    selectedModel.appendChild(errorOpt);
-                }
+                setModelPlaceholder(strings.errorLoadingModels || 'Error loading models');
                 if (apiStatusSpan) apiStatusSpan.textContent = (strings.errorLoadingModels || 'Error loading models') + ': ' + e.message;
             });
     }
@@ -656,40 +654,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function loadModels() {
-        var apiUrl = getSelectedApiUrl();
-        var apiKey = apiKeyInput ? apiKeyInput.value.trim() : '';
-        var strings = aiTranslateAdmin.strings || {};
-
-        if (!apiUrl || !apiKey) {
-            if (selectedModel) {
-                selectedModel.innerHTML = '';
-                var placeholderOpt = document.createElement('option');
-                placeholderOpt.value = '';
-                placeholderOpt.textContent = strings.enterApiKeyFirst || 'Enter API Key first...';
-                placeholderOpt.disabled = true;
-                placeholderOpt.selected = true;
-                selectedModel.appendChild(placeholderOpt);
-            }
-            if (apiStatusSpan) apiStatusSpan.textContent = strings.enterApiKeyToLoadModels || 'Enter API Key first to load models.';
-            // Hide custom model field when no API key
-            if (customModelDiv) {
-                customModelDiv.style.display = 'none';
-            }
+        var data = buildModelsRequest(apiProviderSelect ? apiProviderSelect.value : null);
+        if (!data) {
             return;
-        }
-
-        if (apiStatusSpan) apiStatusSpan.textContent = strings.loadingModels || 'Loading models...';
-
-        var data = new FormData();
-        data.append('action', 'ai_translate_get_models');
-        data.append('nonce', aiTranslateAdmin.getModelsNonce);
-        data.append('api_key', apiKey);
-
-        if (apiProviderSelect) {
-            data.append('api_provider', apiProviderSelect.value);
-            if (apiProviderSelect.value === 'custom' && customApiUrlInput) {
-                data.append('custom_api_url_value', customApiUrlInput.value);
-            }
         }
 
         fetch(ajaxurl, {
@@ -703,87 +670,17 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (resp.success && resp.data && resp.data.models) {
                         var current = selectedModel.value;
                         selectedModel.innerHTML = '';
-                        resp.data.models.forEach(function (modelId) {
-                            var opt = document.createElement('option');
-                            opt.value = modelId;
-                            opt.textContent = modelId;
-                            if (modelId === current) opt.selected = true;
-                            selectedModel.appendChild(opt);
-                        });
-                        alwaysThinkingModels = resp.data.always_thinking || {};
-                        modelPrices = resp.data.prices || {};
-                        updateThinkingWarning();
-                        // The list is in: the manual model field belongs only to a selected "custom" entry.
-                        toggleCustomModelField();
+                        appendModelOptions(resp.data.models, current);
+                        applyModelInfo(resp.data);
 
                         // Only add "custom" option for custom provider
                         var selectedProvider = apiProviderSelect ? apiProviderSelect.value : '';
                         if (selectedProvider === 'custom') {
-                            var customOpt = document.createElement('option');
-                            customOpt.value = 'custom';
-                            customOpt.textContent = strings.selectCustom || 'Select...';
-                            if (current === 'custom') customOpt.selected = true;
-                            selectedModel.appendChild(customOpt);
+                            appendCustomOption(current === 'custom');
                         }
                         if (apiStatusSpan) apiStatusSpan.textContent = strings.modelsLoadedSuccessfully || 'Models loaded successfully.';
                     } else {
-                        // Check if error is due to invalid API key
-                        var isInvalidKey = false;
-                        var noModelsEndpoint2 = !!(resp.data && resp.data.no_models_endpoint);
-                        var errorMessage = '';
-                        if (resp.data && resp.data.message) {
-                            errorMessage = resp.data.message;
-                            var errorLower = errorMessage.toLowerCase();
-                            // Check if errorMessage already starts with "Invalid key" (from PHP)
-                            if (errorLower.indexOf('invalid key') === 0 || 
-                                errorLower.indexOf('onjuiste key') === 0 ||
-                                errorLower.indexOf('unauthorized') !== -1 ||
-                                errorLower.indexOf('invalid') !== -1 ||
-                                errorLower.indexOf('authentication') !== -1 ||
-                                errorLower.indexOf('401') !== -1 ||
-                                errorLower.indexOf('403') !== -1 ||
-                                errorLower.indexOf('forbidden') !== -1) {
-                                isInvalidKey = true;
-                            }
-                        }
-
-                        if (noModelsEndpoint2) {
-                            if (selectedModel) {
-                                selectedModel.innerHTML = '';
-                                var manualOpt2 = document.createElement('option');
-                                manualOpt2.value = 'custom';
-                                manualOpt2.textContent = strings.enterModelManually || 'Enter model name manually';
-                                manualOpt2.selected = true;
-                                selectedModel.appendChild(manualOpt2);
-                            }
-                            alwaysThinkingModels = {};
-                            modelPrices = {};
-                            updateThinkingWarning();
-                            if (customModelDiv) customModelDiv.style.display = '';
-                            if (apiStatusSpan) apiStatusSpan.textContent = errorMessage || (strings.enterModelManually || 'Enter model name manually');
-                        } else {
-                            var statusMessage;
-                            if (isInvalidKey) {
-                                // If errorMessage already contains "Invalid key", use it directly
-                                var errorLower = errorMessage.toLowerCase();
-                                if (errorLower.indexOf('invalid key') === 0 || errorLower.indexOf('onjuiste key') === 0) {
-                                    statusMessage = errorMessage;
-                                } else {
-                                    statusMessage = (strings.invalidKey || 'Invalid key');
-                                    if (errorMessage) {
-                                        statusMessage += ': ' + errorMessage;
-                                    }
-                                }
-                            } else {
-                                statusMessage = (strings.noModelsFound || 'No models found');
-                                if (errorMessage) {
-                                    statusMessage += ': ' + errorMessage;
-                                } else {
-                                    statusMessage += ': ' + (strings.unknownError || 'Unknown error');
-                                }
-                            }
-                            if (apiStatusSpan) apiStatusSpan.textContent = statusMessage;
-                        }
+                        showModelsUnavailable(resp, false);
                     }
                 }
             })
@@ -1381,22 +1278,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!nonce) {
                     console.error('Nonce field not found');
 
-                    var noticeDiv = document.createElement('div');
-                    noticeDiv.className = 'notice notice-error is-dismissible';
-                    noticeDiv.appendChild(document.createElement('p')).textContent = strings.securityTokenMissing || 'Security token not found. Refresh the page and try again.';
-
-                    var cacheTab = document.getElementById('cache');
-                    if (cacheTab) {
-                        cacheTab.insertBefore(noticeDiv, cacheTab.firstChild);
-
-                        setTimeout(function () {
-                            noticeDiv.style.transition = 'opacity 1s ease-out';
-                            noticeDiv.style.opacity = 0;
-                            setTimeout(function () {
-                                noticeDiv.remove();
-                            }, 1000);
-                        }, 5000);
-                    }
+                    showCacheNotice('error', strings.securityTokenMissing || 'Security token not found. Refresh the page and try again.');
                     return;
                 }
 
@@ -1423,24 +1305,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     .then(function (data) {                   
 
                         if (data.success) {
-                            var noticeDiv = document.createElement('div');
-                            noticeDiv.className = 'notice notice-success is-dismissible';
-                            var successP = document.createElement('p');
-                            successP.textContent = data.data.message;
-                            noticeDiv.appendChild(successP);
-
-                            var cacheTab = document.getElementById('cache');
-                            if (cacheTab) {
-                                cacheTab.insertBefore(noticeDiv, cacheTab.firstChild);
-
-                                setTimeout(function () {
-                                    noticeDiv.style.transition = 'opacity 1s ease-out';
-                                    noticeDiv.style.opacity = 0;
-                                    setTimeout(function () {
-                                        noticeDiv.remove();
-                                    }, 1000);
-                                }, 5000);
-                            }
+                            showCacheNotice('success', data.data.message);
 
                             updateCacheUI(langCode);
                             setTimeout(function () {
@@ -1455,24 +1320,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 errorMsg += ': ' + data.message;
                             }
 
-                            var noticeDiv = document.createElement('div');
-                            noticeDiv.className = 'notice notice-error is-dismissible';
-                            var errorP = document.createElement('p');
-                            errorP.textContent = errorMsg;
-                            noticeDiv.appendChild(errorP);
-
-                            var cacheTab = document.getElementById('cache');
-                            if (cacheTab) {
-                                cacheTab.insertBefore(noticeDiv, cacheTab.firstChild);
-
-                                setTimeout(function () {
-                                    noticeDiv.style.transition = 'opacity 1s ease-out';
-                                    noticeDiv.style.opacity = 0;
-                                    setTimeout(function () {
-                                        noticeDiv.remove();
-                                    }, 1000);
-                                }, 5000);
-                            }
+                            showCacheNotice('error', errorMsg);
 
                             button.textContent = originalText;
                             button.disabled = false;
@@ -1481,29 +1329,37 @@ document.addEventListener('DOMContentLoaded', function () {
                     .catch(function (error) {
                         console.error('AJAX Error:', error);
 
-                        var noticeDiv = document.createElement('div');
-                        noticeDiv.className = 'notice notice-error is-dismissible';
                         var cacheErr = (strings.cacheClearError || 'An error occurred while clearing the cache: %s').replace('%s', error.message);
-                        noticeDiv.appendChild(document.createElement('p')).textContent = cacheErr;
-
-                        var cacheTab = document.getElementById('cache');
-                        if (cacheTab) {
-                            cacheTab.insertBefore(noticeDiv, cacheTab.firstChild);
-
-                            setTimeout(function () {
-                                noticeDiv.style.transition = 'opacity 1s ease-out';
-                                noticeDiv.style.opacity = 0;
-                                setTimeout(function () {
-                                    noticeDiv.remove();
-                                }, 1000);
-                            }, 5000);
-                        }
+                        showCacheNotice('error', cacheErr);
 
                         button.textContent = originalText;
                         button.disabled = false;
                     });
             });
         });
+    }
+
+    /**
+     * Notice at the top of the cache tab that fades out after five seconds.
+     * @param {string} type - success or error
+     * @param {string} text - Message to show
+     */
+    function showCacheNotice(type, text) {
+        var cacheTab = document.getElementById('cache');
+        if (!cacheTab) {
+            return;
+        }
+        var noticeDiv = document.createElement('div');
+        noticeDiv.className = 'notice notice-' + type + ' is-dismissible';
+        noticeDiv.appendChild(document.createElement('p')).textContent = text;
+        cacheTab.insertBefore(noticeDiv, cacheTab.firstChild);
+        setTimeout(function () {
+            noticeDiv.style.transition = 'opacity 1s ease-out';
+            noticeDiv.style.opacity = 0;
+            setTimeout(function () {
+                noticeDiv.remove();
+            }, 1000);
+        }, 5000);
     }
 
     // Make table rows clickable to select a language

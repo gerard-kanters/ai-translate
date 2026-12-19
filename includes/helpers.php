@@ -188,6 +188,24 @@ function per_domain_text(array $settings, string $key, string $domain, bool $fal
 }
 
 /**
+ * Split the languages over a fixed number of columns for the admin checklists: $per_column each,
+ * whatever does not fit goes into the last column. Keys (language codes) are kept.
+ *
+ * @param array<string,string> $languages  Code => name.
+ * @param int                  $per_column Languages per column.
+ * @param int                  $count      Number of columns.
+ * @return array<int,array<string,string>> Exactly $count columns, empty ones included.
+ */
+function language_columns(array $languages, int $per_column = 13, int $count = 3): array
+{
+    $columns = array_pad(array_chunk($languages, $per_column, true), $count, []);
+    foreach (array_slice($columns, $count) as $overflow) {
+        $columns[$count - 1] += $overflow;
+    }
+    return array_slice($columns, 0, $count);
+}
+
+/**
  * Host of the current request without port: HTTP_HOST, else SERVER_NAME, else the host of home_url(),
  * else 'default'. Key for the per-domain cache directory and per-domain texts. Not cached; code that
  * runs in a normal request uses AI_Translate_Core::get_active_domain(), which keeps the result.

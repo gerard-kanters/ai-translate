@@ -1271,123 +1271,20 @@ function register_language_settings_section()
         'enabled_languages',
         __('Enabled Languages (in Switcher)', 'ai-translate'),
         function () {
-            $settings = AI_Translate_Core::settings();
-            $enabled = isset($settings['enabled_languages']) ? (array)$settings['enabled_languages'] : [];
-            $core = AI_Translate_Core::get_instance();
-            $languages = $core->get_available_languages(); // Use all available languages
-            $columns = array_chunk($languages, 13, true);
-            if (count($columns) < 3) {
-                while (count($columns) < 3) {
-                    $columns[] = [];
-                }
-            }
-            if (count($columns) > 3) {
-                $extra = array_slice($columns, 3);
-                $columns = array_slice($columns, 0, 3);
-                foreach ($extra as $additional) {
-                    foreach ($additional as $code => $name) {
-                        $columns[2][$code] = $name;
-                    }
-                }
-            }
-            echo '<div class="ai-translate-language-section" data-language-section="enabled">';
-            echo '<div class="ai-translate-language-section__header">';
-            echo '<div class="ai-translate-language-section__header-label">' . esc_html__('Instant save', 'ai-translate') . '</div>';
-            echo '<div class="ai-translate-language-section__header-actions">';
-            echo '<button type="button" class="button button-secondary ai-translate-language-section__toggle" data-action="enable" data-section="enabled">' . esc_html__('Enable all', 'ai-translate') . '</button>';
-            echo '<button type="button" class="button button-secondary ai-translate-language-section__toggle" data-action="disable" data-section="enabled">' . esc_html__('Disable all', 'ai-translate') . '</button>';
-            echo '</div>';
-            echo '<span class="ai-translate-language-section__status" data-section="enabled"></span>';
-            echo '</div>';
-            echo '<div class="ai-translate-language-section__list" data-section="enabled">';
-            echo '<div class="ai-translate-language-section__columns">';
-            // Flags base URL
-            $flags_url = plugin_dir_url(__DIR__) . 'assets/flags/';
-            foreach ($columns as $column) {
-                echo '<div class="ai-translate-language-column">';
-                foreach ($column as $code => $name) {
-                    echo '<label>';
-                    echo '<input type="checkbox" name="ai_translate_settings[enabled_languages][]" value="' . esc_attr($code) . '" ' .
-                        checked(in_array($code, $enabled), true, false) . '> ' .
-                        '<img src="' . esc_url($flags_url . $code . '.png') . '" alt="' . esc_attr(strtoupper($code)) . '" class="ai-translate-language-flag"> ' .
-                        esc_html($name . ' (' . $code . ')');
-                    echo '</label>';
-                }
-                echo '</div>';
-            }
-            echo '</div>';
-            echo '</div>';
-            echo '</div>';
-            echo '<p class="description">' . esc_html(__('Languages selected here will appear in the language switcher.', 'ai-translate')) . '</p>';
+            render_language_checklist('enabled', 'enabled_languages', __('Languages selected here will appear in the language switcher.', 'ai-translate'));
         },
         'ai-translate',
         'ai_translate_languages'
     );
-    // --- Add Detectable Languages Field ---
     add_settings_field(
         'detectable_languages',
         __('Detectable Languages (Auto-Translate)', 'ai-translate'),
         function () {
-            $settings = AI_Translate_Core::settings();
-            $detected_enabled = isset($settings['detectable_languages']) ? (array)$settings['detectable_languages'] : [];
-
-            $core = AI_Translate_Core::get_instance();
-            // Retrieve ALL available languages from the core class
-            $languages = $core->get_available_languages();
-
-            // Flags base URL
-            $flags_url = plugin_dir_url(__DIR__) . 'assets/flags/';
-
-            $columns = array_chunk($languages, 13, true);
-            if (count($columns) < 3) {
-                while (count($columns) < 3) {
-                    $columns[] = [];
-                }
-            }
-            if (count($columns) > 3) {
-                $extra = array_slice($columns, 3);
-                $columns = array_slice($columns, 0, 3);
-                foreach ($extra as $additional) {
-                    foreach ($additional as $code => $name) {
-                        $columns[2][$code] = $name;
-                    }
-                }
-            }
-
-            echo '<div class="ai-translate-language-section" data-language-section="detectable">';
-            echo '<div class="ai-translate-language-section__header">';
-            echo '<div class="ai-translate-language-section__header-label">' . esc_html__('Instant save', 'ai-translate') . '</div>';
-            echo '<div class="ai-translate-language-section__header-actions">';
-            echo '<button type="button" class="button button-secondary ai-translate-language-section__toggle" data-action="enable" data-section="detectable">' . esc_html__('Enable all', 'ai-translate') . '</button>';
-            echo '<button type="button" class="button button-secondary ai-translate-language-section__toggle" data-action="disable" data-section="detectable">' . esc_html__('Disable all', 'ai-translate') . '</button>';
-            echo '</div>';
-            echo '<span class="ai-translate-language-section__status" data-section="detectable"></span>';
-            echo '</div>';
-            echo '<div class="ai-translate-language-section__list" data-section="detectable">';
-            echo '<div class="ai-translate-language-section__columns">';
-
-            // Loop through ALL available languages from the core class
-            foreach ($columns as $column) {
-                echo '<div class="ai-translate-language-column">';
-                foreach ($column as $code => $name) {
-                    echo '<label>';
-                    echo '<input type="checkbox" name="ai_translate_settings[detectable_languages][]" value="' . esc_attr($code) . '" ' .
-                        checked(in_array($code, $detected_enabled), true, false) . '> ' .
-                        '<img src="' . esc_url($flags_url . $code . '.png') . '" alt="' . esc_attr(strtoupper($code)) . '" class="ai-translate-language-flag"> ' .
-                        esc_html($name . ' (' . $code . ')');
-                    echo '</label>';
-                }
-                echo '</div>';
-            }
-            echo '</div>';
-            echo '</div>';
-            echo '</div>';
-            echo '<p class="description">' . esc_html(__('If a visitor\'s browser language matches one of these, the site will be automatically translated (if enabled), but these languages won\'t show in the switcher.', 'ai-translate')) . '</p>';
+            render_language_checklist('detectable', 'detectable_languages', __('If a visitor\'s browser language matches one of these, the site will be automatically translated (if enabled), but these languages won\'t show in the switcher.', 'ai-translate'));
         },
         'ai-translate',
         'ai_translate_languages'
     );
-    // --- End Detectable Languages Field ---
 
     add_settings_field(
         'switcher_position',
@@ -1674,6 +1571,49 @@ function register_advanced_settings_section()
         'ai-translate',
         'ai_translate_advanced'
     );
+}
+
+/**
+ * Checklist of all available languages in three columns, with "Enable all" / "Disable all" buttons.
+ * admin-page.js saves a change at once (data-section).
+ *
+ * @param string $section     Section name for the JS: enabled or detectable.
+ * @param string $setting_key Setting that holds the checked codes.
+ * @param string $description Text under the list.
+ */
+function render_language_checklist(string $section, string $setting_key, string $description): void
+{
+    $checked_codes = (array) (AI_Translate_Core::settings()[$setting_key] ?? []);
+    $columns = language_columns(AI_Translate_Core::get_instance()->get_available_languages());
+    $flags_url = plugin_dir_url(__DIR__) . 'assets/flags/';
+
+    echo '<div class="ai-translate-language-section" data-language-section="' . esc_attr($section) . '">';
+    echo '<div class="ai-translate-language-section__header">';
+    echo '<div class="ai-translate-language-section__header-label">' . esc_html__('Instant save', 'ai-translate') . '</div>';
+    echo '<div class="ai-translate-language-section__header-actions">';
+    echo '<button type="button" class="button button-secondary ai-translate-language-section__toggle" data-action="enable" data-section="' . esc_attr($section) . '">' . esc_html__('Enable all', 'ai-translate') . '</button>';
+    echo '<button type="button" class="button button-secondary ai-translate-language-section__toggle" data-action="disable" data-section="' . esc_attr($section) . '">' . esc_html__('Disable all', 'ai-translate') . '</button>';
+    echo '</div>';
+    echo '<span class="ai-translate-language-section__status" data-section="' . esc_attr($section) . '"></span>';
+    echo '</div>';
+    echo '<div class="ai-translate-language-section__list" data-section="' . esc_attr($section) . '">';
+    echo '<div class="ai-translate-language-section__columns">';
+    foreach ($columns as $column) {
+        echo '<div class="ai-translate-language-column">';
+        foreach ($column as $code => $name) {
+            echo '<label>';
+            echo '<input type="checkbox" name="ai_translate_settings[' . esc_attr($setting_key) . '][]" value="' . esc_attr($code) . '" ' .
+                checked(in_array($code, $checked_codes), true, false) . '> ' .
+                '<img src="' . esc_url($flags_url . $code . '.png') . '" alt="' . esc_attr(strtoupper($code)) . '" class="ai-translate-language-flag"> ' .
+                esc_html($name . ' (' . $code . ')');
+            echo '</label>';
+        }
+        echo '</div>';
+    }
+    echo '</div>';
+    echo '</div>';
+    echo '</div>';
+    echo '<p class="description">' . esc_html($description) . '</p>';
 }
 
 /**
