@@ -154,8 +154,8 @@ final class AI_SEOInjectTest extends TestCase
 
         $content = $this->attr($x, '//meta[@name="description"]', 'content');
         $this->assertNotNull($content);
-        $this->assertLessThanOrEqual(163, mb_strlen($content));
-        $this->assertStringEndsWith('...', $content);
+        $this->assertLessThanOrEqual(160, mb_strlen($content));
+        $this->assertStringEndsWith("\u{2026}", $content);
     }
 
     public function test_description_is_replaced_in_translated_language_without_seo_plugin(): void
