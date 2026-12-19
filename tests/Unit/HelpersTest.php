@@ -10,8 +10,10 @@ use function AITranslate\path_is_inside;
 use function AITranslate\rate_limit_hit;
 use function AITranslate\lang_is_offered;
 use function AITranslate\ajax_guard;
+use function AITranslate\locale_fallbacks;
 
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\ajax_guard')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\locale_fallbacks')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\path_is_inside')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\rate_limit_hit')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\lang_is_offered')]
@@ -357,5 +359,12 @@ final class HelpersTest extends TestCase
             $this->assertFalse($ok, 'nonce ' . var_export($nonce, true));
             $this->assertSame($nonce_error, $sent, 'nonce ' . var_export($nonce, true));
         }
+    }
+
+    public function test_locale_fallbacks_go_from_specific_to_language(): void
+    {
+        $this->assertSame(['nl_NL_formal', 'nl_NL', 'nl'], locale_fallbacks('nl_NL_formal'));
+        $this->assertSame(['de_DE', 'de'], locale_fallbacks('de_DE'));
+        $this->assertSame(['ja'], locale_fallbacks('ja'));
     }
 }

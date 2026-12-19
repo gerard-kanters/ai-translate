@@ -172,6 +172,24 @@ function detect_active_domain(): string
 }
 
 /**
+ * Locales to try for a translation file, most specific first: nl_NL_formal gives
+ * nl_NL_formal, nl_NL, nl.
+ *
+ * @param string $locale WordPress locale.
+ * @return string[]
+ */
+function locale_fallbacks(string $locale): array
+{
+    $parts = explode('_', $locale);
+    $chain = [$locale];
+    if (count($parts) >= 2) {
+        $chain[] = $parts[0] . '_' . $parts[1];
+    }
+    $chain[] = $parts[0];
+    return array_values(array_unique($chain));
+}
+
+/**
  * Whether a language code is one this site offers: the default language and the languages the
  * site has enabled or detects. Language codes come from URLs and request parameters, so anything
  * that spends translation credits for a language must check this first.

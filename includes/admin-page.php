@@ -1778,56 +1778,6 @@ add_action('admin_init', function () {
 });
 
 /**
- * Load the plugin text domain for the user's locale (exact locale, then base locale, then language),
- * so the admin page follows the user language and not the site language.
- *
- * @return void
- */
-function load_admin_textdomain()
-{
-    if (is_user_logged_in()) {
-        $user_locale = get_user_locale();
-        $plugin_dir = plugin_dir_path(dirname(__FILE__));
-        $lang_dir = $plugin_dir . 'languages/';
-
-        // Build fallback chain: exact -> base -> language code
-        $fallback_locales = array($user_locale);
-
-        // If locale has underscores, extract base locale (e.g., nl_NL_formal -> nl_NL)
-        if (strpos($user_locale, '_') !== false) {
-            $parts = explode('_', $user_locale);
-            if (count($parts) >= 2) {
-                $base_locale = $parts[0] . '_' . $parts[1];
-                if (!in_array($base_locale, $fallback_locales, true)) {
-                    $fallback_locales[] = $base_locale;
-                }
-            }
-            // Also try language code only (e.g., nl_NL -> nl)
-            if (count($parts) >= 1) {
-                $lang_only = $parts[0];
-                if (!in_array($lang_only, $fallback_locales, true)) {
-                    $fallback_locales[] = $lang_only;
-                }
-            }
-        }
-
-        // Unload existing textdomain first
-        if (is_textdomain_loaded('ai-translate')) {
-            unload_textdomain('ai-translate');
-        }
-
-        // Try each locale in fallback chain
-        foreach ($fallback_locales as $try_locale) {
-            $mofile = $lang_dir . 'ai-translate-' . $try_locale . '.mo';
-            if (file_exists($mofile)) {
-                load_textdomain('ai-translate', $mofile);
-                break; // Stop at first successful load
-            }
-        }
-    }
-}
-
-/**
  * Handle the "clear cache for one language" form and build the notice for the result.
  *
  * @return string HTML of the notice, empty when the form was not posted.
@@ -2381,7 +2331,6 @@ function render_pages_overview_section($active_tab)
  */
 function render_admin_page()
 {
-    load_admin_textdomain();
     $cache_language_message = handle_clear_language_cache_form();
 
     // Determine active tab

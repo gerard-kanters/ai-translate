@@ -109,29 +109,8 @@ function ai_translate_load_textdomain($force_user_locale = false)
     $plugin_dir = plugin_dir_path(__FILE__);
     $lang_dir = $plugin_dir . 'languages/';
 
-    // Build fallback chain: exact -> base -> language code
-    $fallback_locales = array($locale);
-    
-    // If locale has underscores, extract base locale (e.g., nl_NL_formal -> nl_NL)
-    if (strpos($locale, '_') !== false) {
-        $parts = explode('_', $locale);
-        if (count($parts) >= 2) {
-            $base_locale = $parts[0] . '_' . $parts[1];
-            if (!in_array($base_locale, $fallback_locales, true)) {
-                $fallback_locales[] = $base_locale;
-            }
-        }
-        // Also try language code only (e.g., nl_NL -> nl)
-        if (count($parts) >= 1) {
-            $lang_only = $parts[0];
-            if (!in_array($lang_only, $fallback_locales, true)) {
-                $fallback_locales[] = $lang_only;
-            }
-        }
-    }
-    
-    // Try each locale in fallback chain
-    foreach ($fallback_locales as $try_locale) {
+    // Try each locale in the fallback chain (nl_NL_formal -> nl_NL -> nl)
+    foreach (\AITranslate\locale_fallbacks((string) $locale) as $try_locale) {
         $mofile = $lang_dir . 'ai-translate-' . $try_locale . '.mo';
         if (file_exists($mofile)) {
             // Unload existing textdomain first if reloading

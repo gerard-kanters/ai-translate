@@ -123,4 +123,14 @@ final class SwitcherUrlsTest extends TestCase
         $view = ['front' => false, '404' => true, 'search' => false, 'singular' => false, 'home' => false];
         $this->assertNull(ai_translate_switcher_post_id(), '404');
     }
+
+    public function test_split_lang_path_separates_the_language_prefix(): void
+    {
+        $this->assertSame(['de', '/kontakt/'], ai_translate_split_lang_path('/de/kontakt/', 'nl'));
+        $this->assertSame(['fr', '/'], ai_translate_split_lang_path('/FR', 'nl'));
+        $this->assertSame(['nl', '/contact/'], ai_translate_split_lang_path('/contact/', 'nl'));
+        $this->assertSame(['nl', '/'], ai_translate_split_lang_path('/', 'nl'));
+        $this->assertSame(['nl', '/'], ai_translate_split_lang_path('', 'nl'));
+        $this->assertSame(['nl', '/deutsch/'], ai_translate_split_lang_path('/deutsch/', 'nl'), 'no prefix');
+    }
 }

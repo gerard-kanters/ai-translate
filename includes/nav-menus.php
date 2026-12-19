@@ -280,40 +280,11 @@ add_action('admin_init', function() {
 
 // Add JavaScript to replace language switcher menu items on frontend
 add_action('wp_footer', function() {
-    // Only run if we have language switcher menu items
-    $enabled_languages = \AITranslate\AI_Translate_Core::enabled_languages();
-    $default_language = \AITranslate\AI_Translate_Core::default_language();
-    if ($default_language !== '' && !in_array($default_language, $enabled_languages, true)) {
-        $enabled_languages[] = $default_language;
-    }
-
-    if (empty($enabled_languages) || empty($default_language)) {
+    $state = ai_translate_switcher_state();
+    if ($state === null) {
         return;
     }
-
-    // Determine current language
-    $current_lang = null;
-    $req_uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash((string) $_SERVER['REQUEST_URI'])) : '/';
-    $path = (string) wp_parse_url($req_uri, PHP_URL_PATH);
-    if ($path === '') {
-        $path = '/';
-    }
-    $path = ai_translate_strip_site_path($path);
-
-    if (preg_match('#^/([a-z]{2})(?=/|$)#i', $path, $matches)) {
-        $current_lang = strtolower($matches[1]);
-    }
-
-    if (!$current_lang) {
-        $current_lang = $default_language;
-    }
-
-    // Build base path (remove language prefix if present)
-    $path_no_lang = preg_replace('#^/([a-z]{2})(?=/|$)#i', '', $path);
-    if ($path_no_lang === '') {
-        $path_no_lang = '/';
-    }
-    $path_no_lang = ai_translate_canonical_path($path_no_lang);
+    ['languages' => $enabled_languages, 'default' => $default_language, 'current' => $current_lang, 'path' => $path_no_lang] = $state;
 
     $flags_url = plugin_dir_url(AI_TRANSLATE_PLUGIN_FILE) . 'assets/flags/';
 
@@ -321,22 +292,13 @@ add_action('wp_footer', function() {
     $submenu_html = '<ul class="sub-menu children">';
     foreach ($enabled_languages as $lang_code) {
         $lang_code = sanitize_key($lang_code);
-        $is_current = ($lang_code === $current_lang);
-
-        // Skip current language
-        if ($is_current) {
+        if ($lang_code === $current_lang) {
             continue;
         }
 
         $lang_label = strtoupper($lang_code);
 
-        // Build URL
-        $sub = ai_translate_site_path();
-        if ($lang_code === $default_language) {
-            $lang_url = esc_url($sub . $path_no_lang);
-        } else {
-            $lang_url = esc_url($sub . '/' . $lang_code . $path_no_lang);
-        }
+        $lang_url = esc_url(ai_translate_switcher_href($lang_code, $default_language, $path_no_lang, null));
 
         $submenu_html .= '<li class="menu-item">';
         $submenu_html .= '<a href="' . $lang_url . '" data-lang="' . esc_attr($lang_code) . '" data-ai-trans-skip="1">';

@@ -34,6 +34,21 @@ function ai_translate_switcher_post_id(): ?int
 }
 
 /**
+ * Split a request path into its language and the rest: '/de/kontakt/' gives ['de', '/kontakt/'].
+ * A path without a language prefix belongs to the default language.
+ *
+ * @param string $path    Request path without the WordPress sub-directory.
+ * @param string $default Default language code.
+ * @return array{0:string,1:string} Language code and the path without prefix (at least '/').
+ */
+function ai_translate_split_lang_path(string $path, string $default): array
+{
+    $lang = ai_translate_lang_in_path($path);
+    $rest = $lang === null ? $path : (string) substr($path, 3);
+    return [$lang ?? $default, $rest === '' ? '/' : $rest];
+}
+
+/**
  * Root-relative href (including the WordPress sub-directory) for one switcher link.
  *
  * @param string   $lang         Target language code.

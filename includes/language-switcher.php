@@ -11,43 +11,40 @@ if (!defined('ABSPATH')) {
 }
 
 /**
+ * What both language switchers (shortcode/block and menu item) start from: the languages to
+ * list, the default and current language, and the original page path without language prefix.
+ *
+ * @return array{languages:string[],default:string,current:string,path:string}|null
+ *         Null when no default language is set.
+ */
+function ai_translate_switcher_state(): ?array
+{
+    $languages = \AITranslate\AI_Translate_Core::enabled_languages();
+    $default = \AITranslate\AI_Translate_Core::default_language();
+    if (empty($default)) {
+        return null;
+    }
+    if (!in_array($default, $languages, true)) {
+        $languages[] = $default;
+    }
+    [$current, $path] = ai_translate_split_lang_path(ai_translate_request_path(true), $default);
+    return [
+        'languages' => $languages,
+        'default' => $default,
+        'current' => $current,
+        'path' => ai_translate_canonical_path($path),
+    ];
+}
+
+/**
  * Generate language switcher HTML (shared between shortcode and menu)
  */
 function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = true, $show_codes = true, $class = '', $credit = false) {
-    // Get plugin settings
-    $enabled_languages = \AITranslate\AI_Translate_Core::enabled_languages();
-    $default_language = \AITranslate\AI_Translate_Core::default_language();
-    if ($default_language !== '' && !in_array($default_language, $enabled_languages, true)) {
-        $enabled_languages[] = $default_language;
-    }
-
-    if (empty($enabled_languages) || empty($default_language)) {
+    $state = ai_translate_switcher_state();
+    if ($state === null) {
         return '';
     }
-
-    // Determine current language
-    $current_lang = null;
-    $req_uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash((string) $_SERVER['REQUEST_URI'])) : '/';
-    $path = (string) wp_parse_url($req_uri, PHP_URL_PATH);
-    if ($path === '') {
-        $path = '/';
-    }
-    $path = ai_translate_strip_site_path($path);
-
-    if (preg_match('#^/([a-z]{2})(?=/|$)#i', $path, $matches)) {
-        $current_lang = strtolower($matches[1]);
-    }
-
-    if (!$current_lang) {
-        $current_lang = $default_language;
-    }
-
-    // Build base path (remove language prefix if present)
-    $path_no_lang = preg_replace('#^/([a-z]{2})(?=/|$)#i', '', $path);
-    if ($path_no_lang === '') {
-        $path_no_lang = '/';
-    }
-    $path_no_lang = ai_translate_canonical_path($path_no_lang);
+    ['languages' => $enabled_languages, 'default' => $default_language, 'current' => $current_lang, 'path' => $path_no_lang] = $state;
     // Link to the translated slug (same URL as hreflang) instead of the default-language slug.
     $switcher_post_id = ai_translate_switcher_post_id();
 
