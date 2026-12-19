@@ -178,7 +178,7 @@ final class HelpersTest extends TestCase
                 if (preg_match("/^DELETE FROM wp_options .*< (\d+)/s", $sql, $m)) {
                     $gone = 0;
                     foreach (array_keys($this->rows) as $name) {
-                        if (strncmp($name, 'ai_rl_', 6) === 0 && (int) substr($name, (int) strrpos($name, '_') + 1) < (int) $m[1]) {
+                        if (strncmp($name, 'ai_translate_rl_', 16) === 0 && (int) substr($name, (int) strrpos($name, '_') + 1) < (int) $m[1]) {
                             unset($this->rows[$name]);
                             $gone++;
                         }
@@ -242,21 +242,21 @@ final class HelpersTest extends TestCase
 
         $this->assertCount(3, $db->rows);
         foreach (array_keys($db->rows) as $name) {
-            $this->assertMatchesRegularExpression('/^ai_rl_[0-9a-f]{32}_\d{10}$/', $name, 'bucket hash and the time the window ends');
+            $this->assertMatchesRegularExpression('/^ai_translate_rl_[0-9a-f]{32}_\d{10}$/', $name, 'bucket hash and the time the window ends');
         }
     }
 
     public function test_rows_of_finished_windows_are_removed(): void
     {
         $db = $this->optionsDatabase();
-        $db->rows['ai_rl_' . md5('old') . '_1000000000'] = 3;
+        $db->rows['ai_translate_rl_' . md5('old') . '_1000000000'] = 3;
         Functions\when('wp_using_ext_object_cache')->justReturn(false);
         Functions\when('get_transient')->justReturn(false);
         Functions\when('set_transient')->justReturn(true);
 
         rate_limit_hit('ip', 5, 60);
 
-        $this->assertArrayNotHasKey('ai_rl_' . md5('old') . '_1000000000', $db->rows);
+        $this->assertArrayNotHasKey('ai_translate_rl_' . md5('old') . '_1000000000', $db->rows);
         $this->assertCount(1, $db->rows);
     }
 

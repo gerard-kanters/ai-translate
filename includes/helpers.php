@@ -51,7 +51,7 @@ function path_is_inside($path, $base)
  */
 function rate_limit_hit($bucket, $limit, $window, $amount = 1)
 {
-    $key = 'ai_rl_' . md5((string) $bucket);
+    $key = 'ai_translate_rl_' . md5((string) $bucket);
     $amount = max(1, (int) $amount);
     if (wp_using_ext_object_cache()) {
         // Increment first: some cache drop-ins let add() overwrite an existing key, which would reset the counter.
@@ -114,11 +114,11 @@ function rate_limit_count_in_database($key, $amount, $window)
     }
 
     // At most every five minutes: remove the rows of windows that have ended
-    if (get_transient('ai_rl_cleanup') === false) {
-        set_transient('ai_rl_cleanup', 1, 300);
+    if (get_transient('ai_translate_rl_cleanup') === false) {
+        set_transient('ai_translate_rl_cleanup', 1, 300);
         $wpdb->query($wpdb->prepare(
             "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s AND CAST(SUBSTRING_INDEX(option_name, '_', -1) AS UNSIGNED) < %d",
-            $wpdb->esc_like('ai_rl_') . '%',
+            $wpdb->esc_like('ai_translate_rl_') . '%',
             $now
         ));
     }

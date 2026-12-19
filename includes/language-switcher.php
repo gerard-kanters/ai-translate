@@ -102,7 +102,7 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
 }
 
 /**
- * Shortcode callback for [ai_language_switcher].
+ * Shortcode callback for [ai_translate_language_switcher] (and the older [ai_language_switcher]).
  *
  * @param array|string $atts Shortcode attributes.
  * @return string
@@ -124,7 +124,10 @@ function ai_translate_language_switcher_shortcode($atts = [])
 
     return ai_translate_generate_switcher_html($type, $show_flags, $show_codes, $class);
 }
-add_shortcode('ai_language_switcher', 'ai_translate_language_switcher_shortcode');
+// The older tag stays registered for pages that already use it.
+foreach (['ai_translate_language_switcher', 'ai_language_switcher'] as $ai_translate_shortcode_tag) {
+    add_shortcode($ai_translate_shortcode_tag, 'ai_translate_language_switcher_shortcode');
+}
 
 /**
  * Register the AI Language Switcher block for block themes (FSE) and the block editor.

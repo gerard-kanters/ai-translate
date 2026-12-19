@@ -236,7 +236,7 @@ final class AI_Sitemap
      */
     private static function slug_lang_column()
     {
-        $schema = get_transient('ai_tr_slugs_schema');
+        $schema = get_transient('ai_translate_slugs_schema');
         return ($schema === 'original') ? 'language_code' : 'lang';
     }
 

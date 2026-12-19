@@ -239,8 +239,14 @@ add_filter('wp_nav_menu_args', function($args) {
     return $args;
 });
 
-// Add shortcode for menu language switcher
-add_shortcode('ai_menu_language_switcher', function($atts) {
+/**
+ * Shortcode callback for [ai_translate_menu_language_switcher] (and the older [ai_menu_language_switcher]).
+ *
+ * @param array|string $atts Shortcode attributes.
+ * @return string
+ */
+function ai_translate_menu_language_switcher_shortcode($atts = [])
+{
     $atts = shortcode_atts(['show_flags' => 'true', 'show_codes' => 'true'], $atts);
     $html = ai_translate_generate_switcher_html(
         'dropdown',
@@ -249,7 +255,11 @@ add_shortcode('ai_menu_language_switcher', function($atts) {
     );
     if ($html === '') return '';
     return '<div class="menu-item-language-switcher menu-item-has-children">' . $html . '</div>';
-});
+}
+// The older tag stays registered for pages that already use it.
+foreach (['ai_translate_menu_language_switcher', 'ai_menu_language_switcher'] as $ai_translate_shortcode_tag) {
+    add_shortcode($ai_translate_shortcode_tag, 'ai_translate_menu_language_switcher_shortcode');
+}
 
 // Direct database approach: Update menu items when they are saved
 
