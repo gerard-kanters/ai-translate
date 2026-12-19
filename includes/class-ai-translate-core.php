@@ -449,20 +449,7 @@ final class AI_Translate_Core
      */
     public static function get_website_context(string $domain = ''): string
     {
-        $settings = self::settings();
-        $multi_domain = !empty($settings['multi_domain_caching']);
-
-        if ($multi_domain) {
-            $active = $domain !== '' ? $domain : self::get_active_domain();
-            $domain_context = isset($settings['website_context_per_domain']) && is_array($settings['website_context_per_domain'])
-                ? $settings['website_context_per_domain']
-                : [];
-            if (isset($domain_context[$active]) && trim((string) $domain_context[$active]) !== '') {
-                return trim((string) $domain_context[$active]);
-            }
-        }
-        $context = isset($settings['website_context']) ? (string) $settings['website_context'] : '';
-        return trim($context);
+        return per_domain_text(self::settings(), 'website_context', $domain !== '' ? $domain : self::get_active_domain());
     }
 
     /**
@@ -473,20 +460,7 @@ final class AI_Translate_Core
      */
     public static function get_homepage_meta_description(string $domain = ''): string
     {
-        $settings = self::settings();
-        $multi_domain = !empty($settings['multi_domain_caching']);
-
-        if ($multi_domain) {
-            $active = $domain !== '' ? $domain : self::get_active_domain();
-            $domain_meta = isset($settings['homepage_meta_description_per_domain']) && is_array($settings['homepage_meta_description_per_domain'])
-                ? $settings['homepage_meta_description_per_domain']
-                : [];
-            if (isset($domain_meta[$active]) && trim((string) $domain_meta[$active]) !== '') {
-                return trim((string) $domain_meta[$active]);
-            }
-        }
-        $homepage = isset($settings['homepage_meta_description']) ? (string) $settings['homepage_meta_description'] : '';
-        return trim($homepage);
+        return per_domain_text(self::settings(), 'homepage_meta_description', $domain !== '' ? $domain : self::get_active_domain());
     }
 
     /**

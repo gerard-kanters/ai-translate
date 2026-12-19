@@ -11,6 +11,7 @@ use function AITranslate\rate_limit_hit;
 use function AITranslate\lang_is_offered;
 use function AITranslate\ajax_guard;
 use function AITranslate\locale_fallbacks;
+use function AITranslate\per_domain_text;
 
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\ajax_guard')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\locale_fallbacks')]
@@ -395,5 +396,26 @@ final class HelpersTest extends TestCase
         $this->assertSame(['nl_NL_formal', 'nl_NL', 'nl'], locale_fallbacks('nl_NL_formal'));
         $this->assertSame(['de_DE', 'de'], locale_fallbacks('de_DE'));
         $this->assertSame(['ja'], locale_fallbacks('ja'));
+    }
+
+    public function test_per_domain_text_uses_the_shared_value_without_multi_domain(): void
+    {
+        $settings = ['website_context' => ' Shared ', 'website_context_per_domain' => ['a.com' => 'A']];
+        $this->assertSame('Shared', per_domain_text($settings, 'website_context', 'a.com'));
+        $this->assertSame('', per_domain_text([], 'website_context', 'a.com'));
+    }
+
+    public function test_per_domain_text_prefers_the_domain_value_with_multi_domain(): void
+    {
+        $settings = [
+            'multi_domain_caching' => true,
+            'homepage_meta_description' => 'Shared',
+            'homepage_meta_description_per_domain' => ['a.com' => ' A ', 'b.com' => '  '],
+        ];
+        $this->assertSame('A', per_domain_text($settings, 'homepage_meta_description', 'a.com'));
+        $this->assertSame('Shared', per_domain_text($settings, 'homepage_meta_description', 'b.com'), 'blank falls back');
+        $this->assertSame('Shared', per_domain_text($settings, 'homepage_meta_description', 'c.com'), 'missing falls back');
+        $this->assertSame('', per_domain_text($settings, 'homepage_meta_description', 'c.com', false), 'the admin field shows only the domain value');
+        $this->assertSame('Shared', per_domain_text(['multi_domain_caching' => true, 'homepage_meta_description' => 'Shared', 'homepage_meta_description_per_domain' => 'broken'], 'homepage_meta_description', 'a.com'));
     }
 }

@@ -874,86 +874,52 @@ function ajax_warm_post_cache()
 add_action('wp_ajax_ai_translate_warm_cache', __NAMESPACE__ . '\\ajax_warm_post_cache');
 
 /**
- * Handle AJAX request to generate a website context suggestion.
+ * Shared body of the two Generate buttons: check the request, work out the domain (the posted one,
+ * or the active one with multi-domain caching) and send what $generate returns.
  *
- * Security: requires manage_options capability and a valid nonce.
- * Clears prompt cache to ensure immediate use of new context.
+ * @param string   $nonce_action Nonce action of the button.
+ * @param callable $generate     fn(AI_Translate_Core $translator, string $domain): string
+ * @param string   $response_key Key of the text in the JSON answer.
+ * @param string   $error_prefix Translated text put before the error message.
  */
-function ajax_generate_website_context()
+function ajax_generate_domain_text(string $nonce_action, callable $generate, string $response_key, string $error_prefix): void
 {
-    $input = ajax_guard('generate_website_context_nonce', ['domain']);
+    $input = ajax_guard($nonce_action, ['domain']);
     if ($input === null) {
         return;
     }
-
-    // Get domain from request (for multi-domain caching support)
-    $requested_domain = (string) $input['domain'];
-    
-    // Als domain niet is meegestuurd maar multi-domain caching aan staat, bepaal actieve domain
-    if (empty($requested_domain)) {
-        $settings = AI_Translate_Core::settings();
-        $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
-        if ($multi_domain) {
-            $requested_domain = AI_Translate_Core::get_active_domain();
-        }
+    $domain = (string) $input['domain'];
+    if ($domain === '' && AI_Translate_Core::is_multi_domain()) {
+        $domain = AI_Translate_Core::get_active_domain();
     }
-    
-    // Generate website context suggestion
-    $translator = AI_Translate_Core::get_instance();
     try {
-        $context_suggestion = $translator->generate_website_context_suggestion($requested_domain);
-        
-        // Clear prompt cache to ensure new context is used immediately
-        $translator->clear_prompt_cache();
-        
-        wp_send_json_success([
-            'context' => $context_suggestion
-        ]);
+        wp_send_json_success([$response_key => $generate(AI_Translate_Core::get_instance(), $domain)]);
     } catch (\Exception $e) {
-        wp_send_json_error([
-            'message' => __('Error generating context:', 'ai-translate') . ' ' . $e->getMessage()
-        ]);
+        wp_send_json_error(['message' => $error_prefix . ' ' . $e->getMessage()]);
     }
 }
 
-// Register the new AJAX handler
+/**
+ * Generate a website context suggestion. The prompt cache is cleared so the new context is used at once.
+ */
+function ajax_generate_website_context()
+{
+    ajax_generate_domain_text('generate_website_context_nonce', static function ($translator, string $domain): string {
+        $context = $translator->generate_website_context_suggestion($domain);
+        $translator->clear_prompt_cache();
+        return $context;
+    }, 'context', __('Error generating context:', 'ai-translate'));
+}
 add_action('wp_ajax_ai_translate_generate_website_context', __NAMESPACE__ . '\\ajax_generate_website_context');
 
 /**
- * Handle AJAX request to generate homepage meta description.
+ * Generate a homepage meta description.
  */
 function ajax_generate_homepage_meta()
 {
-    $input = ajax_guard('generate_homepage_meta_nonce', ['domain']);
-    if ($input === null) {
-        return;
-    }
-
-    // Get domain from request (for multi-domain caching support)
-    $requested_domain = (string) $input['domain'];
-    
-    // Als domain niet is meegestuurd maar multi-domain caching aan staat, bepaal actieve domain
-    if (empty($requested_domain)) {
-        $settings = AI_Translate_Core::settings();
-        $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
-        if ($multi_domain) {
-            $requested_domain = AI_Translate_Core::get_active_domain();
-        }
-    }
-    
-    // Generate meta description
-    $translator = AI_Translate_Core::get_instance();
-    try {
-        $meta_description = $translator->generate_homepage_meta_description($requested_domain);
-        
-        wp_send_json_success([
-            'meta' => $meta_description
-        ]);
-    } catch (\Exception $e) {
-        wp_send_json_error([
-            'message' => __('Error generating meta description:', 'ai-translate') . ' ' . $e->getMessage()
-        ]);
-    }
+    ajax_generate_domain_text('generate_homepage_meta_nonce', static function ($translator, string $domain): string {
+        return $translator->generate_homepage_meta_description($domain);
+    }, 'meta', __('Error generating meta description:', 'ai-translate'));
 }
 add_action('wp_ajax_ai_translate_generate_homepage_meta', __NAMESPACE__ . '\\ajax_generate_homepage_meta');
 
@@ -1668,79 +1634,68 @@ function register_advanced_settings_section()
     // --- End Glossary Field ---
 
 
-    // --- Add Homepage Meta Description Field ---
     add_settings_field(
         'homepage_meta_description',
         __('Homepage Meta Description', 'ai-translate'),
         function () {
-            $settings = AI_Translate_Core::settings();
-            $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
-            
-            $active_domain = AI_Translate_Core::get_active_domain();
-            
-            // Get value based on multi-domain setting
-            if ($multi_domain) {
-                $domain_meta = isset($settings['homepage_meta_description_per_domain']) && is_array($settings['homepage_meta_description_per_domain']) 
-                    ? $settings['homepage_meta_description_per_domain'] 
-                    : [];
-                $value = isset($domain_meta[$active_domain]) ? $domain_meta[$active_domain] : '';
-                echo '<p class="description" style="margin-bottom: 10px;"><strong>' . esc_html__('Active domain:', 'ai-translate') . '</strong> <code>' . esc_html($active_domain) . '</code></p>';
-            } else {
-                $value = isset($settings['homepage_meta_description']) ? $settings['homepage_meta_description'] : '';
-            }
-            
-            echo '<textarea name="ai_translate_settings[homepage_meta_description]" id="homepage_meta_description_field" rows="3" class="large-text">' . esc_textarea($value) . '</textarea>';
-            if ($multi_domain) {
-                echo '<p class="description">' . esc_html(__('Enter the specific meta description for the homepage for the current domain (in the default language). This will override the site tagline or generated excerpt on the homepage.', 'ai-translate')) . '</p>';
-            } else {
-                echo '<p class="description">' . esc_html(__('Enter the specific meta description for the homepage (in the default language). This will override the site tagline or generated excerpt on the homepage.', 'ai-translate')) . '</p>';
-            }
-            echo '<button type="button" class="button" id="generate-meta-btn" style="margin-top: 10px;">' . esc_html__('Generate Meta Description', 'ai-translate') . '</button>';
-            echo '<span id="generate-meta-status" style="margin-left: 10px;"></span>';
-        },
-        'ai-translate',
-        'ai_translate_advanced' // Add to Advanced section
-    );
-    // --- End Homepage Meta Description Field ---
-
-    // --- Add Website Context Field ---
-    add_settings_field(
-        'website_context',
-        __('Website Context', 'ai-translate'),
-        function () {
-            $settings = AI_Translate_Core::settings();
-            $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
-            
-            $active_domain = AI_Translate_Core::get_active_domain();
-            
-            // Get value based on multi-domain setting
-            if ($multi_domain) {
-                $domain_context = isset($settings['website_context_per_domain']) && is_array($settings['website_context_per_domain']) 
-                    ? $settings['website_context_per_domain'] 
-                    : [];
-                $value = isset($domain_context[$active_domain]) ? $domain_context[$active_domain] : '';
-                echo '<p class="description" style="margin-bottom: 10px;"><strong>' . esc_html__('Active domain:', 'ai-translate') . '</strong> <code>' . esc_html($active_domain) . '</code></p>';
-            } else {
-                $value = isset($settings['website_context']) ? $settings['website_context'] : '';
-            }
-            
-            $placeholder = __('Describe your website, business, or organization. For example:', 'ai-translate') . "\n\n" .
-                __('We are a healthcare technology company specializing in patient management systems. Our services include electronic health records, appointment scheduling, and telemedicine solutions. We serve hospitals, clinics, and healthcare providers across Europe.', 'ai-translate') . "\n\n" .
-                __('Or:', 'ai-translate') . "\n\n" .
-                __('This is a personal blog about sustainable gardening and organic farming techniques. I share tips, tutorials, and experiences from my own garden.', 'ai-translate');
-            echo '<textarea name="ai_translate_settings[website_context]" id="website_context_field" rows="5" class="large-text" placeholder="' . esc_attr($placeholder) . '">' . esc_textarea($value) . '</textarea>';
-            if ($multi_domain) {
-                echo '<p class="description">' . esc_html(__('Provide context about your website or business for the current domain to help the AI generate more accurate and contextually appropriate translations.', 'ai-translate')) . '</p>';
-            } else {
-                echo '<p class="description">' . esc_html(__('Provide context about your website or business to help the AI generate more accurate and contextually appropriate translations. ', 'ai-translate')) . '</p>';
-            }
-            echo '<button type="button" class="button" id="generate-context-btn" style="margin-top: 10px;">' . esc_html__('Generate Context from Homepage', 'ai-translate') . '</button>';
-            echo '<span id="generate-context-status" style="margin-left: 10px;"></span>';
+            render_domain_text_field('homepage_meta_description', [
+                'field_id' => 'homepage_meta_description_field',
+                'rows' => 3,
+                'placeholder' => '',
+                'description' => __('Enter the specific meta description for the homepage (in the default language). This will override the site tagline or generated excerpt on the homepage.', 'ai-translate'),
+                'description_multi' => __('Enter the specific meta description for the homepage for the current domain (in the default language). This will override the site tagline or generated excerpt on the homepage.', 'ai-translate'),
+                'button_id' => 'generate-meta-btn',
+                'button_label' => __('Generate Meta Description', 'ai-translate'),
+                'status_id' => 'generate-meta-status',
+            ]);
         },
         'ai-translate',
         'ai_translate_advanced'
     );
-    // --- End Website Context Field ---
+
+    add_settings_field(
+        'website_context',
+        __('Website Context', 'ai-translate'),
+        function () {
+            render_domain_text_field('website_context', [
+                'field_id' => 'website_context_field',
+                'rows' => 5,
+                'placeholder' => __('Describe your website, business, or organization. For example:', 'ai-translate') . "\n\n" .
+                    __('We are a healthcare technology company specializing in patient management systems. Our services include electronic health records, appointment scheduling, and telemedicine solutions. We serve hospitals, clinics, and healthcare providers across Europe.', 'ai-translate') . "\n\n" .
+                    __('Or:', 'ai-translate') . "\n\n" .
+                    __('This is a personal blog about sustainable gardening and organic farming techniques. I share tips, tutorials, and experiences from my own garden.', 'ai-translate'),
+                'description' => __('Provide context about your website or business to help the AI generate more accurate and contextually appropriate translations. ', 'ai-translate'),
+                'description_multi' => __('Provide context about your website or business for the current domain to help the AI generate more accurate and contextually appropriate translations.', 'ai-translate'),
+                'button_id' => 'generate-context-btn',
+                'button_label' => __('Generate Context from Homepage', 'ai-translate'),
+                'status_id' => 'generate-context-status',
+            ]);
+        },
+        'ai-translate',
+        'ai_translate_advanced'
+    );
+}
+
+/**
+ * Textarea for a text that is stored per domain with multi-domain caching, with its Generate button.
+ * With multi-domain caching it shows the active domain and only that domain's own value.
+ *
+ * @param string $key  Setting key: homepage_meta_description or website_context.
+ * @param array  $args field_id, rows, placeholder, description, description_multi, button_id, button_label, status_id.
+ */
+function render_domain_text_field(string $key, array $args): void
+{
+    $settings = AI_Translate_Core::settings();
+    $multi_domain = !empty($settings['multi_domain_caching']);
+    $active_domain = AI_Translate_Core::get_active_domain();
+    if ($multi_domain) {
+        echo '<p class="description" style="margin-bottom: 10px;"><strong>' . esc_html__('Active domain:', 'ai-translate') . '</strong> <code>' . esc_html($active_domain) . '</code></p>';
+    }
+    $placeholder = $args['placeholder'] !== '' ? ' placeholder="' . esc_attr($args['placeholder']) . '"' : '';
+    echo '<textarea name="ai_translate_settings[' . esc_attr($key) . ']" id="' . esc_attr($args['field_id']) . '" rows="' . (int) $args['rows'] . '" class="large-text"' . $placeholder . '>' . esc_textarea(per_domain_text($settings, $key, $active_domain, false)) . '</textarea>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $placeholder is escaped above
+    echo '<p class="description">' . esc_html($multi_domain ? $args['description_multi'] : $args['description']) . '</p>';
+    echo '<button type="button" class="button" id="' . esc_attr($args['button_id']) . '" style="margin-top: 10px;">' . esc_html($args['button_label']) . '</button>';
+    echo '<span id="' . esc_attr($args['status_id']) . '" style="margin-left: 10px;"></span>';
 }
 
 // Register settings (without the shortcodes section)
@@ -2716,65 +2671,13 @@ add_action('wp_ajax_ai_translate_validate_api', function () {
                 $updated_settings['custom_api_url'] = $custom_api_url_value;
             }
 
-            // Website context opslaan tijdens validate (per domain bij multi-domain caching)
-            if ($input['website_context'] !== null) {
-                $website_context = $input['website_context'];
-                // Gebruik de waarde uit POST (formulier) in plaats van database, zodat we de meest actuele waarde hebben
-                $multi_domain = false;
-                if ($input['multi_domain_caching'] !== null) {
-                    $multi_domain = $input['multi_domain_caching'] === '1';
-                    // Update ook de setting in $updated_settings voor consistentie
-                    $updated_settings['multi_domain_caching'] = $multi_domain;
-                } elseif (isset($updated_settings['multi_domain_caching'])) {
-                    // Fallback naar database waarde als niet in POST
-                    $multi_domain = (bool) $updated_settings['multi_domain_caching'];
-                }
-                if ($multi_domain) {
-                    $active_domain = AI_Translate_Core::get_active_domain();
-                    // Kopieer bestaande website_context_per_domain van current_settings als die niet bestaat in updated_settings
-                    if (!isset($updated_settings['website_context_per_domain']) || !is_array($updated_settings['website_context_per_domain'])) {
-                        $updated_settings['website_context_per_domain'] = isset($current_settings['website_context_per_domain']) && is_array($current_settings['website_context_per_domain']) 
-                            ? $current_settings['website_context_per_domain'] 
-                            : [];
-                    }
-                    $updated_settings['website_context_per_domain'][$active_domain] = $website_context;
-                    // BELANGRIJK: Verwijder de oude website_context key zodat de sanitize_callback 
-                    // de nieuwe per-domain waarde niet overschrijft met de oude single-domain waarde
-                    unset($updated_settings['website_context']);
-                } else {
-                    $updated_settings['website_context'] = $website_context;
-                    // Verwijder per-domain array als we terug naar single-domain gaan
-                    unset($updated_settings['website_context_per_domain']);
-                }
+            // The sanitizer (run by update_option) stores these per domain when multi-domain caching is on.
+            if ($input['multi_domain_caching'] !== null) {
+                $updated_settings['multi_domain_caching'] = $input['multi_domain_caching'] === '1';
             }
-
-            // Homepage meta description opslaan tijdens validate (per domain bij multi-domain caching)
-            if ($input['homepage_meta_description'] !== null) {
-                $homepage_meta_description = $input['homepage_meta_description'];
-                // Gebruik de waarde uit POST (formulier) in plaats van database, zodat we de meest actuele waarde hebben
-                $multi_domain = false;
-                if ($input['multi_domain_caching'] !== null) {
-                    $multi_domain = $input['multi_domain_caching'] === '1';
-                } elseif (isset($updated_settings['multi_domain_caching'])) {
-                    // Fallback naar database waarde als niet in POST
-                    $multi_domain = (bool) $updated_settings['multi_domain_caching'];
-                }
-                if ($multi_domain) {
-                    $active_domain = AI_Translate_Core::get_active_domain();
-                    // Kopieer bestaande homepage_meta_description_per_domain van current_settings als die niet bestaat in updated_settings
-                    if (!isset($updated_settings['homepage_meta_description_per_domain']) || !is_array($updated_settings['homepage_meta_description_per_domain'])) {
-                        $updated_settings['homepage_meta_description_per_domain'] = isset($current_settings['homepage_meta_description_per_domain']) && is_array($current_settings['homepage_meta_description_per_domain']) 
-                            ? $current_settings['homepage_meta_description_per_domain'] 
-                            : [];
-                    }
-                    $updated_settings['homepage_meta_description_per_domain'][$active_domain] = $homepage_meta_description;
-                    // BELANGRIJK: Verwijder de oude homepage_meta_description key zodat de sanitize_callback 
-                    // de nieuwe per-domain waarde niet overschrijft met de oude single-domain waarde
-                    unset($updated_settings['homepage_meta_description']);
-                } else {
-                    $updated_settings['homepage_meta_description'] = $homepage_meta_description;
-                    // Verwijder per-domain array als we terug naar single-domain gaan
-                    unset($updated_settings['homepage_meta_description_per_domain']);
+            foreach (['website_context', 'homepage_meta_description'] as $text_key) {
+                if ($input[$text_key] !== null) {
+                    $updated_settings[$text_key] = $input[$text_key];
                 }
             }
 

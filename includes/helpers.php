@@ -165,6 +165,29 @@ function ajax_guard($nonce_action, array $fields = [])
 }
 
 /**
+ * A text setting that can differ per domain (website context, homepage meta description). With
+ * multi-domain caching on, the value stored for $domain in "{$key}_per_domain"; when that is empty,
+ * the shared $key, unless $fallback is false. Without multi-domain caching, the shared $key. Trimmed.
+ *
+ * @param array<string,mixed> $settings The plugin settings.
+ * @param string              $key      Setting key, e.g. 'website_context'.
+ * @param string              $domain   The domain to look up.
+ * @param bool                $fallback Whether an empty per-domain value falls back to the shared one.
+ * @return string
+ */
+function per_domain_text(array $settings, string $key, string $domain, bool $fallback = true): string
+{
+    if (!empty($settings['multi_domain_caching'])) {
+        $per_domain = $settings[$key . '_per_domain'] ?? null;
+        $value = is_array($per_domain) ? trim((string) ($per_domain[$domain] ?? '')) : '';
+        if ($value !== '' || !$fallback) {
+            return $value;
+        }
+    }
+    return trim((string) ($settings[$key] ?? ''));
+}
+
+/**
  * Host of the current request without port: HTTP_HOST, else SERVER_NAME, else the host of home_url(),
  * else 'default'. Key for the per-domain cache directory and per-domain texts. Not cached; code that
  * runs in a normal request uses AI_Translate_Core::get_active_domain(), which keeps the result.
