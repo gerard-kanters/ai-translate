@@ -45,19 +45,8 @@ final class AI_SEO
         // Apply all SEO modifications to the DOM
         self::inject_dom($doc, $xpath, $lang);
 
-        $result = $doc->saveHTML();
-        
-        // Remove XML declaration added by loadHTML (causes quirks mode)
-        $result = preg_replace('/<\?xml[^?]*\?>\s*/i', '', $result);
-        
-        // Preserve DOCTYPE from original HTML to avoid quirks mode
-        if (preg_match('/^(<!DOCTYPE[^>]*>)/i', (string) $html, $docMatch)) {
-            // Ensure we don't duplicate if saveHTML already includes it
-            if (stripos($result, '<!DOCTYPE') === false) {
-                $result = $docMatch[1] . "\n" . $result;
-            }
-        }
-        
+        $result = AI_DOM::saveHtml($doc, (string) $html);
+
         // Preserve original <body> framing to avoid theme structure conflicts
         // Extract only the <head> from DOMDocument result and merge with original HTML body
         if (preg_match('/<head\b[^>]*>([\s\S]*?)<\/head>/i', (string) $result, $headNew) &&

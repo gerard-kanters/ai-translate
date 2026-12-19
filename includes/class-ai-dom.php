@@ -498,21 +498,9 @@ final class AI_DOM
         // Cleanup: remove duplicated words around anchors introduced by segmented translation
         self::fixAnchorAdjacencyDuplicates($doc);
 
-        // Return the full HTML - DOMDocument has fixed any structural issues
-        $result = $doc->saveHTML();
-        
-        // Remove XML declaration added by loadHTML (causes quirks mode)
-        $result = preg_replace('/<\?xml[^?]*\?>\s*/i', '', $result);
-        
-        // Preserve DOCTYPE from original HTML to avoid quirks mode
-        $origHTML = isset($plan['originalHTML']) ? $plan['originalHTML'] : '';
-        if ($origHTML && preg_match('/^(<!DOCTYPE[^>]*>)/i', (string) $origHTML, $docMatch)) {
-            // Ensure we don't duplicate if saveHTML already includes it
-            if (stripos($result, '<!DOCTYPE') === false) {
-                $result = $docMatch[1] . "\n" . $result;
-            }
-        }
-        
+        // The full HTML: DOMDocument has fixed any structural issues
+        $result = self::saveHtml($doc, (string) ($plan['originalHTML'] ?? ''));
+
         // Restore preserved script and style tags from placeholders
         // Div placeholders are reliably preserved by DOMDocument
         if (isset($plan['placeholders']) && is_array($plan['placeholders'])) {
@@ -650,6 +638,24 @@ final class AI_DOM
             $node->removeChild($c);
         }
         $node->insertBefore($node->ownerDocument->createTextNode($text), $node->firstChild);
+    }
+
+    /**
+     * HTML of a document parsed with loadHTML: without the XML declaration that loadHTML adds (it
+     * puts browsers in quirks mode; after a DOCTYPE libxml turns it into a <!--?xml ...?--> comment),
+     * and with the DOCTYPE of the original page when saveHTML lost it.
+     *
+     * @param \DOMDocument $doc
+     * @param string       $original The HTML the document was parsed from.
+     * @return string
+     */
+    public static function saveHtml(\DOMDocument $doc, string $original): string
+    {
+        $result = (string) preg_replace('/(?:<!--\?xml[^>]*?\?-->|<\?xml[^?]*\?>)\s*/i', '', (string) $doc->saveHTML());
+        if (preg_match('/^(<!DOCTYPE[^>]*>)/i', $original, $docMatch) && stripos($result, '<!DOCTYPE') === false) {
+            $result = $docMatch[1] . "\n" . $result;
+        }
+        return $result;
     }
 
     /**

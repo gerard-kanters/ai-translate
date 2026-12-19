@@ -685,13 +685,7 @@ final class AI_OB
         AI_SEO::inject_dom($doc, $xpath, $lang);
         AI_URL::rewrite_dom($doc, $lang);
 
-        $html3 = $doc->saveHTML();
-        $html3 = preg_replace('/<\?xml[^?]*\?>\s*/i', '', $html3);
-        if (preg_match('/^(<!DOCTYPE[^>]*>)/i', $html2, $docMatch)) {
-            if (stripos($html3, '<!DOCTYPE') === false) {
-                $html3 = $docMatch[1] . "\n" . $html3;
-            }
-        }
+        $html3 = AI_DOM::saveHtml($doc, (string) $html2);
         // Preserve original body attributes/classes (Kadence relies on these for layout sizing).
         if (preg_match('/<body\b[^>]*>/i', (string) $html2, $origBodyOpen)) {
             $origBody = (string) $origBodyOpen[0];

@@ -36,16 +36,6 @@ class AI_Cache_Meta
     }
 
     /**
-     * Delegate to centralized get_site_cache_dir in AI_Translate_Core.
-     *
-     * @return string
-     */
-    private static function get_site_cache_dir()
-    {
-        return \AITranslate\AI_Translate_Core::get_site_cache_dir();
-    }
-
-    /**
      * Site subdirectory stored in cache metadata for a cache file path.
      * Domain layout: /ai-translate/cache/{domain}/{lang}/pages/...
      * Shared layout: /ai-translate/cache/{lang}/pages/... (empty site_dir).
@@ -831,7 +821,7 @@ class AI_Cache_Meta
         $cache_base = trailingslashit($uploads['basedir']) . 'ai-translate/cache/';
         
         // Add site-specific directory if multi-domain caching is enabled
-        $site_dir = self::get_site_cache_dir();
+        $site_dir = \AITranslate\AI_Translate_Core::get_site_cache_dir();
         if (!empty($site_dir)) {
             $cache_base = trailingslashit($cache_base) . $site_dir . '/';
         }

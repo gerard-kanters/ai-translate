@@ -190,16 +190,6 @@ final class AI_Cache
     }
 
     /**
-     * Delegate to centralized get_site_cache_dir in AI_Translate_Core.
-     *
-     * @return string
-     */
-    private static function get_site_cache_dir()
-    {
-        return \AITranslate\AI_Translate_Core::get_site_cache_dir();
-    }
-
-    /**
      * Get file path for a cache key (public method for metadata tracking)
      *
      * @param string      $key
@@ -224,7 +214,7 @@ final class AI_Cache
         $base = trailingslashit($uploads['basedir']) . 'ai-translate/cache/';
         
         if ($site_dir === null) {
-            $site_dir = self::get_site_cache_dir();
+            $site_dir = \AITranslate\AI_Translate_Core::get_site_cache_dir();
         }
         if ($site_dir !== '') {
             $base = trailingslashit($base) . $site_dir . '/';

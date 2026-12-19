@@ -119,30 +119,13 @@ final class AI_Sitemap
     public static function get_translated_entries($lang, $limit = 2000, $offset = 0)
     {
         global $wpdb;
-        $table    = $wpdb->prefix . 'ai_translate_slugs';
-        $col_lang = self::slug_lang_column();
-
-        $public_types = get_post_types(['public' => true], 'names');
-        $public_types = array_diff($public_types, ['attachment']);
-        if (empty($public_types)) {
-            $public_types = ['post', 'page'];
-        }
-        $placeholders = implode(', ', array_fill(0, count($public_types), '%s'));
-
-        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $placeholders is a server-built '%s, %s, ...' string for IN(); $table/$col_lang are passed via %i below
+        [$from, $args] = self::translated_entries_from((string) $lang);
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $from is built by translated_entries_from() with placeholders only; its values are passed to prepare()
         $rows = $wpdb->get_results($wpdb->prepare(
-            "SELECT s.post_id, s.translated_slug, p.post_type, p.post_modified_gmt
-             FROM %i s
-             JOIN {$wpdb->posts} p ON p.ID = s.post_id
-             WHERE s.%i = %s
-               AND p.post_status = 'publish'
-               AND p.post_type IN ({$placeholders})
-               AND s.translated_slug != ''
-             ORDER BY s.post_id ASC
-             LIMIT %d OFFSET %d",
-            array_merge([$table, $col_lang, $lang], array_values($public_types), [$limit, $offset])
+            "SELECT s.post_id, s.translated_slug, p.post_type, p.post_modified_gmt {$from} ORDER BY s.post_id ASC LIMIT %d OFFSET %d",
+            array_merge($args, [$limit, $offset])
         ), ARRAY_A);
-        // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+        // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,PluginCheck.Security.DirectDB.UnescapedDBParameter
 
         if (!is_array($rows) || empty($rows)) {
             return [];
@@ -179,29 +162,55 @@ final class AI_Sitemap
     public static function count_translated_entries($lang)
     {
         global $wpdb;
-        $table    = $wpdb->prefix . 'ai_translate_slugs';
-        $col_lang = self::slug_lang_column();
+        [$from, $args] = self::translated_entries_from((string) $lang);
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $from is built by translated_entries_from() with placeholders only; its values are passed to prepare()
+        $count = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) {$from}", $args));
+        // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,PluginCheck.Security.DirectDB.UnescapedDBParameter
+        return $count;
+    }
 
-        $public_types = get_post_types(['public' => true], 'names');
-        $public_types = array_diff($public_types, ['attachment']);
+    /**
+     * FROM and WHERE of the translated-entries query and its count: published posts of the public
+     * post types (no attachments) that have a translated slug in $lang.
+     *
+     * @param string $lang Language code.
+     * @return array{0:string,1:array} SQL from FROM on, and the values for its placeholders.
+     */
+    private static function translated_entries_from(string $lang): array
+    {
+        global $wpdb;
+        $public_types = array_diff(get_post_types(['public' => true], 'names'), ['attachment']);
         if (empty($public_types)) {
             $public_types = ['post', 'page'];
         }
         $placeholders = implode(', ', array_fill(0, count($public_types), '%s'));
-
-        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $placeholders is a server-built '%s, %s, ...' string for IN(); $table/$col_lang are passed via %i below
-        $count = (int) $wpdb->get_var($wpdb->prepare(
-            "SELECT COUNT(*)
-             FROM %i s
+        $sql = "FROM %i s
              JOIN {$wpdb->posts} p ON p.ID = s.post_id
              WHERE s.%i = %s
                AND p.post_status = 'publish'
                AND p.post_type IN ({$placeholders})
-               AND s.translated_slug != ''",
-            array_merge([$table, $col_lang, $lang], array_values($public_types))
-        ));
-        // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
-        return $count;
+               AND s.translated_slug != ''";
+        $args = array_merge([$wpdb->prefix . 'ai_translate_slugs', self::slug_lang_column(), $lang], array_values($public_types));
+        return [$sql, $args];
+    }
+
+    /**
+     * Entries as the WordPress core sitemap providers return them: 'loc' and an ISO 8601 'lastmod'.
+     *
+     * @param array[] $entries Each with 'loc' and optional 'lastmod' (unix timestamp).
+     * @return array[]
+     */
+    public static function wp_sitemap_urls(array $entries): array
+    {
+        $urls = [];
+        foreach ($entries as $e) {
+            $entry = ['loc' => $e['loc']];
+            if (!empty($e['lastmod'])) {
+                $entry['lastmod'] = wp_date('c', $e['lastmod']);
+            }
+            $urls[] = $entry;
+        }
+        return $urls;
     }
 
     /**
@@ -648,15 +657,7 @@ class AI_Sitemap_Provider_Languages extends \WP_Sitemaps_Provider
             return [];
         }
 
-        $urls = [];
-        foreach (AI_Sitemap::get_language_entries() as $e) {
-            $entry = ['loc' => $e['loc']];
-            if (!empty($e['lastmod'])) {
-                $entry['lastmod'] = wp_date('c', $e['lastmod']);
-            }
-            $urls[] = $entry;
-        }
-        return $urls;
+        return AI_Sitemap::wp_sitemap_urls(AI_Sitemap::get_language_entries());
     }
 
     /**
@@ -717,17 +718,7 @@ class AI_Sitemap_Provider_Translated extends \WP_Sitemaps_Provider
         $max_urls = wp_sitemaps_get_max_urls($this->object_type);
         $offset   = ($page_num - 1) * $max_urls;
 
-        $entries = AI_Sitemap::get_translated_entries($lang, $max_urls, $offset);
-
-        $urls = [];
-        foreach ($entries as $e) {
-            $entry = ['loc' => $e['loc']];
-            if (!empty($e['lastmod'])) {
-                $entry['lastmod'] = wp_date('c', $e['lastmod']);
-            }
-            $urls[] = $entry;
-        }
-        return $urls;
+        return AI_Sitemap::wp_sitemap_urls(AI_Sitemap::get_translated_entries($lang, $max_urls, $offset));
     }
 
     /**

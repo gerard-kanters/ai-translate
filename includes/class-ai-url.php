@@ -60,19 +60,8 @@ final class AI_URL
 
         self::rewrite_dom($doc, $lang);
 
-        $result = $doc->saveHTML();
-        
-        // Remove XML declaration added by loadHTML (causes quirks mode)
-        $result = preg_replace('/<\?xml[^?]*\?>\s*/i', '', $result);
-        
-        // Preserve DOCTYPE from original HTML to avoid quirks mode
-        if (preg_match('/^(<!DOCTYPE[^>]*>)/i', (string) $html, $docMatch)) {
-            // Ensure we don't duplicate if saveHTML already includes it
-            if (stripos($result, '<!DOCTYPE') === false) {
-                $result = $docMatch[1] . "\n" . $result;
-            }
-        }
-        
+        $result = AI_DOM::saveHtml($doc, (string) $html);
+
         // Preserve original framing and only update the body inner content with rewritten URLs
         if (preg_match('/<body\b[^>]*>([\s\S]*?)<\/body>/i', (string) $result, $bodyNew) &&
             preg_match('/<body\b[^>]*>([\s\S]*?)<\/body>/i', (string) $html, $bodyOrig)) {

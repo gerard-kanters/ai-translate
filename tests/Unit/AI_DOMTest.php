@@ -400,4 +400,30 @@ final class AI_DOMTest extends TestCase
 
         $this->assertSame('<body>' . $script . '</body>', $result);
     }
+
+    public function test_save_html_drops_the_xml_declaration_and_keeps_the_doctype(): void
+    {
+        $original = "<!DOCTYPE html>\n<html><head><title>T</title></head><body><p>x</p></body></html>";
+        $doc = new \DOMDocument();
+        $errors = libxml_use_internal_errors(true);
+        $doc->loadHTML('<?xml encoding="utf-8" ?>' . $original, LIBXML_HTML_NODEFDTD);
+        libxml_use_internal_errors($errors);
+
+        $html = AI_DOM::saveHtml($doc, $original);
+
+        $this->assertStringNotContainsString('<?xml', $html);
+        $this->assertStringStartsWith("<!DOCTYPE html>\n<html>", $html);
+        $this->assertSame(1, substr_count(strtolower($html), '<!doctype'));
+        $this->assertStringContainsString('<p>x</p>', $html);
+    }
+
+    public function test_save_html_adds_no_doctype_when_the_original_had_none(): void
+    {
+        $doc = new \DOMDocument();
+        $errors = libxml_use_internal_errors(true);
+        $doc->loadHTML('<div>y</div>', LIBXML_HTML_NODEFDTD);
+        libxml_use_internal_errors($errors);
+
+        $this->assertStringNotContainsStringIgnoringCase('<!doctype', AI_DOM::saveHtml($doc, '<div>y</div>'));
+    }
 }

@@ -11,6 +11,40 @@ if (!defined('ABSPATH')) {
 }
 
 /**
+ * Point the main query at one post instead of a 404: the query vars for a page or another post type,
+ * the singular flags, and the post as the only result.
+ *
+ * @param \WP_Query $wp_query
+ * @param \WP_Post  $post
+ */
+function ai_translate_query_single_post($wp_query, $post): void
+{
+    $wp_query->query_vars = array_diff_key($wp_query->query_vars, ['name' => 1, 'pagename' => 1, 'p' => 1, 'post_type' => 1]);
+    if ($post->post_type === 'page') {
+        $wp_query->query_vars['pagename'] = get_page_uri($post->ID);
+        $wp_query->is_page = true;
+    } else {
+        $wp_query->query_vars['p'] = (int) $post->ID;
+        $wp_query->query_vars['post_type'] = $post->post_type;
+        $wp_query->is_page = false;
+    }
+    $wp_query->is_404 = false;
+    $wp_query->is_singular = true;
+    $wp_query->is_author = false;
+    $wp_query->is_date = false;
+    $wp_query->is_category = false;
+    $wp_query->is_tag = false;
+    $wp_query->is_archive = false;
+    $wp_query->posts = array($post);
+    $wp_query->post = $post;
+    $wp_query->post_count = 1;
+    $wp_query->found_posts = 1;
+    $wp_query->max_num_pages = 1;
+    $wp_query->queried_object = $post;
+    $wp_query->queried_object_id = (int) $post->ID;
+}
+
+/**
  * Intercept imminent 404s and remap translated slugs to source before WP renders a 404.
  * This mirrors original behaviour and fixes empty pages when rewrite did not bind.
  */
@@ -54,29 +88,7 @@ add_filter('pre_handle_404', function ($preempt, $wp_query) {
         if (!$post) {
             return $preempt;
         }
-        $wp_query->query_vars = array_diff_key($wp_query->query_vars, ['name' => 1, 'pagename' => 1, 'p' => 1, 'post_type' => 1]);
-        if ($post->post_type === 'page') {
-            $wp_query->query_vars['pagename'] = get_page_uri($post->ID);
-            $wp_query->is_page = true;
-        } else {
-            $wp_query->query_vars['p'] = (int) $post->ID;
-            $wp_query->query_vars['post_type'] = $post->post_type;
-            $wp_query->is_page = false;
-        }
-        $wp_query->is_404 = false;
-        $wp_query->is_singular = true;
-        $wp_query->is_author = false;
-        $wp_query->is_date = false;
-        $wp_query->is_category = false;
-        $wp_query->is_tag = false;
-        $wp_query->is_archive = false;
-        $wp_query->posts = array($post);
-        $wp_query->post = $post;
-        $wp_query->post_count = 1;
-        $wp_query->found_posts = 1;
-        $wp_query->max_num_pages = 1;
-        $wp_query->queried_object = $post;
-        $wp_query->queried_object_id = (int) $post->ID;
+        ai_translate_query_single_post($wp_query, $post);
         return true;
     }
     // Hierarchische paden: slug map slaat alleen de leaf (post_name) op, niet bv. service/cloud-management.
@@ -94,29 +106,7 @@ add_filter('pre_handle_404', function ($preempt, $wp_query) {
         if ($post_id) {
             $post = get_post($post_id);
             if ($post) {
-                $wp_query->query_vars = array_diff_key($wp_query->query_vars, ['name' => 1, 'pagename' => 1, 'p' => 1, 'post_type' => 1]);
-                if ($post->post_type === 'page') {
-                    $wp_query->query_vars['pagename'] = get_page_uri($post_id);
-                    $wp_query->is_page = true;
-                } else {
-                    $wp_query->query_vars['p'] = (int) $post->ID;
-                    $wp_query->query_vars['post_type'] = $post->post_type;
-                    $wp_query->is_page = false;
-                }
-                $wp_query->is_404 = false;
-                $wp_query->is_singular = true;
-                $wp_query->is_author = false;
-                $wp_query->is_date = false;
-                $wp_query->is_category = false;
-                $wp_query->is_tag = false;
-                $wp_query->is_archive = false;
-                $wp_query->posts = array($post);
-                $wp_query->post = $post;
-                $wp_query->post_count = 1;
-                $wp_query->found_posts = 1;
-                $wp_query->max_num_pages = 1;
-                $wp_query->queried_object = $post;
-                $wp_query->queried_object_id = (int) $post->ID;
+                ai_translate_query_single_post($wp_query, $post);
                 return true;
             }
         }

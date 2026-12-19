@@ -1804,25 +1804,7 @@ final class AI_Translate_Core
         $base = trailingslashit($base) . $lang . '/pages/';
         $count = 0;
         if (is_dir($base)) {
-            $rii = new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS),
-                \RecursiveIteratorIterator::CHILD_FIRST
-            );
-            foreach ($rii as $file) {
-                /** @var \SplFileInfo $file */
-                if ($file->isFile()) {
-                    wp_delete_file($file->getPathname());
-                    $count++;
-                }
-            }
-            // Remove empty directories. Plugin-owned cache subdirectories under uploads/ai-translate/cache/;
-            // WP_Filesystem would require admin-side credential init and is overkill for local cleanup.
-            foreach ($rii as $file) {
-                if ($file->isDir()) {
-                    // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- plugin-owned cache directory cleanup
-                    @rmdir($file->getPathname());
-                }
-            }
+            $count = self::delete_tree($base);
         }
 
         \AITranslate\AI_Cache_Meta::delete_by_path_prefix($base);
@@ -1906,22 +1888,38 @@ final class AI_Translate_Core
         }
         
         if (is_dir($root)) {
-            $rii = new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-                \RecursiveIteratorIterator::CHILD_FIRST
-            );
-            foreach ($rii as $file) {
-                /** @var \SplFileInfo $file */
-                if ($file->isDir()) {
-                    // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- plugin-owned cache directory cleanup
-                    @rmdir($file->getPathname());
-                } else {
-                    wp_delete_file($file->getPathname());
-                }
-            }
+            self::delete_tree($root);
         }
         \AITranslate\AI_Cache_Meta::delete_by_path_prefix($root);
         $this->clear_memory_and_transients_except_slugs();
+    }
+
+    /**
+     * Delete all files and subdirectories under $root, not $root itself. Only for the plugin's own
+     * cache directories under uploads/ai-translate/cache/; WP_Filesystem would need admin-side
+     * credentials and is overkill for local cleanup.
+     *
+     * @param string $root Existing directory.
+     * @return int Number of files deleted.
+     */
+    private static function delete_tree(string $root): int
+    {
+        $count = 0;
+        $rii = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::CHILD_FIRST
+        );
+        foreach ($rii as $file) {
+            /** @var \SplFileInfo $file */
+            if ($file->isDir()) {
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- plugin-owned cache directory cleanup
+                @rmdir($file->getPathname());
+            } else {
+                wp_delete_file($file->getPathname());
+                $count++;
+            }
+        }
+        return $count;
     }
 
     /**
@@ -1946,19 +1944,7 @@ final class AI_Translate_Core
             \AITranslate\AI_Cache_Meta::delete_by_path_prefix($root);
             return;
         }
-        $rii = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
-        );
-        foreach ($rii as $file) {
-            /** @var \SplFileInfo $file */
-            if ($file->isDir()) {
-                // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- plugin-owned cache directory cleanup
-                @rmdir($file->getPathname());
-            } else {
-                wp_delete_file($file->getPathname());
-            }
-        }
+        self::delete_tree($root);
         \AITranslate\AI_Cache_Meta::delete_by_path_prefix($root);
     }
 
