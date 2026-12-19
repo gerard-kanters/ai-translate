@@ -428,32 +428,15 @@ final class AI_Translate_Core
     }
 
     /**
-     * Resolve the active domain from the current HTTP request.
-     * Falls back to SERVER_NAME and home_url() host.
+     * The active domain of this request (see detect_active_domain()), worked out once per request.
      *
      * @return string
      */
     public static function get_active_domain(): string
     {
         static $domain = null;
-        if ($domain !== null) {
-            return $domain;
-        }
-        $domain = '';
-        if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
-            $domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-            if (strpos($domain, ':') !== false) {
-                $domain = strtok($domain, ':');
-            }
-        }
-        if (empty($domain) && isset($_SERVER['SERVER_NAME']) && !empty($_SERVER['SERVER_NAME'])) {
-            $domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-        }
-        if (empty($domain)) {
-            $domain = wp_parse_url(home_url(), PHP_URL_HOST);
-            if (empty($domain)) {
-                $domain = 'default';
-            }
+        if ($domain === null) {
+            $domain = detect_active_domain();
         }
         return $domain;
     }

@@ -98,27 +98,6 @@ final class AI_Settings_Sanitizer
         return $s;
     }
 
-    /**
-     * Host of the site being administered, without port; used as key for per-domain texts.
-     */
-    public static function active_domain(): string
-    {
-        $domain = '';
-        if (!empty($_SERVER['HTTP_HOST'])) {
-            $domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-            if (strpos($domain, ':') !== false) {
-                $domain = (string) strtok($domain, ':');
-            }
-        }
-        if ($domain === '' && !empty($_SERVER['SERVER_NAME'])) {
-            $domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-        }
-        if ($domain === '') {
-            $domain = (string) wp_parse_url(home_url(), PHP_URL_HOST);
-        }
-        return $domain !== '' ? $domain : 'default';
-    }
-
     private static function error(string $code, string $message, string $type = 'error'): void
     {
         add_settings_error('ai_translate_settings', $code, $message, $type);
@@ -311,7 +290,7 @@ final class AI_Settings_Sanitizer
         if (!isset($s[$per_domain]) || !is_array($s[$per_domain])) {
             $s[$per_domain] = [];
         }
-        $s[$per_domain][self::active_domain()] = $value;
+        $s[$per_domain][detect_active_domain()] = $value;
     }
 
     /**

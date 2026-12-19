@@ -1627,21 +1627,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var formData = new FormData();
             formData.append('action', 'ai_translate_generate_website_context');
             formData.append('nonce', aiTranslateAdmin.generateContextNonce);
-            
-            // Stuur actieve domain mee bij multi-domain caching
-            var multiDomainCheckbox = document.querySelector('input[name="ai_translate_settings[multi_domain_caching]"]');
-            if (multiDomainCheckbox && multiDomainCheckbox.checked) {
-                // Bepaal actieve domain - gebruik altijd window.location.hostname
-                // Dit voorkomt dat per ongeluk een cache directory pad wordt gepakt
-                var activeDomain = window.location.hostname;
-                // Verwijder poort als aanwezig
-                if (activeDomain && activeDomain.indexOf(':') !== -1) {
-                    activeDomain = activeDomain.split(':')[0];
-                }
-                if (activeDomain) {
-                    formData.append('domain', activeDomain);
-                }
-            }
+            appendActiveDomain(formData);
 
             fetch(ajaxurl, {
                 method: 'POST',
@@ -1707,6 +1693,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /**
+     * With multi-domain caching on, send the domain of this admin page along, so the server stores
+     * the generated text for that domain. window.location.hostname never holds a port.
+     */
+    function appendActiveDomain(formData) {
+        var multiDomainCheckbox = document.querySelector('input[name="ai_translate_settings[multi_domain_caching]"]');
+        if (multiDomainCheckbox && multiDomainCheckbox.checked && window.location.hostname) {
+            formData.append('domain', window.location.hostname);
+        }
+    }
+
+    /**
      * Homepage Meta Description Generation Section
      * Automatically generates homepage meta description from homepage content
      */
@@ -1744,21 +1741,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var formData = new FormData();
             formData.append('action', 'ai_translate_generate_homepage_meta');
             formData.append('nonce', aiTranslateAdmin.generateMetaNonce);
-            
-            // Stuur actieve domain mee bij multi-domain caching
-            var multiDomainCheckbox = document.querySelector('input[name="ai_translate_settings[multi_domain_caching]"]');
-            if (multiDomainCheckbox && multiDomainCheckbox.checked) {
-                // Bepaal actieve domain - gebruik altijd window.location.hostname
-                // Dit voorkomt dat per ongeluk een cache directory pad wordt gepakt
-                var activeDomain = window.location.hostname;
-                // Verwijder poort als aanwezig
-                if (activeDomain && activeDomain.indexOf(':') !== -1) {
-                    activeDomain = activeDomain.split(':')[0];
-                }
-                if (activeDomain) {
-                    formData.append('domain', activeDomain);
-                }
-            }
+            appendActiveDomain(formData);
 
             fetch(ajaxurl, {
                 method: 'POST',

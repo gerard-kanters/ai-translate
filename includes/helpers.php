@@ -125,6 +125,53 @@ function rate_limit_count_in_database($key, $amount, $window)
 }
 
 /**
+ * Check at the start of an admin AJAX handler: the user may manage options and $_POST['nonce'] is a
+ * valid nonce for $nonce_action. If not, sends the JSON error the admin page shows and returns false;
+ * the handler then returns at once.
+ *
+ * @param string $nonce_action Action the nonce was created for.
+ * @return bool True when the handler may go on.
+ */
+function ajax_guard($nonce_action)
+{
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error(['message' => __('Insufficient permissions to perform this action.', 'ai-translate')]);
+        return false;
+    }
+    $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+    if ($nonce === '' || !wp_verify_nonce($nonce, (string) $nonce_action)) {
+        wp_send_json_error(['message' => __('Security check failed (nonce). Refresh the page and try again.', 'ai-translate')]);
+        return false;
+    }
+    return true;
+}
+
+/**
+ * Host of the current request without port: HTTP_HOST, else SERVER_NAME, else the host of home_url(),
+ * else 'default'. Key for the per-domain cache directory and per-domain texts. Not cached; code that
+ * runs in a normal request uses AI_Translate_Core::get_active_domain(), which keeps the result.
+ *
+ * @return string
+ */
+function detect_active_domain(): string
+{
+    $domain = '';
+    if (!empty($_SERVER['HTTP_HOST'])) {
+        $domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
+        if (strpos($domain, ':') !== false) {
+            $domain = (string) strtok($domain, ':');
+        }
+    }
+    if ($domain === '' && !empty($_SERVER['SERVER_NAME'])) {
+        $domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
+    }
+    if ($domain === '') {
+        $domain = (string) wp_parse_url(home_url(), PHP_URL_HOST);
+    }
+    return $domain !== '' ? $domain : 'default';
+}
+
+/**
  * Whether a language code is one this site offers: the default language and the languages the
  * site has enabled or detects. Language codes come from URLs and request parameters, so anything
  * that spends translation credits for a language must check this first.

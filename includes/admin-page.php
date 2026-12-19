@@ -83,25 +83,18 @@ function safe_sprintf($format, ...$args) {
  */
 function ajax_clear_cache_language()
 {
-    // Check permissions
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions to perform this action.', 'ai-translate')]);
-        return;
-    }
-
-    // Validate nonce
-    $nonce_value = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : null;
-    if (!$nonce_value || !wp_verify_nonce($nonce_value, 'clear_cache_language_action')) {
-        wp_send_json_error(['message' => __('Security check failed (nonce). Refresh the page and try again.', 'ai-translate')]);
+    if (!ajax_guard('clear_cache_language_action')) {
         return;
     }
 
     // Validate language code
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     if (!isset($_POST['lang_code']) || empty($_POST['lang_code'])) {
         wp_send_json_error(['message' => __('No language selected.', 'ai-translate')]);
         return;
     }
 
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     $lang_code = sanitize_text_field(wp_unslash($_POST['lang_code']));
 
     // Clear the cache for this language
@@ -130,20 +123,12 @@ add_action('wp_ajax_ai_translate_clear_cache_language', __NAMESPACE__ . '\\ajax_
  */
 function ajax_delete_post_cache()
 {
-    // Check permissions
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions to perform this action.', 'ai-translate')]);
-        return;
-    }
-
-    // Validate nonce
-    $nonce_value = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : null;
-    if (!$nonce_value || !wp_verify_nonce($nonce_value, 'ai_translate_delete_cache')) {
-        wp_send_json_error(['message' => __('Security check failed (nonce). Refresh the page and try again.', 'ai-translate')]);
+    if (!ajax_guard('ai_translate_delete_cache')) {
         return;
     }
 
     // Validate post ID
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     $raw_post_id = isset($_POST['post_id']) ? sanitize_text_field(wp_unslash((string) $_POST['post_id'])) : null;
     if ($raw_post_id === null || trim((string) $raw_post_id) === '') {
         wp_send_json_error(['message' => __('No post ID provided.', 'ai-translate')]);
@@ -244,17 +229,11 @@ add_action('wp_ajax_ai_translate_delete_cache', __NAMESPACE__ . '\\ajax_delete_p
  */
 function ajax_get_cache_urls_by_language()
 {
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions to perform this action.', 'ai-translate')]);
+    if (!ajax_guard('ai_translate_cache_urls_nonce')) {
         return;
     }
     
-    $nonce_value = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : null;
-    if (!$nonce_value || !wp_verify_nonce($nonce_value, 'ai_translate_cache_urls_nonce')) {
-        wp_send_json_error(['message' => __('Security check failed (nonce). Refresh the page and try again.', 'ai-translate')]);
-        return;
-    }
-    
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     $lang_code = isset($_POST['lang_code']) ? sanitize_key(wp_unslash($_POST['lang_code'])) : '';
     if ($lang_code === '') {
         wp_send_json_error(['message' => __('No language selected.', 'ai-translate')]);
@@ -729,20 +708,12 @@ function warm_cache_internal_request($post_id, $request_path, $lang_code)
  */
 function ajax_warm_post_cache()
 {
-    // Check permissions
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions to perform this action.', 'ai-translate')]);
-        return;
-    }
-
-    // Validate nonce
-    $nonce_value = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : null;
-    if (!$nonce_value || !wp_verify_nonce($nonce_value, 'ai_translate_warm_cache')) {
-        wp_send_json_error(['message' => __('Security check failed (nonce). Refresh the page and try again.', 'ai-translate')]);
+    if (!ajax_guard('ai_translate_warm_cache')) {
         return;
     }
 
     // Validate post ID
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     $raw_post_id = isset($_POST['post_id']) ? sanitize_text_field(wp_unslash((string) $_POST['post_id'])) : null;
     if ($raw_post_id === null || trim((string) $raw_post_id) === '') {
         wp_send_json_error(['message' => __('No post ID provided.', 'ai-translate')]);
@@ -834,9 +805,11 @@ function ajax_warm_post_cache()
         $targets[] = $lang_code;
     }
     $total_targets = count($targets);
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     $offset = isset($_POST['offset']) ? max(0, (int) $_POST['offset']) : 0;
     // The browser sizes batches to how long the previous one took (slow models get fewer
     // languages per request, fast models more), so no provider needs special handling.
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     $batch_size = isset($_POST['limit']) ? max(1, min(6, (int) $_POST['limit'])) : 3;
     // Let this request outlast PHP's default limit; each HTTP request inside is capped lower (warm_cache_batch).
     if (function_exists('set_time_limit')) {
@@ -932,20 +905,12 @@ add_action('wp_ajax_ai_translate_warm_cache', __NAMESPACE__ . '\\ajax_warm_post_
  */
 function ajax_generate_website_context()
 {
-    // Check permissions
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions to perform this action.', 'ai-translate')]);
-        return;
-    }
-
-    // Validate nonce
-    $nonce_value = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : null;
-    if (!$nonce_value || !wp_verify_nonce($nonce_value, 'generate_website_context_nonce')) {
-        wp_send_json_error(['message' => __('Security check failed (nonce). Refresh the page and try again.', 'ai-translate')]);
+    if (!ajax_guard('generate_website_context_nonce')) {
         return;
     }
 
     // Get domain from request (for multi-domain caching support)
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     $requested_domain = isset($_POST['domain']) ? sanitize_text_field(wp_unslash($_POST['domain'])) : '';
     
     // Als domain niet is meegestuurd maar multi-domain caching aan staat, bepaal actieve domain
@@ -953,22 +918,7 @@ function ajax_generate_website_context()
         $settings = AI_Translate_Core::settings();
         $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
         if ($multi_domain) {
-            // Bepaal actieve domain op dezelfde manier als in de UI
-            if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
-                $requested_domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-                if (strpos($requested_domain, ':') !== false) {
-                    $requested_domain = strtok($requested_domain, ':');
-                }
-            }
-            if (empty($requested_domain) && isset($_SERVER['SERVER_NAME']) && !empty($_SERVER['SERVER_NAME'])) {
-                $requested_domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-            }
-            if (empty($requested_domain)) {
-                $requested_domain = wp_parse_url(home_url(), PHP_URL_HOST);
-                if (empty($requested_domain)) {
-                    $requested_domain = 'default';
-                }
-            }
+            $requested_domain = AI_Translate_Core::get_active_domain();
         }
     }
     
@@ -998,20 +948,12 @@ add_action('wp_ajax_ai_translate_generate_website_context', __NAMESPACE__ . '\\a
  */
 function ajax_generate_homepage_meta()
 {
-    // Check permissions
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions to perform this action.', 'ai-translate')]);
-        return;
-    }
-
-    // Validate nonce
-    $nonce_value = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : null;
-    if (!$nonce_value || !wp_verify_nonce($nonce_value, 'generate_homepage_meta_nonce')) {
-        wp_send_json_error(['message' => __('Security check failed (nonce). Refresh the page and try again.', 'ai-translate')]);
+    if (!ajax_guard('generate_homepage_meta_nonce')) {
         return;
     }
 
     // Get domain from request (for multi-domain caching support)
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
     $requested_domain = isset($_POST['domain']) ? sanitize_text_field(wp_unslash($_POST['domain'])) : '';
     
     // Als domain niet is meegestuurd maar multi-domain caching aan staat, bepaal actieve domain
@@ -1019,22 +961,7 @@ function ajax_generate_homepage_meta()
         $settings = AI_Translate_Core::settings();
         $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
         if ($multi_domain) {
-            // Bepaal actieve domain op dezelfde manier als in de UI
-            if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
-                $requested_domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-                if (strpos($requested_domain, ':') !== false) {
-                    $requested_domain = strtok($requested_domain, ':');
-                }
-            }
-            if (empty($requested_domain) && isset($_SERVER['SERVER_NAME']) && !empty($_SERVER['SERVER_NAME'])) {
-                $requested_domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-            }
-            if (empty($requested_domain)) {
-                $requested_domain = wp_parse_url(home_url(), PHP_URL_HOST);
-                if (empty($requested_domain)) {
-                    $requested_domain = 'default';
-                }
-            }
+            $requested_domain = AI_Translate_Core::get_active_domain();
         }
     }
     
@@ -1771,23 +1698,7 @@ function register_advanced_settings_section()
             $settings = AI_Translate_Core::settings();
             $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
             
-            // Determine active domain
-            $active_domain = '';
-            if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
-                $active_domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-                if (strpos($active_domain, ':') !== false) {
-                    $active_domain = strtok($active_domain, ':');
-                }
-            }
-            if (empty($active_domain) && isset($_SERVER['SERVER_NAME']) && !empty($_SERVER['SERVER_NAME'])) {
-                $active_domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-            }
-            if (empty($active_domain)) {
-                $active_domain = wp_parse_url(home_url(), PHP_URL_HOST);
-                if (empty($active_domain)) {
-                    $active_domain = 'default';
-                }
-            }
+            $active_domain = AI_Translate_Core::get_active_domain();
             
             // Get value based on multi-domain setting
             if ($multi_domain) {
@@ -1822,23 +1733,7 @@ function register_advanced_settings_section()
             $settings = AI_Translate_Core::settings();
             $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
             
-            // Determine active domain
-            $active_domain = '';
-            if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
-                $active_domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-                if (strpos($active_domain, ':') !== false) {
-                    $active_domain = strtok($active_domain, ':');
-                }
-            }
-            if (empty($active_domain) && isset($_SERVER['SERVER_NAME']) && !empty($_SERVER['SERVER_NAME'])) {
-                $active_domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-            }
-            if (empty($active_domain)) {
-                $active_domain = wp_parse_url(home_url(), PHP_URL_HOST);
-                if (empty($active_domain)) {
-                    $active_domain = 'default';
-                }
-            }
+            $active_domain = AI_Translate_Core::get_active_domain();
             
             // Get value based on multi-domain setting
             if ($multi_domain) {
@@ -2154,39 +2049,10 @@ function render_language_cache_section($active_tab, $cache_language_message)
                     <h4><?php echo esc_html__('Cache overview per language', 'ai-translate'); ?></h4>
                     <?php
                     // Show cache directory info
-                    $settings = AI_Translate_Core::settings();
-                    $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
-                    if ($multi_domain) {
-                        // Use the active domain from HTTP_HOST (the domain the user is actually visiting)
-                        // This ensures each domain gets its own cache directory
-                        $active_domain = '';
-                        if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
-                            $active_domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-                            // Remove port if present (e.g., "example.com:8080" -> "example.com")
-                            if (strpos($active_domain, ':') !== false) {
-                                $active_domain = strtok($active_domain, ':');
-                            }
-                        }
-                        
-                        // Fallback to SERVER_NAME if HTTP_HOST is not available
-                        if (empty($active_domain) && isset($_SERVER['SERVER_NAME']) && !empty($_SERVER['SERVER_NAME'])) {
-                            $active_domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-                        }
-                        
-                        // Final fallback to home_url() host (should rarely be needed)
-                        if (empty($active_domain)) {
-                            $active_domain = wp_parse_url(home_url(), PHP_URL_HOST);
-                            if (empty($active_domain)) {
-                                $active_domain = 'default';
-                            }
-                        }
-                        
-                        $sanitized = sanitize_file_name($active_domain);
-                        if (empty($sanitized)) {
-                            $sanitized = 'default';
-                        }
+                    $site_cache_dir = AI_Translate_Core::get_site_cache_dir();
+                    if ($site_cache_dir !== '') {
                         $uploads = wp_upload_dir();
-                        $cache_dir = trailingslashit($uploads['basedir']) . 'ai-translate/cache/' . $sanitized . '/';
+                        $cache_dir = trailingslashit($uploads['basedir']) . 'ai-translate/cache/' . $site_cache_dir . '/';
                         echo '<p class="description" style="margin-bottom: 15px;">';
                         echo '<strong>' . esc_html__('Cache directory:', 'ai-translate') . '</strong> ';
                         echo '<code>' . esc_html($cache_dir) . '</code>';
@@ -2929,22 +2795,7 @@ add_action('wp_ajax_ai_translate_validate_api', function () {
                     $multi_domain = (bool) $updated_settings['multi_domain_caching'];
                 }
                 if ($multi_domain) {
-                    $active_domain = '';
-                    if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
-                        $active_domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-                        if (strpos($active_domain, ':') !== false) {
-                            $active_domain = strtok($active_domain, ':');
-                        }
-                    }
-                    if (empty($active_domain) && isset($_SERVER['SERVER_NAME']) && !empty($_SERVER['SERVER_NAME'])) {
-                        $active_domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-                    }
-                    if (empty($active_domain)) {
-                        $active_domain = wp_parse_url(home_url(), PHP_URL_HOST);
-                        if (empty($active_domain)) {
-                            $active_domain = 'default';
-                        }
-                    }
+                    $active_domain = AI_Translate_Core::get_active_domain();
                     // Kopieer bestaande website_context_per_domain van current_settings als die niet bestaat in updated_settings
                     if (!isset($updated_settings['website_context_per_domain']) || !is_array($updated_settings['website_context_per_domain'])) {
                         $updated_settings['website_context_per_domain'] = isset($current_settings['website_context_per_domain']) && is_array($current_settings['website_context_per_domain']) 
@@ -2974,22 +2825,7 @@ add_action('wp_ajax_ai_translate_validate_api', function () {
                     $multi_domain = (bool) $updated_settings['multi_domain_caching'];
                 }
                 if ($multi_domain) {
-                    $active_domain = '';
-                    if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
-                        $active_domain = sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST']));
-                        if (strpos($active_domain, ':') !== false) {
-                            $active_domain = strtok($active_domain, ':');
-                        }
-                    }
-                    if (empty($active_domain) && isset($_SERVER['SERVER_NAME']) && !empty($_SERVER['SERVER_NAME'])) {
-                        $active_domain = sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME']));
-                    }
-                    if (empty($active_domain)) {
-                        $active_domain = wp_parse_url(home_url(), PHP_URL_HOST);
-                        if (empty($active_domain)) {
-                            $active_domain = 'default';
-                        }
-                    }
+                    $active_domain = AI_Translate_Core::get_active_domain();
                     // Kopieer bestaande homepage_meta_description_per_domain van current_settings als die niet bestaat in updated_settings
                     if (!isset($updated_settings['homepage_meta_description_per_domain']) || !is_array($updated_settings['homepage_meta_description_per_domain'])) {
                         $updated_settings['homepage_meta_description_per_domain'] = isset($current_settings['homepage_meta_description_per_domain']) && is_array($current_settings['homepage_meta_description_per_domain']) 

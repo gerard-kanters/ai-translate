@@ -8,8 +8,10 @@ use AITranslate\Tests\TestCase;
 use Brain\Monkey\Functions;
 
 use const AITranslate\KEY_MASK;
+use function AITranslate\detect_active_domain;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\AITranslate\AI_Settings_Sanitizer::class)]
+#[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\detect_active_domain')]
 final class AI_SettingsSanitizerTest extends TestCase
 {
     /** @var array<int,array{0:string,1:string,2:string}> Messages sent to add_settings_error: code, message, type */
@@ -270,17 +272,17 @@ final class AI_SettingsSanitizerTest extends TestCase
     public function test_the_active_domain_falls_back_step_by_step(): void
     {
         $_SERVER['HTTP_HOST'] = 'a.example.com:80';
-        $this->assertSame('a.example.com', AI_Settings_Sanitizer::active_domain());
+        $this->assertSame('a.example.com', detect_active_domain());
 
         unset($_SERVER['HTTP_HOST']);
         $_SERVER['SERVER_NAME'] = 'server.example.com';
-        $this->assertSame('server.example.com', AI_Settings_Sanitizer::active_domain());
+        $this->assertSame('server.example.com', detect_active_domain());
 
         unset($_SERVER['SERVER_NAME']);
-        $this->assertSame('example.com', AI_Settings_Sanitizer::active_domain(), 'from home_url()');
+        $this->assertSame('example.com', detect_active_domain(), 'from home_url()');
 
         Functions\when('home_url')->justReturn('');
-        $this->assertSame('default', AI_Settings_Sanitizer::active_domain());
+        $this->assertSame('default', detect_active_domain());
     }
 
     // ---------------------------------------------------------------

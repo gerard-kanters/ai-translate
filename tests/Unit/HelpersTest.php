@@ -9,7 +9,9 @@ use Brain\Monkey\Functions;
 use function AITranslate\path_is_inside;
 use function AITranslate\rate_limit_hit;
 use function AITranslate\lang_is_offered;
+use function AITranslate\ajax_guard;
 
+#[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\ajax_guard')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\path_is_inside')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\rate_limit_hit')]
 #[\PHPUnit\Framework\Attributes\CoversFunction('AITranslate\lang_is_offered')]
@@ -288,6 +290,72 @@ final class HelpersTest extends TestCase
         }
         foreach (['zz', 'es', '', '../x', 'nl-be'] as $bad) {
             $this->assertFalse(lang_is_offered($bad), "'$bad' should be refused");
+        }
+    }
+
+    // ---------------------------------------------------------------
+    //  ajax_guard()
+    // ---------------------------------------------------------------
+
+    /**
+     * Runs ajax_guard() with the given capability and nonce check, and returns its result
+     * together with the messages it sent as JSON errors.
+     *
+     * @return array{0:bool,1:array<int,string>}
+     */
+    private function guard(bool $can_manage, ?string $posted_nonce, bool $nonce_valid): array
+    {
+        $sent = [];
+        $checked = [];
+        Functions\when('__')->returnArg();
+        Functions\when('wp_unslash')->returnArg();
+        Functions\when('sanitize_text_field')->alias(static fn($v) => trim((string) $v));
+        Functions\when('current_user_can')->alias(static fn($cap) => $cap === 'manage_options' && $can_manage);
+        Functions\when('wp_verify_nonce')->alias(function ($nonce, $action) use (&$checked, $nonce_valid) {
+            $checked[] = [$nonce, $action];
+            return $nonce_valid ? 1 : false;
+        });
+        Functions\when('wp_send_json_error')->alias(function ($data) use (&$sent) {
+            $sent[] = $data['message'];
+        });
+
+        if ($posted_nonce === null) {
+            unset($_POST['nonce']);
+        } else {
+            $_POST['nonce'] = $posted_nonce;
+        }
+        try {
+            $ok = ajax_guard('my_action');
+        } finally {
+            unset($_POST['nonce']);
+        }
+        if ($checked !== []) {
+            $this->assertSame([[(string) $posted_nonce, 'my_action']], $checked, 'the nonce is checked for the given action');
+        }
+        return [$ok, $sent];
+    }
+
+    public function test_a_user_who_may_manage_options_with_a_valid_nonce_passes(): void
+    {
+        [$ok, $sent] = $this->guard(true, 'abc123', true);
+        $this->assertTrue($ok);
+        $this->assertSame([], $sent);
+    }
+
+    public function test_a_user_without_the_capability_gets_the_permissions_error(): void
+    {
+        [$ok, $sent] = $this->guard(false, 'abc123', true);
+        $this->assertFalse($ok);
+        $this->assertSame(['Insufficient permissions to perform this action.'], $sent);
+    }
+
+    public function test_a_missing_or_invalid_nonce_gets_the_nonce_error(): void
+    {
+        $nonce_error = ['Security check failed (nonce). Refresh the page and try again.'];
+        foreach ([[null, true], ['', true], ['wrong', false]] as [$nonce, $valid]) {
+            [$ok, $sent] = $this->guard(true, $nonce, $valid);
+            $this->assertFalse($ok, 'nonce ' . var_export($nonce, true));
+            $this->assertSame($nonce_error, $sent, 'nonce ' . var_export($nonce, true));
         }
     }
 }

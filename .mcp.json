@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "graft": {
+      "type": "stdio",
+      "command": "graft",
+      "args": ["mcp", "/opt/ai-translate"]
+    }
+  }
+}
