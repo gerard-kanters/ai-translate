@@ -478,6 +478,13 @@ final class AI_OB
                 }
             }
 
+            // A page that was stored while the API failed holds the default-language text.
+            // Throw it away so the page is translated again instead of until the cache expires.
+            if ($cached !== false && self::looks_untranslated($cached, $html)) {
+                AI_Cache::delete($key);
+                $cached = false;
+            }
+
             if ($cached !== false) {
                 $processing = false;
                 return $this->post_process_cached_content(self::refresh_cached_switcher_links(self::refresh_cached_nonces(self::refresh_cached_stylesheets($cached, $html), $html), $html));
@@ -727,6 +734,17 @@ final class AI_OB
             return $this->post_process_cached_content($html3); // Return output but don't cache it
         }
 
+        // The API returned (almost) nothing new, e.g. an invalid key, no credit or a retired
+        // model while a few texts came from the segment store: do not cache the default-language
+        // text under this language. The next request tries again.
+        if (self::looks_untranslated($html3, $html)) {
+            if ($lockAcquired) {
+                self::release_cache_lock($lockKey);
+            }
+            $processing = false;
+            return self::mark_untranslated($this->post_process_cached_content($html3), (string) $lang);
+        }
+
         // Only cache if not bypassed, no dynamic query parameters, and content is cacheable
         // Dynamic query parameters indicate pages that should be translated but not cached
         // (e.g., WooCommerce add-to-cart, form submissions, AJAX actions)
@@ -947,6 +965,59 @@ final class AI_OB
         return (string) preg_replace_callback('/<\/head>/i', static function ($mm) use ($meta) {
             return $meta . "\n" . $mm[0];
         }, $html, 1);
+    }
+
+    /**
+     * Whether a "translated" page still carries the text of its source page.
+     *
+     * Compares the words of the visible body text. A real translation shares only names, brands
+     * and numbers with its source; a page that kept (nearly) all source words was not translated.
+     * Short pages are never judged: they may legitimately consist of names only.
+     *
+     * @param string $translated Page served under the language URL.
+     * @param string $source     The same page in the default language.
+     * @return bool
+     */
+    public static function looks_untranslated($translated, $source)
+    {
+        $sourceWords = self::body_word_counts((string) $source);
+        $total = array_sum($sourceWords);
+        if ($total < self::UNTRANSLATED_MIN_WORDS) {
+            return false;
+        }
+        $translatedWords = self::body_word_counts((string) $translated);
+        $shared = 0;
+        foreach ($sourceWords as $word => $count) {
+            if (isset($translatedWords[$word])) {
+                $shared += min($count, $translatedWords[$word]);
+            }
+        }
+        return ($shared / $total) >= self::UNTRANSLATED_SHARED_RATIO;
+    }
+
+    /** Source pages with fewer words than this are never treated as untranslated. */
+    private const UNTRANSLATED_MIN_WORDS = 40;
+
+    /** Share of source words that, when still present, marks a page as untranslated. */
+    private const UNTRANSLATED_SHARED_RATIO = 0.85;
+
+    /**
+     * Words of three or more letters in the visible body text, with their counts.
+     *
+     * @param string $html
+     * @return array<string,int>
+     */
+    private static function body_word_counts(string $html): array
+    {
+        if (!preg_match('/<body\b[^>]*>(.*)<\/body>/si', $html, $m)) {
+            return [];
+        }
+        $body = (string) preg_replace('/<(script|style|noscript|svg|template|pre|code)\b[^>]*>.*?<\/\1>/si', ' ', $m[1]);
+        $text = html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if (!preg_match_all('/\p{L}{3,}/u', $text, $words)) {
+            return [];
+        }
+        return array_count_values($words[0]);
     }
 
     /**
