@@ -83,19 +83,16 @@ function safe_sprintf($format, ...$args) {
  */
 function ajax_clear_cache_language()
 {
-    if (!ajax_guard('clear_cache_language_action')) {
+    $input = ajax_guard('clear_cache_language_action', ['lang_code']);
+    if ($input === null) {
         return;
     }
 
-    // Validate language code
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    if (!isset($_POST['lang_code']) || empty($_POST['lang_code'])) {
+    $lang_code = (string) $input['lang_code'];
+    if ($lang_code === '') {
         wp_send_json_error(['message' => __('No language selected.', 'ai-translate')]);
         return;
     }
-
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    $lang_code = sanitize_text_field(wp_unslash($_POST['lang_code']));
 
     // Clear the cache for this language
     $translator = AI_Translate_Core::get_instance();
@@ -117,41 +114,47 @@ function ajax_clear_cache_language()
 add_action('wp_ajax_ai_translate_clear_cache_language', __NAMESPACE__ . '\\ajax_clear_cache_language');
 
 /**
+ * The post id posted to a cache handler: 0 is the homepage, -1 the 404 page, otherwise an existing
+ * post. Sends the JSON error and returns null when it is missing or invalid.
+ *
+ * @param string|null $raw Posted value from ajax_guard().
+ * @return int|null
+ */
+function cache_post_id_from_request($raw)
+{
+    $raw = trim((string) $raw);
+    if ($raw === '') {
+        wp_send_json_error(['message' => __('No post ID provided.', 'ai-translate')]);
+        return null;
+    }
+    $post_id = intval($raw);
+    if ($post_id < -1) {
+        wp_send_json_error(['message' => __('Invalid post ID.', 'ai-translate')]);
+        return null;
+    }
+    if ($post_id > 0 && !get_post($post_id)) {
+        wp_send_json_error(['message' => __('Post not found.', 'ai-translate')]);
+        return null;
+    }
+    return $post_id;
+}
+
+/**
  * Handle AJAX request to delete cache for a specific post in all languages.
  *
  * Security: requires manage_options capability and a valid nonce.
  */
 function ajax_delete_post_cache()
 {
-    if (!ajax_guard('ai_translate_delete_cache')) {
+    $input = ajax_guard('ai_translate_delete_cache', ['post_id']);
+    if ($input === null) {
+        return;
+    }
+    $post_id = cache_post_id_from_request($input['post_id']);
+    if ($post_id === null) {
         return;
     }
 
-    // Validate post ID
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    $raw_post_id = isset($_POST['post_id']) ? sanitize_text_field(wp_unslash((string) $_POST['post_id'])) : null;
-    if ($raw_post_id === null || trim((string) $raw_post_id) === '') {
-        wp_send_json_error(['message' => __('No post ID provided.', 'ai-translate')]);
-        return;
-    }
-
-    $post_id = intval($raw_post_id);
-    
-    if ($post_id < -1) {
-        wp_send_json_error(['message' => __('Invalid post ID.', 'ai-translate')]);
-        return;
-    }
-    
-    // For homepage (post_id = 0) and 404 page (post_id = -1), skip post verification
-    if ($post_id > 0) {
-        // Verify post exists and user has permission to access it
-        $post = get_post($post_id);
-        if (!$post) {
-            wp_send_json_error(['message' => __('Post not found.', 'ai-translate')]);
-            return;
-        }
-    }
-    
     // Ensure table exists
     AI_Cache_Meta::ensure_table_exists();
     
@@ -229,12 +232,12 @@ add_action('wp_ajax_ai_translate_delete_cache', __NAMESPACE__ . '\\ajax_delete_p
  */
 function ajax_get_cache_urls_by_language()
 {
-    if (!ajax_guard('ai_translate_cache_urls_nonce')) {
+    $input = ajax_guard('ai_translate_cache_urls_nonce', ['lang_code']);
+    if ($input === null) {
         return;
     }
-    
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    $lang_code = isset($_POST['lang_code']) ? sanitize_key(wp_unslash($_POST['lang_code'])) : '';
+
+    $lang_code = sanitize_key((string) $input['lang_code']);
     if ($lang_code === '') {
         wp_send_json_error(['message' => __('No language selected.', 'ai-translate')]);
         return;
@@ -255,24 +258,15 @@ add_action('wp_ajax_ai_translate_get_cache_urls_by_language', __NAMESPACE__ . '\
  */
 function ajax_delete_cache_file()
 {
-    // Verify nonce
-    $nonce_value = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-    if (!$nonce_value || !wp_verify_nonce($nonce_value, 'ai_translate_delete_cache_file_nonce')) {
-        wp_send_json_error(array('message' => __('Security check failed', 'ai-translate')));
+    $input = ajax_guard('ai_translate_delete_cache_file_nonce', ['cache_file', 'language', 'post_id']);
+    if ($input === null) {
         return;
     }
-    
-    // Check capabilities
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(array('message' => __('Insufficient permissions', 'ai-translate')));
-        return;
-    }
-    
-    // Get parameters
-    $cache_file = isset($_POST['cache_file']) ? wp_normalize_path(sanitize_text_field(wp_unslash($_POST['cache_file']))) : '';
-    $language = isset($_POST['language']) ? sanitize_text_field(wp_unslash($_POST['language'])) : '';
-    $post_id = isset($_POST['post_id']) ? (int) $_POST['post_id'] : 0;
-    
+
+    $cache_file = wp_normalize_path((string) $input['cache_file']);
+    $language = (string) $input['language'];
+    $post_id = (int) $input['post_id'];
+
     if (empty($cache_file)) {
         wp_send_json_error(array('message' => __('No cache file specified', 'ai-translate')));
         return;
@@ -708,34 +702,18 @@ function warm_cache_internal_request($post_id, $request_path, $lang_code)
  */
 function ajax_warm_post_cache()
 {
-    if (!ajax_guard('ai_translate_warm_cache')) {
+    $input = ajax_guard('ai_translate_warm_cache', ['post_id', 'offset', 'limit']);
+    if ($input === null) {
+        return;
+    }
+    $post_id = cache_post_id_from_request($input['post_id']);
+    if ($post_id === null) {
         return;
     }
 
-    // Validate post ID
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    $raw_post_id = isset($_POST['post_id']) ? sanitize_text_field(wp_unslash((string) $_POST['post_id'])) : null;
-    if ($raw_post_id === null || trim((string) $raw_post_id) === '') {
-        wp_send_json_error(['message' => __('No post ID provided.', 'ai-translate')]);
-        return;
-    }
-
-    $post_id = intval($raw_post_id);
-    
-    if ($post_id < -1) {
-        wp_send_json_error(['message' => __('Invalid post ID.', 'ai-translate')]);
-        return;
-    }
-    
-    // For homepage (post_id = 0) and 404 page (post_id = -1), skip post verification
     if ($post_id > 0) {
-        // Verify post exists and user has permission to access it
         $post = get_post($post_id);
-        if (!$post) {
-            wp_send_json_error(['message' => __('Post not found.', 'ai-translate')]);
-            return;
-        }
-        
+
         // Security: Only allow published posts and pages (prevent access to drafts/private posts)
         if ($post->post_status !== 'publish') {
             wp_send_json_error(['message' => __('Only published posts can be cached.', 'ai-translate')]);
@@ -805,15 +783,13 @@ function ajax_warm_post_cache()
         $targets[] = $lang_code;
     }
     $total_targets = count($targets);
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    $offset = isset($_POST['offset']) ? max(0, (int) $_POST['offset']) : 0;
+    $offset = max(0, (int) $input['offset']);
     // The browser sizes batches to how long the previous one took (slow models get fewer
     // languages per request, fast models more), so no provider needs special handling.
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    $batch_size = isset($_POST['limit']) ? max(1, min(6, (int) $_POST['limit'])) : 3;
+    $batch_size = $input['limit'] !== null ? max(1, min(6, (int) $input['limit'])) : 3;
     // Let this request outlast PHP's default limit; each HTTP request inside is capped lower (warm_cache_batch).
     if (function_exists('set_time_limit')) {
-        @set_time_limit(150);
+        @set_time_limit(150); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged -- warming several languages in one request
     }
     $slice = array_slice($targets, $offset, $batch_size);
 
@@ -905,13 +881,13 @@ add_action('wp_ajax_ai_translate_warm_cache', __NAMESPACE__ . '\\ajax_warm_post_
  */
 function ajax_generate_website_context()
 {
-    if (!ajax_guard('generate_website_context_nonce')) {
+    $input = ajax_guard('generate_website_context_nonce', ['domain']);
+    if ($input === null) {
         return;
     }
 
     // Get domain from request (for multi-domain caching support)
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    $requested_domain = isset($_POST['domain']) ? sanitize_text_field(wp_unslash($_POST['domain'])) : '';
+    $requested_domain = (string) $input['domain'];
     
     // Als domain niet is meegestuurd maar multi-domain caching aan staat, bepaal actieve domain
     if (empty($requested_domain)) {
@@ -948,13 +924,13 @@ add_action('wp_ajax_ai_translate_generate_website_context', __NAMESPACE__ . '\\a
  */
 function ajax_generate_homepage_meta()
 {
-    if (!ajax_guard('generate_homepage_meta_nonce')) {
+    $input = ajax_guard('generate_homepage_meta_nonce', ['domain']);
+    if ($input === null) {
         return;
     }
 
     // Get domain from request (for multi-domain caching support)
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by ajax_guard() above
-    $requested_domain = isset($_POST['domain']) ? sanitize_text_field(wp_unslash($_POST['domain'])) : '';
+    $requested_domain = (string) $input['domain'];
     
     // Als domain niet is meegestuurd maar multi-domain caching aan staat, bepaal actieve domain
     if (empty($requested_domain)) {
@@ -1179,6 +1155,7 @@ function register_api_settings_section()
             echo '<div id="openai_gpt5_warning" class="ai-translate-provider-note" style="margin-top:10px; display:none;">';
             echo '<p class="description"><strong>' . esc_html__('Note:', 'ai-translate') . '</strong> ' . esc_html__('Reasoning/thinking is turned off when the provider allows it (otherwise the lowest supported effort is used) to keep translations fast and cheap.', 'ai-translate') . '</p>';
             echo '</div>';
+            // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- addresses the site owner can pick for the Custom provider
             // Custom URL field
             echo '<div id="custom_api_url_div" style="margin-top:10px; display:none;">';
             echo '<input type="url" name="ai_translate_settings[custom_api_url]" value="' . esc_attr($settings['custom_api_url'] ?? '') . '" placeholder="https://api.perplexity.ai" class="regular-text" autocomplete="off" id="ai_translate_custom_api_url">';
@@ -1195,6 +1172,7 @@ function register_api_settings_section()
             ]) . '</script>';
             $description_text = esc_html__('Enter the base URL of your API provider, or pick a known one with the arrow. The plugin appends /chat/completions automatically.', 'ai-translate');
             $url_link = '<a href="https://openrouter.ai/api/v1/" target="_blank">https://openrouter.ai/api/v1/</a>';
+            // phpcs:enable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
 
             // Count %s placeholders in the translated string to prevent sprintf errors
             $placeholder_count = substr_count($description_text, '%s');
@@ -2334,6 +2312,7 @@ function render_admin_page()
     $cache_language_message = handle_clear_language_cache_form();
 
     // Determine active tab
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks which tab to show
     $active_tab = isset($_GET['tab']) ? sanitize_text_field(wp_unslash($_GET['tab'])) : 'general';
 ?>
     <div class="wrap">
@@ -2388,19 +2367,16 @@ function render_admin_page()
 
 // --- AJAX handler voor ophalen van API key per provider (nooit via page source) ---
 add_action('wp_ajax_ai_translate_get_api_key', function () {
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions.', 'ai-translate')]);
+    $input = ajax_guard('ai_translate_get_api_key_nonce', ['provider', 'custom_api_url_value']);
+    if ($input === null) {
+        return;
     }
-    $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-    if (!wp_verify_nonce($nonce, 'ai_translate_get_api_key_nonce')) {
-        wp_send_json_error(['message' => __('Security check failed.', 'ai-translate')]);
-    }
-    $provider = isset($_POST['provider']) ? sanitize_key(wp_unslash($_POST['provider'])) : '';
+    $provider = sanitize_key((string) $input['provider']);
     if ($provider === '') {
         wp_send_json_error(['message' => __('Provider missing.', 'ai-translate')]);
     }
     $settings = AI_Translate_Core::settings();
-    $key_url = isset($_POST['custom_api_url_value']) ? esc_url_raw(trim(sanitize_text_field(wp_unslash($_POST['custom_api_url_value'])))) : null;
+    $key_url = $input['custom_api_url_value'] !== null ? esc_url_raw(trim($input['custom_api_url_value'])) : null;
     // Only say whether a key exists: the page shows the mask and the server uses the stored key.
     $has_key = AI_Translate_Core::api_key_for($settings, $provider, $key_url) !== '';
     wp_send_json_success(['api_key' => $has_key ? KEY_MASK : '']);
@@ -2408,13 +2384,13 @@ add_action('wp_ajax_ai_translate_get_api_key', function () {
 
 // --- AJAX handler voor dynamisch ophalen van modellen ---
 add_action('wp_ajax_ai_translate_get_models', function () {
-    check_ajax_referer('ai_translate_get_models_nonce', 'nonce'); // Add nonce verification
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions.', 'ai-translate')]);
+    $input = ajax_guard('ai_translate_get_models_nonce', ['api_provider', 'api_key', 'custom_api_url_value']);
+    if ($input === null) {
+        return;
     }
     // Haal actuele waarden uit POST als aanwezig
-    $provider_key = isset($_POST['api_provider']) ? sanitize_text_field(wp_unslash($_POST['api_provider'])) : null;
-    $api_key = isset($_POST['api_key']) ? trim(sanitize_text_field(wp_unslash($_POST['api_key']))) : '';
+    $provider_key = $input['api_provider'];
+    $api_key = trim((string) $input['api_key']);
 
     if (!$provider_key) { // Als provider niet in POST zit, haal uit settings (zonder default)
         $settings = AI_Translate_Core::settings();
@@ -2431,8 +2407,8 @@ add_action('wp_ajax_ai_translate_get_models', function () {
     $api_url = AI_Translate_Core::get_api_url_for_provider($provider_key);
     // Als de provider 'custom' is, gebruik dan de custom_api_url uit POST
     if ($provider_key === 'custom') {
-        if (isset($_POST['custom_api_url_value'])) {
-            $api_url = esc_url_raw(trim(sanitize_text_field(wp_unslash($_POST['custom_api_url_value']))));
+        if ($input['custom_api_url_value'] !== null) {
+            $api_url = esc_url_raw(trim($input['custom_api_url_value']));
         } else {
             $settings = isset($settings) && is_array($settings) ? $settings : AI_Translate_Core::settings();
             if (empty($api_url)) {
@@ -2591,9 +2567,9 @@ add_action('wp_ajax_ai_translate_get_models', function () {
 
 // --- AJAX handler voor dynamisch ophalen van custom URL ---
 add_action('wp_ajax_ai_translate_get_custom_url', function () {
-    check_ajax_referer('ai_translate_get_custom_url_nonce', 'nonce'); // Nonce verification
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions.', 'ai-translate')]);
+    $input = ajax_guard('ai_translate_get_custom_url_nonce');
+    if ($input === null) {
+        return;
     }
 
     $settings = AI_Translate_Core::settings();
@@ -2604,12 +2580,12 @@ add_action('wp_ajax_ai_translate_get_custom_url', function () {
 // --- AJAX handler voor API validatie ---
 // The page asks for the background measurement of a thinking model until it is there.
 add_action('wp_ajax_ai_translate_thinking_state', function () {
-    check_ajax_referer('ai_translate_validate_api_nonce', 'nonce');
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions.', 'ai-translate')]);
+    $input = ajax_guard('ai_translate_validate_api_nonce', ['api_provider', 'model']);
+    if ($input === null) {
+        return;
     }
-    $provider = isset($_POST['api_provider']) ? sanitize_text_field(wp_unslash($_POST['api_provider'])) : '';
-    $model = isset($_POST['model']) ? trim(sanitize_text_field(wp_unslash($_POST['model']))) : '';
+    $provider = (string) $input['api_provider'];
+    $model = trim((string) $input['model']);
     $state = AI_Translate_Core::measured_thinking_state($provider, $model);
     wp_send_json_success([
         'pending' => AI_Translate_Core::reasoning_probe_pending($provider, $model),
@@ -2618,16 +2594,26 @@ add_action('wp_ajax_ai_translate_thinking_state', function () {
 });
 
 add_action('wp_ajax_ai_translate_validate_api', function () {
-    check_ajax_referer('ai_translate_validate_api_nonce', 'nonce'); // Add nonce verification
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions.', 'ai-translate')]);
+    $input = ajax_guard('ai_translate_validate_api_nonce', [
+        'api_provider',
+        'api_key',
+        'model',
+        'custom_api_url_value',
+        'save_settings',
+        'custom_model_value',
+        'website_context' => 'textarea',
+        'homepage_meta_description' => 'textarea',
+        'multi_domain_caching',
+    ]);
+    if ($input === null) {
+        return;
     }
 
     // Haal actuele waarden uit POST als aanwezig
-    $provider_key = isset($_POST['api_provider']) ? sanitize_text_field(wp_unslash($_POST['api_provider'])) : null;
-    $api_key = isset($_POST['api_key']) ? trim(sanitize_text_field(wp_unslash($_POST['api_key']))) : '';
-    $model = isset($_POST['model']) ? trim(sanitize_text_field(wp_unslash($_POST['model']))) : '';
-    $custom_api_url_value = isset($_POST['custom_api_url_value']) ? esc_url_raw(trim(sanitize_text_field(wp_unslash($_POST['custom_api_url_value'])))) : '';
+    $provider_key = $input['api_provider'];
+    $api_key = trim((string) $input['api_key']);
+    $model = trim((string) $input['model']);
+    $custom_api_url_value = $input['custom_api_url_value'] !== null ? esc_url_raw(trim($input['custom_api_url_value'])) : '';
 
     // Als provider niet in POST zit, haal uit settings
     if (!$provider_key) {
@@ -2659,7 +2645,7 @@ add_action('wp_ajax_ai_translate_validate_api', function () {
         $validation_result = $core->validate_api_settings($provider_key, $api_key, $custom_api_url_value, $model);
 
         // Als validatie succesvol is, sla settings op
-        if (isset($_POST['save_settings']) && $_POST['save_settings'] === '1') {
+        if ($input['save_settings'] === '1') {
             // Zorg dat we de meest recente settings uit de database lezen
             wp_cache_delete('ai_translate_settings', 'options');
             wp_cache_delete('alloptions', 'options');
@@ -2719,8 +2705,8 @@ add_action('wp_ajax_ai_translate_validate_api', function () {
                 }
             }
             
-            if (isset($_POST['custom_model_value'])) {
-                $updated_settings['custom_model'] = trim(sanitize_text_field(wp_unslash($_POST['custom_model_value'])));
+            if ($input['custom_model_value'] !== null) {
+                $updated_settings['custom_model'] = trim($input['custom_model_value']);
             } elseif ($model !== 'custom' && isset($updated_settings['custom_model'])) {
                 $updated_settings['custom_model'] = '';
             }
@@ -2731,12 +2717,12 @@ add_action('wp_ajax_ai_translate_validate_api', function () {
             }
 
             // Website context opslaan tijdens validate (per domain bij multi-domain caching)
-            if (isset($_POST['website_context'])) {
-                $website_context = sanitize_textarea_field(wp_unslash($_POST['website_context']));
+            if ($input['website_context'] !== null) {
+                $website_context = $input['website_context'];
                 // Gebruik de waarde uit POST (formulier) in plaats van database, zodat we de meest actuele waarde hebben
                 $multi_domain = false;
-                if (isset($_POST['multi_domain_caching'])) {
-                    $multi_domain = $_POST['multi_domain_caching'] === '1';
+                if ($input['multi_domain_caching'] !== null) {
+                    $multi_domain = $input['multi_domain_caching'] === '1';
                     // Update ook de setting in $updated_settings voor consistentie
                     $updated_settings['multi_domain_caching'] = $multi_domain;
                 } elseif (isset($updated_settings['multi_domain_caching'])) {
@@ -2763,12 +2749,12 @@ add_action('wp_ajax_ai_translate_validate_api', function () {
             }
 
             // Homepage meta description opslaan tijdens validate (per domain bij multi-domain caching)
-            if (isset($_POST['homepage_meta_description'])) {
-                $homepage_meta_description = sanitize_textarea_field(wp_unslash($_POST['homepage_meta_description']));
+            if ($input['homepage_meta_description'] !== null) {
+                $homepage_meta_description = $input['homepage_meta_description'];
                 // Gebruik de waarde uit POST (formulier) in plaats van database, zodat we de meest actuele waarde hebben
                 $multi_domain = false;
-                if (isset($_POST['multi_domain_caching'])) {
-                    $multi_domain = $_POST['multi_domain_caching'] === '1';
+                if ($input['multi_domain_caching'] !== null) {
+                    $multi_domain = $input['multi_domain_caching'] === '1';
                 } elseif (isset($updated_settings['multi_domain_caching'])) {
                     // Fallback naar database waarde als niet in POST
                     $multi_domain = (bool) $updated_settings['multi_domain_caching'];
@@ -2834,19 +2820,12 @@ function maybe_flush_rules_on_settings_update($old, $new)
 
 // --- AJAX handler voor language settings update ---
 add_action('wp_ajax_ai_translate_update_language_settings', function () {
-    // Check nonce manually to return JSON instead of HTML error page
-    $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-    if (!wp_verify_nonce($nonce, 'ai_translate_language_settings_nonce')) {
-        wp_send_json_error(['message' => __('Security check failed. Please refresh the page.', 'ai-translate')]);
-        return;
-    }
-    
-    if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Insufficient permissions.', 'ai-translate')]);
+    $input = ajax_guard('ai_translate_language_settings_nonce', ['section', 'enabled_languages', 'detectable_languages']);
+    if ($input === null) {
         return;
     }
 
-    $section = isset($_POST['section']) ? sanitize_text_field(wp_unslash($_POST['section'])) : '';
+    $section = (string) $input['section'];
     if (empty($section)) {
         wp_send_json_error(['message' => __('Section parameter missing.', 'ai-translate')]);
         return;
@@ -2857,8 +2836,7 @@ add_action('wp_ajax_ai_translate_update_language_settings', function () {
     }
 
     $field_name = $section === 'enabled' ? 'enabled_languages' : 'detectable_languages';
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified via wp_verify_nonce() at top of handler
-    $values = isset($_POST[$field_name]) ? array_map('sanitize_text_field', wp_unslash((array) $_POST[$field_name])) : [];
+    $values = (array) ($input[$field_name] ?? []);
 
     $settings = AI_Translate_Core::settings();
     $settings[$field_name] = $values;

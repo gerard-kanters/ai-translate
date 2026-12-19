@@ -6,6 +6,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- joins the plugin's own slug table with posts; WordPress has no API for that table
+
 /**
  * Sitemap integration for AI Translate.
  * Supports WordPress native sitemaps (WP 5.5+), Yoast SEO, Rank Math and Google XML Sitemaps plugin.

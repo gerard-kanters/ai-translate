@@ -150,7 +150,7 @@ final class AI_Cache
         $ttl = (int) $ttl;
         $expiry_seconds = AI_Translate_Core::cache_expiration_hours() * HOUR_IN_SECONDS;
         if ($ttl > 0 && $ttl < $expiry_seconds) {
-            // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- best effort; a failed touch only means the normal lifetime
+            // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_touch -- own cache file under uploads; best effort, a failed touch only means the normal lifetime
             @touch($file, time() - $expiry_seconds + $ttl);
         }
 

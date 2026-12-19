@@ -6,6 +6,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own translation-segment table; WordPress has no API for it
+
 /**
  * Persistent store for translated page segments.
  *
@@ -114,9 +116,9 @@ class AI_Segment_Store
         $found = [];
         foreach (array_chunk($hashes, 200) as $chunk) {
             $placeholders = implode(',', array_fill(0, count($chunk), '%s'));
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table name and placeholder list are built here
+            // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the placeholder list is built here; every value is a placeholder
             $rows = $wpdb->get_results($wpdb->prepare(
-                "SELECT seg_hash, translation FROM $table WHERE lang = %s AND created_at >= %d AND seg_hash IN ($placeholders)",
+                "SELECT seg_hash, translation FROM $table WHERE lang = %s AND created_at >= %d AND seg_hash IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table name and placeholder list
                 array_merge([$lang, $minCreated], $chunk)
             ), ARRAY_A);
             if (is_array($rows)) {
@@ -156,7 +158,7 @@ class AI_Segment_Store
             if ($values === []) {
                 continue;
             }
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- every value is prepared above
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table name is our own; every value is prepared above
             $wpdb->query("INSERT INTO $table (lang, seg_hash, seg_type, translation, created_at) VALUES " . implode(',', $values)
                 . ' ON DUPLICATE KEY UPDATE translation = VALUES(translation), seg_type = VALUES(seg_type), created_at = VALUES(created_at)');
         }

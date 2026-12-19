@@ -10,6 +10,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- these transients live in the options table on purpose, so a flushed object cache does not lose them
+
 /**
  * Get transient with database fallback for ai_tr_attr_ keys.
  * First tries memcached (via get_transient), then falls back to database.

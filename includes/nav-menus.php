@@ -257,8 +257,9 @@ add_shortcode('ai_menu_language_switcher', function($atts) {
 add_action('admin_init', function() {
     $menu_items = get_posts(array(
         'post_type' => 'nav_menu_item',
-        'meta_key' => '_menu_item_object',
-        'meta_value' => 'ai_language_switcher',
+        // Only nav_menu_item posts, a handful per site.
+        'meta_key' => '_menu_item_object', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+        'meta_value' => 'ai_language_switcher', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
         'posts_per_page' => -1
     ));
 

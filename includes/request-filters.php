@@ -10,6 +10,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only routing on URL parameters; no form is processed and nothing is stored
+
 /**
  * Map ai_path to WordPress internal query vars.
  */
@@ -126,7 +128,6 @@ add_filter('request', function ($vars) {
  */
 function ai_translate_is_editor_context()
 {
-    // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only detection only.
     static $is_editor = null;
     if ($is_editor !== null) {
         return $is_editor;
@@ -195,7 +196,6 @@ function ai_translate_is_editor_context()
 
     $is_editor = false;
     return false;
-    // phpcs:enable WordPress.Security.NonceVerification.Recommended
 }
 
 /**

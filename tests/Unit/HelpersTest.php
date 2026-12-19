@@ -300,18 +300,21 @@ final class HelpersTest extends TestCase
     // ---------------------------------------------------------------
 
     /**
-     * Runs ajax_guard() with the given capability and nonce check, and returns its result
-     * together with the messages it sent as JSON errors.
+     * Runs ajax_guard() with the given capability, nonce check and posted fields, and returns its
+     * result together with the messages it sent as JSON errors.
      *
-     * @return array{0:bool,1:array<int,string>}
+     * @param array<string,mixed>       $posted Other POST fields.
+     * @param array<int|string,string>  $fields Fields asked from ajax_guard().
+     * @return array{0:array<string,mixed>|null,1:array<int,string>}
      */
-    private function guard(bool $can_manage, ?string $posted_nonce, bool $nonce_valid): array
+    private function guard(bool $can_manage, ?string $posted_nonce, bool $nonce_valid, array $posted = [], array $fields = []): array
     {
         $sent = [];
         $checked = [];
         Functions\when('__')->returnArg();
         Functions\when('wp_unslash')->returnArg();
-        Functions\when('sanitize_text_field')->alias(static fn($v) => trim((string) $v));
+        Functions\when('sanitize_text_field')->alias(static fn($v) => trim(preg_replace('/\s+/', ' ', (string) $v)));
+        Functions\when('sanitize_textarea_field')->alias(static fn($v) => trim((string) $v));
         Functions\when('current_user_can')->alias(static fn($cap) => $cap === 'manage_options' && $can_manage);
         Functions\when('wp_verify_nonce')->alias(function ($nonce, $action) use (&$checked, $nonce_valid) {
             $checked[] = [$nonce, $action];
@@ -321,33 +324,33 @@ final class HelpersTest extends TestCase
             $sent[] = $data['message'];
         });
 
-        if ($posted_nonce === null) {
-            unset($_POST['nonce']);
-        } else {
+        $saved = $_POST;
+        $_POST = $posted;
+        if ($posted_nonce !== null) {
             $_POST['nonce'] = $posted_nonce;
         }
         try {
-            $ok = ajax_guard('my_action');
+            $result = ajax_guard('my_action', $fields);
         } finally {
-            unset($_POST['nonce']);
+            $_POST = $saved;
         }
         if ($checked !== []) {
             $this->assertSame([[(string) $posted_nonce, 'my_action']], $checked, 'the nonce is checked for the given action');
         }
-        return [$ok, $sent];
+        return [$result, $sent];
     }
 
     public function test_a_user_who_may_manage_options_with_a_valid_nonce_passes(): void
     {
-        [$ok, $sent] = $this->guard(true, 'abc123', true);
-        $this->assertTrue($ok);
+        [$result, $sent] = $this->guard(true, 'abc123', true);
+        $this->assertSame([], $result);
         $this->assertSame([], $sent);
     }
 
     public function test_a_user_without_the_capability_gets_the_permissions_error(): void
     {
-        [$ok, $sent] = $this->guard(false, 'abc123', true);
-        $this->assertFalse($ok);
+        [$result, $sent] = $this->guard(false, 'abc123', true, ['lang_code' => 'de'], ['lang_code']);
+        $this->assertNull($result);
         $this->assertSame(['Insufficient permissions to perform this action.'], $sent);
     }
 
@@ -355,10 +358,36 @@ final class HelpersTest extends TestCase
     {
         $nonce_error = ['Security check failed (nonce). Refresh the page and try again.'];
         foreach ([[null, true], ['', true], ['wrong', false]] as [$nonce, $valid]) {
-            [$ok, $sent] = $this->guard(true, $nonce, $valid);
-            $this->assertFalse($ok, 'nonce ' . var_export($nonce, true));
+            [$result, $sent] = $this->guard(true, $nonce, $valid, ['lang_code' => 'de'], ['lang_code']);
+            $this->assertNull($result, 'nonce ' . var_export($nonce, true));
             $this->assertSame($nonce_error, $sent, 'nonce ' . var_export($nonce, true));
         }
+    }
+
+    public function test_the_guard_returns_the_asked_fields_sanitized(): void
+    {
+        $posted = [
+            'lang_code' => ' de ',
+            'languages' => ['nl', ' fr '],
+            'context' => "Line one\nLine two",
+            'title' => "Line one\nLine two",
+            'other' => 'not asked',
+        ];
+        [$result, $sent] = $this->guard(true, 'abc123', true, $posted, [
+            'lang_code',
+            'languages',
+            'context' => 'textarea',
+            'title',
+            'missing',
+        ]);
+        $this->assertSame([], $sent);
+        $this->assertSame([
+            'lang_code' => 'de',
+            'languages' => ['nl', 'fr'],
+            'context' => "Line one\nLine two",
+            'title' => 'Line one Line two',
+            'missing' => null,
+        ], $result);
     }
 
     public function test_locale_fallbacks_go_from_specific_to_language(): void

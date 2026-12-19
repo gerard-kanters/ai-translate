@@ -10,6 +10,28 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only routing on URL parameters; no form is processed and nothing is stored
+
+/**
+ * The published post that once had this slug (WordPress keeps old slugs in _wp_old_slug), or null.
+ * Looked up once per request: parse_request and template_redirect both ask.
+ *
+ * @param string $slug Last path segment of the request.
+ * @return \WP_Post|null
+ */
+function ai_translate_post_by_old_slug(string $slug)
+{
+    static $found = [];
+    if (!array_key_exists($slug, $found)) {
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- WordPress has no API to find a post by an old slug; the answer is kept for this request
+        $post_id = $wpdb->get_var($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1", $slug));
+        $post = $post_id ? get_post((int) $post_id) : null;
+        $found[$slug] = ($post && $post->post_status === 'publish') ? $post : null;
+    }
+    return $found[$slug];
+}
+
 /**
  * Resolve _wp_old_slug in parse_request and redirect to canonical URL before 404 is set.
  * Priority 0 so this runs before any 404 redirect plugin (which would send 404s to homepage).
@@ -29,17 +51,8 @@ add_action('parse_request', function ($wp) {
     if (empty($path_parts)) {
         return;
     }
-    $slug = end($path_parts);
-    global $wpdb;
-    $post_id = $wpdb->get_var($wpdb->prepare(
-        "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1",
-        $slug
-    ));
-    if (!$post_id) {
-        return;
-    }
-    $post = get_post($post_id);
-    if (!$post || $post->post_status !== 'publish') {
+    $post = ai_translate_post_by_old_slug((string) end($path_parts));
+    if (!$post) {
         return;
     }
     $permalink = get_permalink($post);

@@ -331,7 +331,7 @@ final class AI_Translate_Core
             return;
         }
         if (function_exists('set_time_limit')) {
-            @set_time_limit(240); // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged
+            @set_time_limit(240); // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged -- long translation request
         }
         $endpoint = rtrim($base, '/') . self::get_model_endpoint_path($model);
         $headers = self::build_api_headers($key, $provider, ['custom_api_url' => (string) ($settings['custom_api_url'] ?? '')]);
@@ -496,6 +496,7 @@ final class AI_Translate_Core
      */
     public static function get_api_providers()
     {
+        // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- the site owner picks the provider and model; the WordPress AI Client needs WordPress 7.0, the plugin supports 6.2
         return [
             'openai' => [ 'name' => 'OpenAI/ChatGPT', 'base_url' => 'https://api.openai.com/v1' ],
             'deepseek' => [ 'name' => 'DeepSeek', 'base_url' => 'https://api.deepseek.com/v1' ],
@@ -503,6 +504,7 @@ final class AI_Translate_Core
             'groq' => [ 'name' => 'Groq', 'base_url' => 'https://api.groq.com/openai/v1' ],
             'deepinfra' => [ 'name' => 'DeepInfra', 'base_url' => 'https://api.deepinfra.com/v1/openai' ],
             'custom' => [ 'name' => 'Custom API', 'base_url' => '' ],
+            // phpcs:enable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
         ];
     }
 
@@ -934,7 +936,7 @@ final class AI_Translate_Core
         $start = microtime(true);
         // A model that thinks a lot can take 20+ seconds for the baseline request alone.
         if (function_exists('set_time_limit')) {
-            @set_time_limit(150);
+            @set_time_limit(150); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged -- long translation request
         }
         $payload = wp_json_encode([
             'segments' => [
@@ -1353,6 +1355,7 @@ final class AI_Translate_Core
         }
         $code = 0;
         $buffer = '';
+        // phpcs:disable WordPress.WP.AlternativeFunctions -- wp_remote_post() cannot stop reading once the provider accepted the request; this probe must, to avoid paying for a full answer
         $ch = curl_init($endpoint);
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
@@ -1377,6 +1380,7 @@ final class AI_Translate_Core
         curl_exec($ch);
         $errno = curl_errno($ch);
         $error = curl_error($ch);
+        // phpcs:enable WordPress.WP.AlternativeFunctions
         if ($code === 0) {
             return new \WP_Error('http_request_failed', $error !== '' ? $error : 'cURL error ' . $errno);
         }
@@ -2084,6 +2088,7 @@ final class AI_Translate_Core
             $wpdb->prefix . 'ai_translate_menu_items',
         ];
         foreach ($candidates as $tbl) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- checks whether the plugin's own table exists
             $exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $tbl));
             if ($exists === $tbl) {
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
@@ -2110,7 +2115,8 @@ final class AI_Translate_Core
         global $wpdb;
         $table = $wpdb->prefix . 'ai_translate_slugs';
         // Verify table exists
-        $exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- checks whether the plugin's own table exists
+            $exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
         if ($exists !== $table) {
             return ['success' => false, 'cleared' => 0, 'message' => 'Slug table not found'];
         }

@@ -10,6 +10,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only routing on URL parameters; no form is processed and nothing is stored
+
 /**
  * Register language-prefixed rewrite rules so WordPress can resolve translated URLs via the 'lang' query var.
  * Runs at priority 999 to ensure custom post types are registered first.

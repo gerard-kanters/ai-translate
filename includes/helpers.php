@@ -95,6 +95,7 @@ function rate_limit_count_in_database($key, $amount, $window)
     $now = time();
     $name = $key . '_' . ((int) floor($now / max(1, $window)) + 1) * max(1, $window);
 
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- an atomic counter: one SQL statement raises it, which the cache API cannot do
     // LAST_INSERT_ID(expr) keeps the value this statement produced for this connection, so the count is
     // exactly the one after our own increment, not one that others have raised in the meantime.
     $done = $wpdb->query($wpdb->prepare(
@@ -121,29 +122,46 @@ function rate_limit_count_in_database($key, $amount, $window)
             $now
         ));
     }
+    // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     return (int) $count;
 }
 
 /**
  * Check at the start of an admin AJAX handler: the user may manage options and $_POST['nonce'] is a
- * valid nonce for $nonce_action. If not, sends the JSON error the admin page shows and returns false;
- * the handler then returns at once.
+ * valid nonce for $nonce_action. If not, sends the JSON error the admin page shows and returns null;
+ * the handler then returns at once. Otherwise returns the requested POST fields, unslashed and run
+ * through sanitize_text_field() (each element for an array), so the handler reads no $_POST itself.
+ * A field given as 'name' => 'textarea' uses sanitize_textarea_field(), which keeps line breaks.
  *
- * @param string $nonce_action Action the nonce was created for.
- * @return bool True when the handler may go on.
+ * @param string                     $nonce_action Action the nonce was created for.
+ * @param array<int|string,string>   $fields       POST fields the handler needs ('name' or 'name' => 'textarea').
+ * @return array<string,string|string[]|null>|null Field => value (null when not posted), or null when refused.
  */
-function ajax_guard($nonce_action)
+function ajax_guard($nonce_action, array $fields = [])
 {
     if (!current_user_can('manage_options')) {
         wp_send_json_error(['message' => __('Insufficient permissions to perform this action.', 'ai-translate')]);
-        return false;
+        return null;
     }
     $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
     if ($nonce === '' || !wp_verify_nonce($nonce, (string) $nonce_action)) {
         wp_send_json_error(['message' => __('Security check failed (nonce). Refresh the page and try again.', 'ai-translate')]);
-        return false;
+        return null;
     }
-    return true;
+    $values = [];
+    foreach ($fields as $key => $value) {
+        $field = is_int($key) ? $value : $key;
+        if (!isset($_POST[$field])) {
+            $values[$field] = null;
+        } elseif (is_array($_POST[$field])) {
+            $values[$field] = array_map('sanitize_text_field', wp_unslash($_POST[$field]));
+        } elseif (!is_int($key) && $value === 'textarea') {
+            $values[$field] = sanitize_textarea_field(wp_unslash($_POST[$field]));
+        } else {
+            $values[$field] = sanitize_text_field(wp_unslash($_POST[$field]));
+        }
+    }
+    return $values;
 }
 
 /**

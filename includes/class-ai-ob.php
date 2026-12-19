@@ -1013,7 +1013,7 @@ final class AI_OB
             return [];
         }
         $body = (string) preg_replace('/<(script|style|noscript|svg|template|pre|code)\b[^>]*>.*?<\/\1>/si', ' ', $m[1]);
-        $text = html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = html_entity_decode(wp_strip_all_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         if (!preg_match_all('/\p{L}{3,}/u', $text, $words)) {
             return [];
         }

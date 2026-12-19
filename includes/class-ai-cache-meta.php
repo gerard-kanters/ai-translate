@@ -15,6 +15,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- the plugin's own cache-metadata table, created and upgraded here; WordPress has no API for it
+
 /**
  * Cache Metadata Manager Class
  * 
@@ -237,13 +239,13 @@ class AI_Cache_Meta
             }
 
             // Index doesn't exist, create it
-            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
+            // phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
             $result = $wpdb->query($wpdb->prepare(
                 "ALTER TABLE %i ADD %1s",
                 $table_name,
                 $index_definition
             ));
-            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
+            // phpcs:enable WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
 
             if ($result === false && stripos($wpdb->last_error, 'Duplicate key name') !== false) {
                 $wpdb->flush();
@@ -594,7 +596,7 @@ class AI_Cache_Meta
         }
 
         // Try to execute query with JOIN first
-        // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $site_join_condition is prepared above; $post_types_placeholders is a server-built '%s, %s, ...' placeholder string for IN() and values are passed via prepare args (count is dynamic so sniff cannot verify); $exclude_condition contains int-cast IDs only
+        // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $site_join_condition is prepared above; $post_types_placeholders is a server-built '%s, %s, ...' placeholder string for IN() and values are passed via prepare args (count is dynamic so sniff cannot verify); $exclude_condition contains int-cast IDs only
         $query = $wpdb->prepare(
             "SELECT 
                 p.ID,
@@ -615,16 +617,15 @@ class AI_Cache_Meta
             LIMIT %d OFFSET %d",
             array_merge(array($table_name), array_values($public_post_types), array($limit, $offset))
         );
-        // phpcs:enable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
-        
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $query is already prepared above via $wpdb->prepare()
+        // $query is prepared above
         $results = $wpdb->get_results($query);
+        // phpcs:enable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,PluginCheck.Security.DirectDB.UnescapedDBParameter
         
         // If query failed (e.g., table doesn't exist), use fallback query
         if (!is_array($results) || !empty($wpdb->last_error)) {
             $wpdb->last_error = ''; // Clear error
             // Fallback query without JOIN
-            // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $post_types_placeholders is a server-built '%s, %s, ...' placeholder string for IN() and values are passed via prepare args (count is dynamic so sniff cannot verify); $exclude_condition contains int-cast IDs only
+            // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $post_types_placeholders is a server-built '%s, %s, ...' placeholder string for IN() and values are passed via prepare args (count is dynamic so sniff cannot verify); $exclude_condition contains int-cast IDs only
             $query = $wpdb->prepare(
                 "SELECT 
                     p.ID,
@@ -640,9 +641,9 @@ class AI_Cache_Meta
                 LIMIT %d OFFSET %d",
                 array_merge(array_values($public_post_types), array($limit, $offset))
             );
-            // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $query is already prepared above via $wpdb->prepare()
+            // $query is prepared above
             $results = $wpdb->get_results($query);
+            // phpcs:enable WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,PluginCheck.Security.DirectDB.UnescapedDBParameter
             if (!is_array($results)) {
                 $results = array();
             }
@@ -754,7 +755,7 @@ class AI_Cache_Meta
             $exclude_condition = ' AND ID NOT IN (' . implode(', ', array_map('intval', $excluded_ids)) . ')';
         }
 
-        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- $post_types_placeholders is a server-built '%s, %s, ...' placeholder string for IN() and values are passed via prepare args; $exclude_condition contains int-cast IDs only
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $post_types_placeholders is a server-built '%s, %s, ...' placeholder string for IN() and values are passed via prepare args; $exclude_condition contains int-cast IDs only
         $count = $wpdb->get_var(
             $wpdb->prepare(
                 "SELECT COUNT(*)

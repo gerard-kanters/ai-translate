@@ -10,6 +10,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only routing on URL parameters; no form is processed and nothing is stored
+
 /**
  * Start output buffering for front-end (skip admin, AJAX, REST, feeds and XML files).
  * Handles language detection and redirection according to the 4 language switcher rules.
@@ -34,17 +36,8 @@ add_action('template_redirect', function () {
     if (empty($path_parts)) {
         return;
     }
-    $slug = end($path_parts);
-    global $wpdb;
-    $post_id = $wpdb->get_var($wpdb->prepare(
-        "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_old_slug' AND meta_value = %s LIMIT 1",
-        $slug
-    ));
-    if (!$post_id) {
-        return;
-    }
-    $post = get_post($post_id);
-    if (!$post || $post->post_status !== 'publish') {
+    $post = ai_translate_post_by_old_slug((string) end($path_parts));
+    if (!$post) {
         return;
     }
     $permalink = get_permalink($post);
@@ -432,6 +425,7 @@ add_action('wp_footer', function () {
         $position = 'bottom-left';
     }
     if ($position !== 'none') {
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the switcher escapes every URL, attribute and label it builds
         echo ai_translate_generate_switcher_html(
             'dropdown',
             true,

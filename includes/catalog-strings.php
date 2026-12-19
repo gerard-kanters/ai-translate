@@ -230,17 +230,17 @@ function ai_translate_is_known_title_or_term_string($text)
     $in_titles = implode(', ', array_fill(0, count($forms), '%s'));
     $types = array_values(array_diff(array_unique(array_merge(array_values((array) get_post_types(['public' => true])), ['product_variation'])), ['attachment']));
     $in_types = implode(', ', array_fill(0, count($types), '%s'));
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- bounded lookup, static-cached per request; every value is a placeholder
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- bounded lookup, static-cached per request; every value is a placeholder
     $found = (bool) $wpdb->get_var($wpdb->prepare(
         "SELECT 1 FROM $wpdb->posts WHERE post_type IN ($in_types) AND post_status = 'publish' AND post_title IN ($in_titles) LIMIT 1",
         array_merge($types, $forms)
     ));
     if (!$found) {
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- bounded lookup, static-cached per request
         $found = (bool) $wpdb->get_var($wpdb->prepare(
             "SELECT 1 FROM $wpdb->terms WHERE name IN ($in_titles) LIMIT 1",
             $forms
         ));
+    // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
     }
     $cache[$text] = $found;
     return $found;

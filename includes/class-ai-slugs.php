@@ -2,6 +2,8 @@
 
 namespace AITranslate;
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own slug table; WordPress has no API for it and rows are kept in a per-request cache
+
 /**
  * Persistent translated slugs per post and language.
  */
@@ -633,7 +635,7 @@ final class AI_Slugs
         }
         set_transient(self::WARMUP_LOCK, 1, 15 * MINUTE_IN_SECONDS);
         if (function_exists('set_time_limit')) {
-            @set_time_limit(280);
+            @set_time_limit(280); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged -- long background job
         }
         $pages = get_posts([
             'post_type' => ['page', 'post'],

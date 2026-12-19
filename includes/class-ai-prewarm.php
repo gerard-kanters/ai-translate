@@ -95,7 +95,7 @@ class AI_Prewarm
             return;
         }
         if (function_exists('set_time_limit')) {
-            @set_time_limit(self::BUDGET_SECONDS + 90);
+            @set_time_limit(self::BUDGET_SECONDS + 90); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, WordPress.PHP.NoSilencedErrors.Discouraged -- long background job
         }
 
         $langs = self::languages();

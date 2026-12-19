@@ -18,7 +18,7 @@ final class AI_URL
     {
         // Read-only request routing; this parameter does not change stored data.
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $page = $wp->query_vars['blogpage'] ?? ($_GET['blogpage'] ?? null);
+        $page = $wp->query_vars['blogpage'] ?? (isset($_GET['blogpage']) && is_scalar($_GET['blogpage']) ? sanitize_text_field(wp_unslash((string) $_GET['blogpage'])) : null);
         if (is_admin() || !is_scalar($page)) {
             return;
         }
@@ -527,6 +527,7 @@ final class AI_URL
         if (!$post_id) {
             // Fallback: direct database query (more reliable during output buffering)
             global $wpdb;
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one lookup by slug while the output buffer is running, when url_to_postid() is not reliable
             $post_id = $wpdb->get_var($wpdb->prepare(
                 "SELECT ID FROM {$wpdb->posts} WHERE post_name = %s AND post_status = 'publish' AND post_type NOT IN ('revision', 'nav_menu_item', 'custom_css', 'jp_img_sitemap', 'jp_sitemap', 'jp_sitemap_master', 'wds-slider', 'fmemailverification', 'is_search_form', 'oembed_cache') LIMIT 1",
                 $source

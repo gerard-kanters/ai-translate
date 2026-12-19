@@ -29,7 +29,7 @@ const ZDR_NOTICE_DISMISSED = 'ai_translate_zdr_notice_dismissed';
  */
 function is_openrouter_url(string $url): bool
 {
-    $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+    $host = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
     return $host === 'openrouter.ai' || substr($host, -14) === '.openrouter.ai';
 }
 
@@ -116,7 +116,6 @@ function note_zdr_result($response, string $endpoint, $body): void
     if ($code >= 400 && is_zdr_error((string) wp_remote_retrieve_body($response))) {
         $failures[$model] = time();
         set_transient(ZDR_FAILURES_TRANSIENT, $failures, WEEK_IN_SECONDS);
-        error_log('AI Translate: OpenRouter has no zero-data-retention endpoint for model ' . $model . '; the request was not sent. Choose another model or switch off ZDR.');
     }
 }
 

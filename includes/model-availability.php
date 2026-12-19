@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) {
 }
 
 /** Public copy of includes/default-models.json that the plugin checks for newer preferred models. */
+// phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- a JSON data list (no code or assets), disclosed under External Services in the readme
 const DEFAULT_MODELS_URL = 'https://raw.githubusercontent.com/gerard-kanters/ai-translate/master/includes/default-models.json';
 
 /** Option with the downloaded list: ['lists' => provider => string[], 'updated' => string, 'checked' => int]. */

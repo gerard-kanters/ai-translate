@@ -10,9 +10,9 @@ if (!defined('ABSPATH')) {
 function api_host(string $url): string
 {
     $url = trim($url);
-    $host = (string) parse_url($url, PHP_URL_HOST);
+    $host = (string) wp_parse_url($url, PHP_URL_HOST);
     if ($host === '' && $url !== '' && strpos($url, '://') === false) {
-        $host = (string) parse_url('https://' . $url, PHP_URL_HOST);
+        $host = (string) wp_parse_url('https://' . $url, PHP_URL_HOST);
     }
     return strtolower($host);
 }
