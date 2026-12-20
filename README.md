@@ -219,6 +219,7 @@ Once a week the plugin downloads a small public file with the preferred model pe
 - Fix: on sites with a separate blog page, the hreflang tags of that page pointed to the homepage of each language. They now point to the blog page itself, in each language.
 - Fix: clearing the slug cache no longer breaks translated URLs. The current slugs are kept in the slug history first, so old links and search results still redirect to the page.
 - Fix: when the translation API fails (invalid key, no credit, retired model), a page that is still in the source language is no longer cached under the language URL.
+- Better: when a page cannot be translated again (for example when the API credit has run out), visitors keep seeing the previous translation instead of the untranslated page.
 - Better: shorter meta descriptions, and language redirects keep the query string.
 - Better: one database lookup less per request for old slugs; admin actions with an expired security token now show a clear error.
 
