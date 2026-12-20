@@ -455,7 +455,9 @@ final class AI_OB
             return $html; // Return untranslated HTML without processing
         }
 
-        if (!$bypassUserCache && !$nocache && !$skipCacheRead) {
+        // Routes whose cache is not read (session pages, nocache) get no old translation either.
+        $allowStale = !$bypassUserCache && !$nocache && !$skipCacheRead;
+        if ($allowStale) {
             $cached = AI_Cache::get($key);
 
             if ($cached !== false && !$this->content_matches_target_lang($cached, $lang)) {
@@ -487,7 +489,7 @@ final class AI_OB
 
             if ($cached !== false) {
                 $processing = false;
-                return $this->post_process_cached_content(self::refresh_cached_switcher_links(self::refresh_cached_nonces(self::refresh_cached_stylesheets($cached, $html), $html), $html));
+                return $this->serve_cached($cached, $html);
             }
         }
 
@@ -507,13 +509,13 @@ final class AI_OB
                 if ((time() - $lockStart) > $maxLockWait) {
                     // Another request is still generating this page; avoid duplicate API calls
                     $processing = false;
-                    return self::mark_untranslated($html, (string) $lang);
+                    return $this->stale_or_untranslated($allowStale ? $key : null, $html, $html, (string) $lang);
                 }
                 usleep(200000);
                 $cached = AI_Cache::get($key);
                 if ($cached !== false) {
                     $processing = false;
-                    return $this->post_process_cached_content(self::refresh_cached_switcher_links(self::refresh_cached_nonces(self::refresh_cached_stylesheets($cached, $html), $html), $html));
+                    return $this->serve_cached($cached, $html);
                 }
             }
             $lockAcquired = true;
@@ -527,7 +529,7 @@ final class AI_OB
                 self::release_cache_lock($lockKey);
             }
             $processing = false;
-            return self::mark_untranslated($html, (string) $lang);
+            return $this->stale_or_untranslated($allowStale ? $key : null, $html, $html, (string) $lang);
         }
 
         // Extend execution time for large pages (translation pipeline can exceed default 30s on big HTML).
@@ -611,7 +613,7 @@ final class AI_OB
                 self::release_cache_lock($lockKey);
             }
             $processing = false;
-            return self::mark_untranslated($html, (string) $lang);
+            return $this->stale_or_untranslated($allowStale ? $key : null, $html, $html, (string) $lang);
         } else {
             AI_SEO::mark_translated($translations, (string) $lang);
             $merged = AI_DOM::merge($plan, $translations, $lang);
@@ -730,13 +732,14 @@ final class AI_OB
 
         // The API returned (almost) nothing new, e.g. an invalid key, no credit or a retired
         // model while a few texts came from the segment store: do not cache the default-language
-        // text under this language. The next request tries again.
+        // text under this language. The next request tries again; meanwhile the previous
+        // translation is served when there is one.
         if (self::looks_untranslated($html3, $html)) {
             if ($lockAcquired) {
                 self::release_cache_lock($lockKey);
             }
             $processing = false;
-            return self::mark_untranslated($this->post_process_cached_content($html3), (string) $lang);
+            return $this->stale_or_untranslated($allowStale ? $key : null, $html, $this->post_process_cached_content($html3), (string) $lang);
         }
 
         // Only cache if not bypassed, no dynamic query parameters, and content is cacheable
@@ -910,6 +913,45 @@ final class AI_OB
         }
         
         return false;
+    }
+
+    /**
+     * Serve a cached translation with the visitor-specific parts of the fresh page.
+     *
+     * @param string $cached Cached translated page.
+     * @param string $html   Freshly rendered default-language page.
+     * @return string
+     */
+    private function serve_cached(string $cached, string $html): string
+    {
+        return $this->post_process_cached_content(self::refresh_cached_switcher_links(self::refresh_cached_nonces(self::refresh_cached_stylesheets($cached, $html), $html), $html));
+    }
+
+    /**
+     * When no fresh translation can be made, serve the previous (expired) one if it exists.
+     *
+     * An API outage (no credit, invalid key) should not replace pages that were translated
+     * before with the default language. The expired file keeps its date, so every request
+     * tries again until a translation succeeds. Without a usable old translation the page is
+     * served untranslated and kept out of the index.
+     *
+     * @param string|null $key          Cache key of the page; null when the cache may not be read.
+     * @param string $html         Freshly rendered default-language page.
+     * @param string $untranslated Page to serve when there is no old translation.
+     * @param string $lang         Requested language.
+     * @return string
+     */
+    private function stale_or_untranslated(?string $key, string $html, string $untranslated, string $lang): string
+    {
+        $stale = $key !== null ? AI_Cache::get($key, true) : false;
+        if ($stale !== false
+            && stripos($stale, '</body>') !== false
+            && stripos($stale, '</html>') !== false
+            && !self::looks_untranslated($stale, $html)
+        ) {
+            return $this->serve_cached($stale, $html);
+        }
+        return self::mark_untranslated($untranslated, $lang);
     }
 
     /**

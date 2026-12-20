@@ -35,14 +35,19 @@ final class AI_Cache
     /**
      * Get artifact from cache (filesystem fallback).
      *
+     * With $allow_expired an expired artifact is returned too: for when a fresh translation
+     * cannot be made (API down, no credit), an old translation beats the default-language page.
+     * The file keeps its date, so the next request tries again.
+     *
      * @param string $key
+     * @param bool   $allow_expired
      * @return string|false
      */
-    public static function get($key)
+    public static function get($key, $allow_expired = false)
     {
         $file = self::file_path($key);
         if (is_file($file)) {
-            return self::validate_and_read_cache($file, $key);
+            return self::validate_and_read_cache($file, $key, $allow_expired);
         }
 
         // Backward compatibility: in shared-cache mode, older installs may still have
@@ -59,7 +64,7 @@ final class AI_Cache
                     foreach ($domain_dirs as $domain_dir) {
                         $candidate = trailingslashit($domain_dir) . $lang . '/pages/' . substr($hash, 0, 2) . '/' . $hash . '.html';
                         if (is_file($candidate)) {
-                            return self::validate_and_read_cache($candidate, $key);
+                            return self::validate_and_read_cache($candidate, $key, $allow_expired);
                         }
                     }
                 }
@@ -90,14 +95,15 @@ final class AI_Cache
      *
      * @param string $file
      * @param string $key
+     * @param bool   $allow_expired Return the contents even when the file has expired.
      * @return string|false
      */
-    private static function validate_and_read_cache($file, $key)
+    private static function validate_and_read_cache($file, $key, $allow_expired = false)
     {
         // Revalidate based on admin setting (cache_expiration in hours)
         // Admin validation ensures minimum 14 days, so we respect the setting directly
         $expiry_seconds = AI_Translate_Core::cache_expiration_hours() * HOUR_IN_SECONDS;
-        $mtime = @filemtime($file);
+        $mtime = $allow_expired ? false : @filemtime($file);
         if ($mtime) {
             $age_seconds = time() - (int) $mtime;
             if ($age_seconds > $expiry_seconds) {
