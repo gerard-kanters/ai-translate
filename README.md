@@ -217,6 +217,10 @@ Once a week the plugin downloads a small public file with the preferred model pe
 ### 2.4.7
 - Fix: the language switcher now links straight to the translated page address (for example /de/kontakt/ instead of /de/contact/), the same address as the hreflang tags, also on pages that were already cached. Visitors and search engines no longer go through a redirect, so Google Search Console stops reporting these links as "Page with redirect".
 - Fix: on sites with a separate blog page, the hreflang tags of that page pointed to the homepage of each language. They now point to the blog page itself, in each language.
+- Fix: clearing the slug cache no longer breaks translated URLs. The current slugs are kept in the slug history first, so old links and search results still redirect to the page.
+- Fix: when the translation API fails (invalid key, no credit, retired model), a page that is still in the source language is no longer cached under the language URL.
+- Better: shorter meta descriptions, and language redirects keep the query string.
+- Better: one database lookup less per request for old slugs; admin actions with an expired security token now show a clear error.
 
 ### 2.4.6
 - New: text inside SVG images from the media library is now translated. Each language gets its own translated copy of the image, and longer translations get a slightly smaller font so the text still fits.
