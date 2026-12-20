@@ -1032,6 +1032,37 @@ final class AI_Slugs
     }
 
     /**
+     * Copy every stored translated slug into the history table, so 404-recovery still sends the
+     * translated URLs to their post after the slug map is cleared. Slugs already in the history are
+     * skipped.
+     *
+     * @return int|null Rows added to the history, or null when the copy failed.
+     */
+    public static function archive_all_to_history(): ?int
+    {
+        global $wpdb;
+        $lang_col = self::detect_schema() === 'original' ? 'language_code' : 'lang';
+        $history = self::history_table_name();
+        $added = $wpdb->query($wpdb->prepare(
+            "INSERT INTO %i (post_id, lang, translated_slug, replaced_gmt)
+             SELECT s.post_id, s.%i, s.translated_slug, %s
+             FROM %i s
+             WHERE s.translated_slug <> ''
+               AND NOT EXISTS (
+                   SELECT 1 FROM %i h
+                   WHERE h.post_id = s.post_id AND h.lang = s.%i AND h.translated_slug = s.translated_slug
+               )",
+            $history,
+            $lang_col,
+            gmdate('Y-m-d H:i:s'),
+            self::table_name(),
+            $history,
+            $lang_col
+        ));
+        return $added === false ? null : (int) $added;
+    }
+
+    /**
      * Resolve translated slug to post ID, filtered by post_type to handle slug conflicts.
      *
      * @param string $translated_slug The translated slug

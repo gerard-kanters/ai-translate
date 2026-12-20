@@ -2065,10 +2065,11 @@ final class AI_Translate_Core
     }
 
     /**
-     * Clear slug map table used for translated slugs.
+     * Clear slug map table used for translated slugs. The slugs go to the slug history first, so
+     * their URLs keep redirecting to the post; when that copy fails, nothing is cleared.
      * Does not modify rewrite rules or other caches.
      *
-     * @return array{success:bool,cleared:int,message?:string}
+     * @return array{success:bool,cleared:int,archived?:int,message?:string}
      */
     public function clear_slug_map()
     {
@@ -2083,10 +2084,14 @@ final class AI_Translate_Core
         // Count rows for reporting
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
         $count = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM %i", $table));
+        $archived = AI_Slugs::archive_all_to_history();
+        if ($archived === null) {
+            return ['success' => false, 'cleared' => 0, 'message' => 'Could not copy the slugs to the slug history'];
+        }
         // Truncate the table
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
         $wpdb->query($wpdb->prepare("TRUNCATE TABLE %i", $table));
-        return ['success' => true, 'cleared' => $count];
+        return ['success' => true, 'cleared' => $count, 'archived' => $archived];
     }
 
     /**
