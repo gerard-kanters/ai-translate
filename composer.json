@@ -14,8 +14,12 @@
         }
     },
     "scripts": {
-        "test": "phpunit",
-        "test:unit": "phpunit --testsuite Unit"
+        "test": [
+            "@test:unit",
+            "@test:api"
+        ],
+        "test:unit": "phpunit --testsuite Unit",
+        "test:api": "phpunit -c tests/phpunit-api.xml"
     },
     "config": {
         "allow-plugins": {},

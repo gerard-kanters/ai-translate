@@ -236,22 +236,10 @@ final class AI_Batch
                     $userPayload = self::buildUserPayload($batchSegs);
                     $body = self::buildApiBody($model, $system, $userPayload, $provider, $isResponses);
                     $headers = self::buildApiHeaders($apiKey, $provider, $settings);
-                    $requests[] = [
-                        'url' => $endpoint,
-                        'headers' => $headers,
-                        'data' => wp_json_encode($body),
-                        'type' => 'POST',
-                        'options' => [ 'timeout' => $timeoutSeconds, 'verify' => true ],
-                    ];
+                    $requests[] = self::parallelRequest($endpoint, $headers, $body, $timeoutSeconds);
                     $metas[] = $batchSegs;
                 }
-                // Single attempt + optional one retry for failures
-                $doAttempt = function(array $requests) use ($reqClass) {
-                    try { return $reqClass::request_multiple($requests); } catch (\Throwable $e) { 
-                        return $e; 
-                    }
-                };
-                $responses = $doAttempt($requests);
+                $responses = self::sendParallel($requests, $reqClass);
                 // Auto-detect /responses API from parallel 404 errors
                 if (!($responses instanceof \Throwable) && !$isResponses) {
                     $detectedResponses = false;
@@ -274,15 +262,9 @@ final class AI_Batch
                             $userPayload = self::buildUserPayload($batchSegs);
                             $body = self::buildApiBody($model, $system, $userPayload, $provider, true);
                             $headers = self::buildApiHeaders($apiKey, $provider, $settings);
-                            $requests[] = [
-                                'url' => $endpoint,
-                                'headers' => $headers,
-                                'data' => wp_json_encode($body),
-                                'type' => 'POST',
-                                'options' => [ 'timeout' => $timeoutSeconds, 'verify' => true ],
-                            ];
+                            $requests[] = self::parallelRequest($endpoint, $headers, $body, $timeoutSeconds);
                         }
-                        $responses = $doAttempt($requests);
+                        $responses = self::sendParallel($requests, $reqClass);
                     }
                 }
                 if ($responses instanceof \Throwable) {
@@ -349,6 +331,10 @@ final class AI_Batch
                         $failedIndexes[] = (int)$idx;
                     }
                 }
+                // Refused for good (no key, no credit): the same request again, or the next group, will not work either
+                if (self::anyRefused($responses, false)) {
+                    break;
+                }
                 if (!empty($failedIndexes)) {
                     $temperatureRejected = false;
                     foreach ($failedIndexes as $fi) {
@@ -377,8 +363,9 @@ final class AI_Batch
                     }
                     $max429Retries = 3;
                     $retryRound = 0;
+                    $retryRes = [];
                     while ($retryRound < $max429Retries) {
-                        $retryRes = $doAttempt($retryReqs);
+                        $retryRes = self::sendParallel($retryReqs, $reqClass);
                         if ($retryRes instanceof \Throwable) {
                             break;
                         }
@@ -428,6 +415,10 @@ final class AI_Batch
                             $retryMetas[] = $metas[$sf['origIdx']];
                         }
                         $retryRound++;
+                    }
+                    // Still rate limited after the waits above: do not start the same waiting for the next group
+                    if (is_array($retryRes) && self::anyRefused($retryRes)) {
+                        break;
                     }
                 }
             }
@@ -515,9 +506,6 @@ final class AI_Batch
             } elseif (!isset($cachedPrimary[$pid])) {
                 $needsRetry[] = $pid;
             }
-        }
-        if (empty($translationsPrimary) && !empty($primarySegById)) {
-            $needsRetry = array_keys($primarySegById);
         }
         if (!empty($needsRetry)) {
             $retryTranslations = self::retryFailedSegments($needsRetry, $primarySegById, $system, $model, $provider, $apiKey, $endpoint, $timeoutSeconds, $settings, $target);
@@ -642,17 +630,10 @@ final class AI_Batch
             foreach ($chunk as $lang => $work) {
                 $system = self::buildSystemPrompt($source, $lang, $context + ['glossary_texts' => array_column($work, 'text')]);
                 $body = self::buildApiBody($model, $system, self::buildUserPayload($work), $provider, $isResponses);
-                $requests[$lang] = [
-                    'url' => $endpoint,
-                    'headers' => $headers,
-                    'data' => wp_json_encode($body),
-                    'type' => 'POST',
-                    'options' => [ 'timeout' => 45, 'verify' => true ],
-                ];
+                $requests[$lang] = self::parallelRequest($endpoint, $headers, $body, 45);
             }
-            try {
-                $responses = \WpOrg\Requests\Requests::request_multiple($requests);
-            } catch (\Throwable $e) {
+            $responses = self::sendParallel($requests);
+            if ($responses instanceof \Throwable) {
                 continue;
             }
             foreach ($responses as $lang => $resp) {
@@ -811,6 +792,66 @@ final class AI_Batch
         return AI_Translate_Core::remote_api_post($endpoint, $headers, $body, $timeout);
     }
 
+    /**
+     * One request for Requests::request_multiple(). Like remote_api_post(), it carries the ZDR flag.
+     */
+    private static function parallelRequest(string $endpoint, array $headers, array $body, int $timeout): array
+    {
+        return [
+            'url' => $endpoint,
+            'headers' => $headers,
+            'data' => wp_json_encode(apply_zdr($endpoint, $body)),
+            'type' => 'POST',
+            'options' => [ 'timeout' => $timeout, 'verify' => true ],
+        ];
+    }
+
+    /**
+     * Send requests in parallel and, like remote_api_post(), note whether OpenRouter accepted the ZDR flag.
+     *
+     * @return array|\Throwable Responses by request key, or what went wrong when nothing could be sent.
+     */
+    private static function sendParallel(array $requests, string $reqClass = '\\WpOrg\\Requests\\Requests')
+    {
+        try {
+            $responses = $reqClass::request_multiple($requests);
+        } catch (\Throwable $e) {
+            return $e;
+        }
+        foreach ($responses as $key => $resp) {
+            if (is_object($resp) && property_exists($resp, 'status_code')) {
+                note_zdr_result(['response' => ['code' => $resp->status_code], 'body' => $resp->body], $requests[$key]['url'], $requests[$key]['data']);
+            }
+        }
+        return $responses;
+    }
+
+    /**
+     * Whether an answer means that every other request will be refused as well for now: key rejected,
+     * no credit, rate limited, or no endpoint that satisfies the ZDR setting.
+     */
+    private static function isRefusal(int $code, string $body): bool
+    {
+        return in_array($code, [401, 402, 429], true) || ($code >= 400 && is_zdr_error($body));
+    }
+
+    /**
+     * Whether one of the parallel responses is a refusal.
+     *
+     * @param bool $rateLimit Count a rate limit too (false: that one is still worth waiting for).
+     */
+    private static function anyRefused(array $responses, bool $rateLimit = true): bool
+    {
+        foreach ($responses as $resp) {
+            if (is_object($resp) && property_exists($resp, 'status_code')
+                && ($rateLimit || (int) $resp->status_code !== 429)
+                && self::isRefusal((int) $resp->status_code, (string) $resp->body)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static function buildApiBody(string $model, string $system, string $userPayload, string $provider, bool $isResponses = false): array
     {
         $body = [
@@ -940,10 +981,14 @@ final class AI_Batch
                     }
                 }
             }
+            $rb = is_wp_error($resp) ? '' : (string) wp_remote_retrieve_body($resp);
+            // The other segments would be refused as well
+            if (self::isRefusal($code, $rb)) {
+                break;
+            }
             if ($code !== 200) {
                 continue;
             }
-            $rb = (string) wp_remote_retrieve_body($resp);
             $d = json_decode($rb, true);
             $msg = AI_Translate_Core::extract_message_content($d);
             if ($msg === null) {

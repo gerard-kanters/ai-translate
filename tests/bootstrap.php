@@ -7,13 +7,7 @@
  * mocking at runtime inside each test case.
  */
 
-define('ABSPATH', '/tmp/wordpress/');
-define('DB_NAME', 'test_db');
-define('HOUR_IN_SECONDS', 3600);
-define('DAY_IN_SECONDS', 86400);
-define('ARRAY_A', 'ARRAY_A');
-define('OBJECT', 'OBJECT');
-
+require_once __DIR__ . '/constants.php';
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 // Stub plugin classes that are dependencies (not under test themselves)

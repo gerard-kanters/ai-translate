@@ -217,6 +217,14 @@ Once a week the plugin downloads a small public file with the preferred model pe
 ### 2.4.8
 - Better: the glossary is now a simple list of names that are not translated, one per line, for all languages at once. Upper and lower case do not matter. Lines that repeated a name for every language are shortened to that name; lines with a real translation per language keep working.
 - Better: a text that is only such a name, like a menu item, is no longer sent to the AI.
+- Better: sentences with bold, italic or linked words are sent to the AI in reading order, which gives better translations.
+- Fix: visitors whose saved language is no longer offered got a "not found" page. They now get the page in their browser language or the default language.
+- Fix: a changed product price, sale or stock, excerpt or featured image now shows on translated pages right away.
+- Fix: the language redirect in the browser keeps the query string, works when WordPress is installed in a subfolder and no longer runs in page builders.
+- Fix: with Zero Data Retention on, most translation requests to OpenRouter were sent without the ZDR flag. Every request now carries it.
+- Fix: when the API refuses the key, has no credit left or keeps limiting requests, a page view stops after a few calls instead of trying every text again. Texts that were already translated are no longer sent again.
+- Safer: pages rendered for logged-in users are no longer stored in the shared translation cache.
+- Safer: an unused admin request that returned all plugin settings, including API keys, is removed.
 
 ### 2.4.7
 - Fix: the language switcher now links straight to the translated page address (for example /de/kontakt/ instead of /de/contact/), the same address as the hreflang tags, also on pages that were already cached. Visitors and search engines no longer go through a redirect, so Google Search Console stops reporting these links as "Page with redirect".

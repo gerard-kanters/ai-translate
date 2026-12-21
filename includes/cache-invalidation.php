@@ -89,7 +89,7 @@ function ai_translate_clear_caches_for_post_change($post_id, $post = null)
 }
 
 /**
- * On content, title, or password changes of an existing published post: clear
+ * On content, title, excerpt, or password changes of an existing published post: clear
  * translation cache for this post (and the homepage when it lists blog posts)
  * so the next visit triggers a fresh translation. Password changes must be
  * included because route_should_be_translated()/route_has_valid_content() skip
@@ -106,13 +106,29 @@ add_action('post_updated', function ($post_id, $post_after, $post_before) {
     if ($post_after->post_status !== 'publish') {
         return;
     }
-    if ((string) $post_before->post_content === (string) $post_after->post_content
-        && (string) $post_before->post_title === (string) $post_after->post_title
-        && (string) $post_before->post_password === (string) $post_after->post_password) {
+    if (!\AITranslate\post_page_fields_changed($post_before, $post_after)) {
         return;
     }
     ai_translate_clear_caches_for_post_change($post_id, $post_after);
 }, 10, 3);
+
+/**
+ * Setting, replacing or removing the featured image: stored as post meta, so post_updated does not see it.
+ *
+ * @param int|int[] $meta_id  Meta ID(s), unused.
+ * @param int       $post_id  Post ID.
+ * @param string    $meta_key Meta key.
+ * @return void
+ */
+function ai_translate_clear_caches_for_thumbnail_change($meta_id, $post_id, $meta_key)
+{
+    if ($meta_key === '_thumbnail_id' && get_post_status($post_id) === 'publish') {
+        ai_translate_clear_caches_for_post_change((int) $post_id);
+    }
+}
+add_action('added_post_meta', 'ai_translate_clear_caches_for_thumbnail_change', 10, 3);
+add_action('updated_post_meta', 'ai_translate_clear_caches_for_thumbnail_change', 10, 3);
+add_action('deleted_post_meta', 'ai_translate_clear_caches_for_thumbnail_change', 10, 3);
 
 /**
  * Publish/unpublish/trash/restore transitions: post_updated only fires when an
@@ -218,6 +234,49 @@ function ai_translate_flush_product_listing_caches($product_id)
         }
     }
 }
+
+/**
+ * Clear the translated pages of a changed WooCommerce product at the end of the request. Saving a
+ * product fires several hooks, and every variation its own; each product is cleared once.
+ *
+ * @param \WC_Product $product       Product or variation (a variation shows on its parent's page).
+ * @param bool        $with_listings Also clear the shop page and the product's category and tag archives.
+ * @return void
+ */
+function ai_translate_queue_product_cache_clear($product, $with_listings = false)
+{
+    static $queue = null;
+    if ($queue === null) {
+        $queue = [];
+        add_action('shutdown', static function () use (&$queue) {
+            foreach ($queue as $product_id => $listings) {
+                \AITranslate\AI_Cache_Meta::clear_post_cache($product_id);
+                if ($listings) {
+                    ai_translate_flush_product_listing_caches($product_id);
+                }
+            }
+        });
+    }
+    $product_id = (int) ($product->get_parent_id() ?: $product->get_id());
+    $queue[$product_id] = $with_listings || !empty($queue[$product_id]);
+}
+
+/**
+ * Price, sale, stock status and other product data are post meta, so post_updated does not see them.
+ * WooCommerce reports which properties really changed; a save without changes clears nothing.
+ */
+add_action('woocommerce_product_object_updated_props', function ($product, $props) {
+    if (\AITranslate\product_props_affect_listings((array) $props)) {
+        ai_translate_queue_product_cache_clear($product, true);
+    }
+}, 10, 2);
+
+/**
+ * A new stock quantity (every order) only shows on the product page itself; going out of stock
+ * arrives above as a changed stock_status.
+ */
+add_action('woocommerce_product_set_stock', 'ai_translate_queue_product_cache_clear');
+add_action('woocommerce_variation_set_stock', 'ai_translate_queue_product_cache_clear');
 
 /**
  * Newly inserted comment: only flush when it was inserted as approved. Pending/spam

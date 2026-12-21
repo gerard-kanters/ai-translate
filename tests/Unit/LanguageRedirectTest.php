@@ -11,6 +11,30 @@ use Brain\Monkey\Functions;
  */
 final class LanguageRedirectTest extends TestCase
 {
+    protected function tearDown(): void
+    {
+        unset($_COOKIE['ai_translate_lang']);
+        parent::tearDown();
+    }
+
+    public function test_the_language_cookie_only_counts_for_offered_languages(): void
+    {
+        Functions\when('sanitize_key')->returnArg();
+        $this->assertSame('', ai_translate_cookie_lang());
+        $_COOKIE['ai_translate_lang'] = 'DE';
+        $this->assertSame('de', ai_translate_cookie_lang());
+        $_COOKIE['ai_translate_lang'] = 'sr';
+        $this->assertSame('', ai_translate_cookie_lang(), 'switched off since the cookie was set');
+    }
+
+    public function test_the_redirect_script_knows_the_offered_languages_and_the_subfolder(): void
+    {
+        $script = ai_translate_cookie_redirect_script(['de', 'fr'], '/moretti');
+        $this->assertStringContainsString('langs=["de","fr"],base="/moretti"', $script);
+        $this->assertStringContainsString('location.search+location.hash', $script);
+        $this->assertSame('', ai_translate_cookie_redirect_script([], ''));
+    }
+
     public function test_languages_are_compared_case_insensitively(): void
     {
         $this->assertTrue(ai_translate_same_lang('NL', 'nl'));

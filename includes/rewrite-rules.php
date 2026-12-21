@@ -129,7 +129,7 @@ add_filter('do_redirect_guess_404_permalink', function ($do_redirect) {
     $langFromUrl = ai_translate_lang_in_path($reqPath);
     if ($langFromUrl !== null) {
         if ($defaultLang && strtolower($langFromUrl) === strtolower((string) $defaultLang)) {
-            $cookieLang = isset($_COOKIE['ai_translate_lang']) ? strtolower(sanitize_key((string) $_COOKIE['ai_translate_lang'])) : '';
+            $cookieLang = ai_translate_cookie_lang();
             // If cookie doesn't match, block redirect so page can render and set cookie
             if ($cookieLang !== '' && strtolower($cookieLang) !== strtolower((string) $defaultLang)) {
                 return false; // Block redirect

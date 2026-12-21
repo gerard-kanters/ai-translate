@@ -77,6 +77,53 @@ function ai_translate_redirect_target(string $url): string
 }
 
 /**
+ * The visitor's language preference from the cookie, or '' without a usable one. The cookie lives
+ * for 30 days, so it can name a language the site no longer offers; following it would send the
+ * visitor to a 404 on every page.
+ */
+function ai_translate_cookie_lang(): string
+{
+    $lang = isset($_COOKIE['ai_translate_lang']) ? strtolower(sanitize_key((string) $_COOKIE['ai_translate_lang'])) : '';
+    return \AITranslate\lang_is_offered($lang) ? $lang : '';
+}
+
+/** Crawlers that are never redirected to another language, by the server or by the script below. */
+const AI_TRANSLATE_BOT_UA_PATTERN = 'googlebot|googleother|bingbot|yandexbot|baiduspider|duckduckbot|slurp|facebot|ia_archiver';
+
+/**
+ * Inline script that follows the language cookie when a full-page cache served the page and PHP did
+ * not run. Does the same as the server: only offered languages, below the WordPress sub-directory,
+ * with query string and fragment.
+ *
+ * @param string[] $langs     Offered languages without the default language, lowercase.
+ * @param string   $site_path WordPress sub-directory ("/moretti"), or ''.
+ */
+function ai_translate_cookie_redirect_script(array $langs, string $site_path): string
+{
+    if ($langs === []) {
+        return '';
+    }
+    $langs_json = json_encode($langs, JSON_HEX_TAG);
+    $base_json = json_encode($site_path, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES);
+    return '<script>
+(function(){
+  var langs=' . $langs_json . ',base=' . $base_json . ';
+  var c=document.cookie.match(/(?:^|; )ai_translate_lang=([^;]+)/);
+  if(!c)return;
+  var lang=decodeURIComponent(c[1]).toLowerCase();
+  if(langs.indexOf(lang)<0)return;
+  var path=location.pathname;
+  if(base&&(path+"/").indexOf(base+"/")===0)path=path.slice(base.length)||"/";
+  if(/^\/([a-z]{2})(?:\/|$)/i.test(path))return;
+  var ua=navigator.userAgent||"";
+  if(/' . AI_TRANSLATE_BOT_UA_PATTERN . '/i.test(ua))return;
+  location.replace(location.origin+base+"/"+lang+path+location.search+location.hash);
+})();
+</script>
+';
+}
+
+/**
  * The path without its leading language segment, with a trailing slash ("/nl/over-ons" gives "/over-ons/").
  * Only the segment equal to $lang is removed; the root gives "/".
  */

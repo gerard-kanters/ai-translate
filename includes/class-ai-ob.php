@@ -435,6 +435,7 @@ final class AI_OB
         $routePostId = (strpos((string) $route, 'post:') === 0) ? (int) substr((string) $route, 5) : 0;
         $isNeverCachedRoute = ($routePostId > 0 && in_array($routePostId, $neverCachedPostIds, true));
         $isPrivilegedAdmin = function_exists('current_user_can') && current_user_can('manage_options');
+        $mayStore = self::may_store_page((bool) $noCachePage, $isNeverCachedRoute);
         // Jetpack Subscriptions defines DONOTCACHEPAGE for every manage_options user.
         // Those admins still get the shared page cache; the admin bar is injected after.
         // Session-specific routes (cart, paywalls, dynamic query params) still skip the read.
@@ -500,9 +501,9 @@ final class AI_OB
         $maxLockWait = 30; // Maximum seconds to wait for lock
         $lockAcquired = false;
 
-        // Pages that will not be written to the shared cache (session-specific HTML
-        // or DONOTCACHEPAGE) must not wait on the lock: nothing will appear.
-        if (!$bypassUserCache && !$nocache && !$noCachePage && !$isNeverCachedRoute) {
+        // Pages that will not be written to the shared cache (session-specific HTML, logged-in
+        // users or DONOTCACHEPAGE) must not take the lock: other requests would wait for nothing.
+        if (!$bypassUserCache && !$nocache && $mayStore) {
             $lockStart = time();
             // Wait while another process holds the lock
             while (!self::try_acquire_cache_lock($lockKey)) {
@@ -749,7 +750,7 @@ final class AI_OB
         $isCacheable = $this->route_has_valid_content($route);
         
         $contentMatchesLang = $this->content_matches_target_lang($html3, $lang);
-        if (!$bypassUserCache && !$hasDynamicQueryParams && !$noCachePage && !$isNeverCachedRoute && $isCacheable) {
+        if (!$bypassUserCache && !$hasDynamicQueryParams && $mayStore && $isCacheable) {
             $retryKey = 'ai_tr_retry_' . md5($key);
             $pageTtl = $hasProvisional ? AI_Segment_Store::PROVISIONAL_TTL : 0;
             if ($contentMatchesLang) {
@@ -772,6 +773,18 @@ final class AI_OB
         
         $processing = false;
         return $this->post_process_cached_content($html3);
+    }
+
+    /**
+     * Whether this response may be stored in the page cache, which all visitors share. A page
+     * rendered for a logged-in user can hold their name, admin bar or members-only content.
+     *
+     * @param bool $no_cache_page   DONOTCACHEPAGE is set.
+     * @param bool $never_cached    The route is session-specific (cart, checkout, my account).
+     */
+    private static function may_store_page(bool $no_cache_page, bool $never_cached): bool
+    {
+        return !$no_cache_page && !$never_cached && !is_user_logged_in();
     }
 
     /**

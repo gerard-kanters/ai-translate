@@ -21,6 +21,13 @@ final class AI_DOMTest extends TestCase
         $this->assertContains('Welkom op onze website', $texts);
     }
 
+    public function test_plan_keeps_the_reading_order_of_a_sentence_with_markup(): void
+    {
+        $html = '<html><body><p>Wij leveren <strong>geen <em>enkel</em></strong> maatwerk, maar <em>wel</em> advies.</p></body></html>';
+        $texts = array_map('trim', array_column(AI_DOM::plan($html)['segments'], 'text'));
+        $this->assertSame(['Wij leveren', 'geen', 'enkel', 'maatwerk, maar', 'wel', 'advies.'], $texts);
+    }
+
     public function test_plan_extracts_multiple_segments(): void
     {
         $html = '<html><body><h1>Titel</h1><p>Paragraaf tekst</p></body></html>';

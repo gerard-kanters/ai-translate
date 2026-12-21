@@ -274,3 +274,32 @@ function lang_is_offered($lang)
     }
     return false;
 }
+
+/**
+ * Whether an update of a post changes what its page shows: content, title, excerpt or password.
+ *
+ * @param object $before Post before the update.
+ * @param object $after  Post after the update.
+ * @return bool
+ */
+function post_page_fields_changed($before, $after): bool
+{
+    foreach (['post_content', 'post_title', 'post_excerpt', 'post_password'] as $field) {
+        if ((string) ($before->$field ?? '') !== (string) ($after->$field ?? '')) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Whether changed WooCommerce product properties can show on listings as well as on the product page.
+ * Counters that move with every order do not; the stock quantity has its own hook.
+ *
+ * @param string[] $props Changed properties, as reported by WooCommerce.
+ * @return bool
+ */
+function product_props_affect_listings(array $props): bool
+{
+    return array_diff($props, ['stock_quantity', 'total_sales']) !== [];
+}

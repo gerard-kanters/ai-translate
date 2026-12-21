@@ -602,16 +602,18 @@ final class AI_DOM
                     continue;
                 }
             }
-            foreach (iterator_to_array($n->childNodes ?? []) as $child) {
-                if ($child->nodeType === XML_TEXT_NODE) {
-                    // Check if text node has any excluded ancestor
-                    if (!isset($visited[$child]) && !self::isExcluded($child, $exclusions)) {
-                        $visited[$child] = true;
-                        $result[] = $child;
-                    }
-                } else {
-                    $stack[] = $child;
+            if ($n->nodeType === XML_TEXT_NODE) {
+                // Check if text node has any excluded ancestor
+                if (!isset($visited[$n]) && !self::isExcluded($n, $exclusions)) {
+                    $visited[$n] = true;
+                    $result[] = $n;
                 }
+                continue;
+            }
+            // Last child first on the stack, so nodes come out in reading order: the model needs
+            // "Wij leveren" / "geen" / "maatwerk" in that order to translate the sentence.
+            for ($child = $n->lastChild; $child !== null; $child = $child->previousSibling) {
+                $stack[] = $child;
             }
         }
         return $result;

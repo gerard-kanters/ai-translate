@@ -159,7 +159,7 @@ add_action('template_redirect', function () {
         exit;
     }
 
-    $cookieLang = isset($_COOKIE['ai_translate_lang']) ? strtolower(sanitize_key((string) $_COOKIE['ai_translate_lang'])) : '';
+    $cookieLang = ai_translate_cookie_lang();
 
     // Ensure search requests have language-prefixed URL (before RULE 4 to prevent early return)
     // Check for search parameter 's' in query string
@@ -331,25 +331,12 @@ add_action('template_redirect', function () {
  * the cache layer entirely and restoring expected behavior for returning visitors.
  */
 add_action('wp_head', function () {
-    $default = \AITranslate\AI_Lang::default();
-    if ($default === '') {
+    // Page builders and previews load the original URL; a redirect would break the editor.
+    if (ai_translate_is_editor_context()) {
         return;
     }
-    $default = strtolower(sanitize_key($default));
-?>
-<script>
-(function(){
-  var c=document.cookie.match(/(?:^|; )ai_translate_lang=([^;]+)/);
-  if(!c)return;
-  var lang=decodeURIComponent(c[1]).toLowerCase();
-  if(lang==="<?php echo esc_js($default); ?>")return;
-  if(/^\/([a-z]{2})(?:\/|$)/i.test(location.pathname))return;
-  var ua=navigator.userAgent||"";
-  if(/googlebot|googleother|bingbot|yandexbot|baiduspider|duckduckbot|slurp|facebot|ia_archiver/i.test(ua))return;
-  location.replace(location.origin+"/"+lang+location.pathname);
-})();
-</script>
-<?php
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inline script; its two values are JSON-encoded with JSON_HEX_TAG
+    echo ai_translate_cookie_redirect_script(\AITranslate\AI_Prewarm::languages(), ai_translate_site_path());
 }, -9999);
 
 /**

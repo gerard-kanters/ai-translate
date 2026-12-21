@@ -434,4 +434,23 @@ final class HelpersTest extends TestCase
             language_columns($languages, 2)
         );
     }
+
+    public function test_a_post_update_counts_when_a_field_on_the_page_changed(): void
+    {
+        $before = (object) ['post_content' => 'a', 'post_title' => 'b', 'post_excerpt' => 'c', 'post_password' => ''];
+        $this->assertFalse(\AITranslate\post_page_fields_changed($before, clone $before));
+        foreach (['post_content', 'post_title', 'post_excerpt', 'post_password'] as $field) {
+            $after = clone $before;
+            $after->$field = 'new';
+            $this->assertTrue(\AITranslate\post_page_fields_changed($before, $after), $field);
+        }
+    }
+
+    public function test_product_counters_do_not_affect_listings(): void
+    {
+        $this->assertFalse(\AITranslate\product_props_affect_listings([]));
+        $this->assertFalse(\AITranslate\product_props_affect_listings(['stock_quantity', 'total_sales']));
+        $this->assertTrue(\AITranslate\product_props_affect_listings(['stock_quantity', 'stock_status']));
+        $this->assertTrue(\AITranslate\product_props_affect_listings(['price']));
+    }
 }

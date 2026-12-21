@@ -225,7 +225,7 @@ function ai_translate_is_xml_request()
 function ai_translate_is_known_bot_ua()
 {
     $ua = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash((string) $_SERVER['HTTP_USER_AGENT'])) : '';
-    return $ua !== '' && (bool) preg_match('/googlebot|googleother|bingbot|yandexbot|baiduspider|duckduckbot|slurp|facebot|ia_archiver/i', $ua);
+    return $ua !== '' && (bool) preg_match('/' . AI_TRANSLATE_BOT_UA_PATTERN . '/i', $ua);
 }
 
 /**

@@ -1004,7 +1004,6 @@ add_action('admin_enqueue_scripts', function ($hook) {
         'ajaxUrl' => admin_url('admin-ajax.php'),
         'getModelsNonce' => wp_create_nonce('ai_translate_get_models_nonce'),
         'validateApiNonce' => wp_create_nonce('ai_translate_validate_api_nonce'),
-        'getCustomUrlNonce' => wp_create_nonce('ai_translate_get_custom_url_nonce'),
         'generateContextNonce' => wp_create_nonce('generate_website_context_nonce'),
         'generateMetaNonce' => wp_create_nonce('generate_homepage_meta_nonce'),
         'getApiKeyNonce' => wp_create_nonce('ai_translate_get_api_key_nonce'),
@@ -2458,18 +2457,6 @@ add_action('wp_ajax_ai_translate_get_models', function () {
         'always_thinking' => (object) $always_thinking,
     ]);
 });
-
-// --- AJAX handler voor dynamisch ophalen van custom URL ---
-add_action('wp_ajax_ai_translate_get_custom_url', function () {
-    $input = ajax_guard('ai_translate_get_custom_url_nonce');
-    if ($input === null) {
-        return;
-    }
-
-    $settings = AI_Translate_Core::settings();
-    wp_send_json_success(['settings' => $settings]);
-});
-
 
 // --- AJAX handler voor API validatie ---
 // The page asks for the background measurement of a thinking model until it is there.

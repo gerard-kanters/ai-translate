@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The real AI_Batch and AI_Translate_Core against a fake HTTP layer. A run of its own: the unit
+     tests replace these two classes with stubs, and a class can only be defined once per process. -->
+<phpunit
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../vendor/phpunit/phpunit/phpunit.xsd"
+    bootstrap="Api/bootstrap.php"
+    colors="true"
+    cacheDirectory="../.phpunit.cache/api"
+    failOnRisky="true"
+    failOnWarning="true"
+>
+    <testsuites>
+        <testsuite name="Api">
+            <directory>Api</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>../includes</directory>
+        </include>
+    </source>
+</phpunit>
