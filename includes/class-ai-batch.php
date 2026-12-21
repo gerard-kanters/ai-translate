@@ -58,6 +58,7 @@ final class AI_Batch
         $expiry_hours = isset($settings['cache_expiration']) ? (int) $settings['cache_expiration'] : (14*24);
         $expiry = $expiry_hours * HOUR_IN_SECONDS;
         $identicalWhitelist = self::getBrandWhitelist();
+        $glossary = (string) ($settings['glossary'] ?? '');
 
         $primaryByKey = [];
         $idsByPrimary = [];
@@ -95,6 +96,11 @@ final class AI_Batch
                 $primaryByKey[$key] = (string)$seg['id'];
                 $idsByPrimary[$seg['id']] = [ (string)$seg['id'] ];
                 $primarySegById[$seg['id']] = [ 'id' => (string)$seg['id'], 'text' => $trimmed, 'type' => $type ];
+                // Nothing but names that are not translated: no lookup and no API call needed
+                if (glossary_is_only_names($glossary, $trimmed)) {
+                    $cachedPrimary[$seg['id']] = $trimmed;
+                    continue;
+                }
                 // check cache and validate for non-Latin target languages
                 $segHash = AI_Segment_Store::hash($type, $trimmed, $targetLang);
                 $cached = $storedTranslations[$segHash] ?? false;
@@ -592,6 +598,10 @@ final class AI_Batch
         $endpoint = rtrim($baseUrl, '/') . $endpointPath;
         $isResponses = ($endpointPath === '/responses');
         $expiry = (isset($settings['cache_expiration']) ? (int) $settings['cache_expiration'] : (14 * 24)) * HOUR_IN_SECONDS;
+
+        // Texts that are nothing but untranslated names never go to the API (see translate_plan())
+        $glossary = (string) ($settings['glossary'] ?? '');
+        $segments = array_filter($segments, static fn(array $seg): bool => !glossary_is_only_names($glossary, trim((string) $seg['text'])));
 
         // Which languages still need work, and for which segments
         $jobs = [];

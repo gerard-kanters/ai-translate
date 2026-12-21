@@ -1513,22 +1513,21 @@ function register_advanced_settings_section()
         'ai-translate'
     );
 
-    // --- Add Glossary Field ---
+    // --- Names that are not translated (setting 'glossary') ---
     add_settings_field(
         'glossary',
-        __('Glossary (forced term translations)', 'ai-translate'),
+        __('Names that are not translated', 'ai-translate'),
         function () {
             $settings = AI_Translate_Core::settings();
-            $value = isset($settings['glossary']) ? (string) $settings['glossary'] : '';
-            echo '<textarea name="ai_translate_settings[glossary]" rows="6" class="large-text code" placeholder="Bike = de: Fahrrad, fr: Vélo, nl: Fiets">' . esc_textarea($value) . '</textarea>';
+            $value = glossary_simplify((string) ($settings['glossary'] ?? ''));
+            echo '<textarea name="ai_translate_settings[glossary]" rows="6" class="large-text code" placeholder="NetCare">' . esc_textarea($value) . '</textarea>';
             echo '<p class="description">';
-            echo esc_html__('One term per line: source term = lang: translation, lang: translation. The source term is matched against your default language; the given translation is then enforced in the translation prompt for that target language. Example: Bike = de: Fahrrad, nl: Fiets. Clear the page cache after changing the glossary.', 'ai-translate');
+            echo esc_html__('One name per line, for example a brand or product name. It stays the same in every language and is written as you enter it here; upper and lower case in your texts do not matter. Clear the page cache after changing this list.', 'ai-translate');
             echo '</p>';
         },
         'ai-translate',
         'ai_translate_advanced'
     );
-    // --- End Glossary Field ---
 
 
     add_settings_field(

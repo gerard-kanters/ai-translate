@@ -156,6 +156,7 @@ define('AI_TRANSLATE_PLUGIN_FILE', __FILE__);
 
 require_once __DIR__ . '/includes/class-ai-translate-core.php';
 require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/glossary.php';
 require_once __DIR__ . '/includes/request-path.php';
 require_once __DIR__ . '/includes/routing-query.php';
 require_once __DIR__ . '/includes/reasoning-helpers.php';

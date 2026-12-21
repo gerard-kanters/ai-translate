@@ -776,20 +776,12 @@ msgid "Advanced Settings"
 msgstr "高级设置"
 
 #: includes/admin-page.php:1657
-msgid "Glossary (forced term translations)"
-msgstr "术语表（强制术语翻译）"
+msgid "Names that are not translated"
+msgstr "不翻译的名称"
 
 #: includes/admin-page.php:1663
-msgid ""
-"One term per line: source term = lang: translation, lang: translation. The "
-"source term is matched against your default language; the given translation "
-"is then enforced in the translation prompt for that target language. "
-"Example: Bike = de: Fahrrad, nl: Fiets. Clear the page cache after changing "
-"the glossary."
-msgstr ""
-"每行一个术语：源术语 = 语言: 译文, 语言: 译文。源术语对照你的默认语言匹配；随"
-"后在该目标语言的翻译提示中强制使用给定译文。示例：Bike = de: Fahrrad, nl: "
-"Fiets。更改术语表后请清除页面缓存。"
+msgid "One name per line, for example a brand or product name. It stays the same in every language and is written as you enter it here; upper and lower case in your texts do not matter. Clear the page cache after changing this list."
+msgstr "每行一个名称，例如品牌名或产品名。该名称在所有语言中保持不变，并按您在此处输入的写法显示；文本中的大小写不影响匹配。更改此列表后请清除页面缓存。"
 
 #: includes/admin-page.php:1675
 msgid "Homepage Meta Description"

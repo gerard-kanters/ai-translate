@@ -812,22 +812,12 @@ msgid "Advanced Settings"
 msgstr "Ajustes avanzados"
 
 #: includes/admin-page.php:1657
-msgid "Glossary (forced term translations)"
-msgstr "Glosario (traducciones de términos forzadas)"
+msgid "Names that are not translated"
+msgstr "Nombres que no se traducen"
 
 #: includes/admin-page.php:1663
-msgid ""
-"One term per line: source term = lang: translation, lang: translation. The "
-"source term is matched against your default language; the given translation "
-"is then enforced in the translation prompt for that target language. "
-"Example: Bike = de: Fahrrad, nl: Fiets. Clear the page cache after changing "
-"the glossary."
-msgstr ""
-"Un término por línea: término de origen = idioma: traducción, idioma: "
-"traducción. El término de origen se compara con tu idioma predeterminado; "
-"esa traducción se impone luego en la instrucción de traducción para ese "
-"idioma de destino. Ejemplo: Bike = de: Fahrrad, nl: Fiets. Vacía la caché de "
-"páginas tras cambiar el glosario."
+msgid "One name per line, for example a brand or product name. It stays the same in every language and is written as you enter it here; upper and lower case in your texts do not matter. Clear the page cache after changing this list."
+msgstr "Un nombre por línea, por ejemplo una marca o un producto. Se mantiene igual en todos los idiomas y se escribe tal como lo introduces aquí; las mayúsculas y minúsculas de tus textos no importan. Vacía la caché de páginas tras cambiar esta lista."
 
 #: includes/admin-page.php:1675
 msgid "Homepage Meta Description"

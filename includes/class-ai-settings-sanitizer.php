@@ -69,7 +69,7 @@ final class AI_Settings_Sanitizer
             self::checkbox($s, $input, $key, $is_form, $default);
         }
         if (array_key_exists('glossary', $input)) {
-            $s['glossary'] = sanitize_textarea_field((string) $input['glossary']);
+            $s['glossary'] = glossary_simplify(sanitize_textarea_field((string) $input['glossary']));
         } elseif (!isset($s['glossary'])) {
             $s['glossary'] = '';
         }

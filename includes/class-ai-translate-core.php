@@ -2122,7 +2122,7 @@ final class AI_Translate_Core
      * @param string|null $source_language The expected source language code (nullable/empty if unknown).
      * @param string $target_language The desired target language code.
      * @param array $context Optional context array; supports 'website_context', 'is_title', 'max_chars'
-     *                       and 'glossary_texts' (source texts; limits glossary rules to terms they contain).
+     *                       and 'glossary_texts' (source texts; the glossary rules for the terms they contain are added).
      * @return string
      */
     public static function build_translation_system_prompt($source_language, $target_language, array $context = [])
@@ -2191,151 +2191,21 @@ final class AI_Translate_Core
             $sourceLangName
         );
 
-        $glossaryTexts = isset($context['glossary_texts']) && is_array($context['glossary_texts']) ? $context['glossary_texts'] : null;
-        $prompt .= self::build_glossary_prompt_hint((string) $target_language, $glossaryTexts);
+        $prompt .= glossary_prompt_hint((string) (self::settings()['glossary'] ?? ''), (string) $target_language, (array) ($context['glossary_texts'] ?? []));
 
         return $prompt;
     }
 
     /**
-     * Build the glossary section of the translation system prompt for a target language.
-     * Parses the 'glossary' setting (one term per line: "Bike = de: Fahrrad, nl: Fiets")
-     * and enforces the configured translation of each source term for that language.
-     *
-     * When texts are given, only rules whose source term occurs in one of them
-     * (see glossary_term_matches) are included.
-     *
-     * @param string             $target_language Target language code.
-     * @param array<string>|null $texts           Source texts of the request, or null for all rules.
-     * @return string Prompt fragment (empty when no rules apply).
-     */
-    private static function build_glossary_prompt_hint($target_language, ?array $texts = null)
-    {
-        $rules = [];
-        foreach (self::glossary_rules((string) $target_language) as [$source, $term]) {
-            if ($texts !== null) {
-                $found = false;
-                foreach ($texts as $text) {
-                    if (self::glossary_term_matches((string) $text, $source)) {
-                        $found = true;
-                        break;
-                    }
-                }
-                if (!$found) {
-                    continue;
-                }
-            }
-            $rules[] = sprintf("Translate '%s' exactly as '%s'", $source, $term);
-        }
-        if (empty($rules)) {
-            return '';
-        }
-        return "\n\nTERMINOLOGY (mandatory, override your own choice for these terms):\n- " . implode("\n- ", $rules);
-    }
-
-    /**
-     * Glossary rules that apply to a target language, parsed from the 'glossary' setting.
-     *
-     * @param string $target_language Target language code.
-     * @return array<int,array{0:string,1:string}> List of [source term, required translation].
-     */
-    private static function glossary_rules(string $target_language): array
-    {
-        static $parsed = [];
-        $settings = self::settings();
-        $raw = isset($settings['glossary']) ? trim((string) $settings['glossary']) : '';
-        if ($raw === '') {
-            return [];
-        }
-        $target = strtolower(trim($target_language));
-        $cacheKey = md5($raw) . '|' . $target;
-        if (isset($parsed[$cacheKey])) {
-            return $parsed[$cacheKey];
-        }
-        $rules = [];
-        foreach (preg_split('/\r\n|\r|\n/', $raw) as $line) {
-            $line = trim($line);
-            if ($line === '' || strpos($line, '=') === false) {
-                continue;
-            }
-            [$source, $targets] = array_map('trim', explode('=', $line, 2));
-            if ($source === '') {
-                continue;
-            }
-            foreach (explode(',', $targets) as $pair) {
-                if (strpos($pair, ':') === false) {
-                    continue;
-                }
-                [$lang, $term] = array_map('trim', explode(':', $pair, 2));
-                if (strtolower($lang) === $target && $term !== '') {
-                    $rules[] = [$source, $term];
-                    break;
-                }
-            }
-        }
-        $parsed[$cacheKey] = $rules;
-        return $rules;
-    }
-
-    /**
-     * Short signature of the glossary rules that apply to a text in a target language.
-     * Empty when no rule matches, so segments without glossary terms keep their old cache key.
-     * It becomes part of the stored segment's hash: changing a rule invalidates only the
-     * segments that contain its source term.
+     * Signature of the listed names and terms that apply to a text (see glossary_signature()).
      *
      * @param string $text            Source text.
      * @param string $target_language Target language code.
-     * @return string 8 hex characters, or '' when no glossary rule applies.
+     * @return string 8 hex characters, or '' when no rule applies.
      */
     public static function glossary_signature(string $text, string $target_language): string
     {
-        $rules = self::glossary_rules($target_language);
-        if ($rules === []) {
-            return '';
-        }
-        $matched = [];
-        foreach ($rules as [$source, $term]) {
-            if (self::glossary_term_matches($text, $source)) {
-                $matched[] = $source . '=' . $term;
-            }
-        }
-        return $matched === [] ? '' : substr(md5(implode("\n", $matched)), 0, 8);
-    }
-
-    /**
-     * Whether a glossary source term occurs in a text as a whole word (case-insensitive).
-     *
-     * A term edge that is a letter or digit must not touch another letter or digit, so "AIR"
-     * does not match "populair" or "repair". Scripts written without spaces between words
-     * (Chinese, Japanese, Thai, Lao, Khmer, Myanmar) have no word boundaries: when the term's
-     * edge or the neighbouring character belongs to such a script, plain substring matching
-     * applies. Hyphens, dots, spaces and digits inside a term are matched literally.
-     *
-     * @param string $text Source text.
-     * @param string $term Glossary source term.
-     * @return bool
-     */
-    public static function glossary_term_matches(string $text, string $term): bool
-    {
-        if ($term === '' || $text === '') {
-            return false;
-        }
-        static $patterns = [];
-        if (!isset($patterns[$term])) {
-            $word = '[\p{L}\p{N}\p{M}]';
-            $noSpace = '[\p{Han}\p{Hiragana}\p{Katakana}\p{Thai}\p{Lao}\p{Khmer}\p{Myanmar}\x{3005}\x{30FC}]';
-            // Boundary checks only for an edge that is a letter/digit outside the no-space scripts
-            $wordEdge = '(?!' . $noSpace . ')' . $word;
-            $left = preg_match('/^' . $wordEdge . '/u', $term) === 1 ? '(?:(?<!' . $word . ')|(?<=' . $noSpace . '))' : '';
-            $right = preg_match('/' . $wordEdge . '\p{M}*$/u', $term) === 1 ? '(?:(?!' . $word . ')|(?=' . $noSpace . '))' : '';
-            $patterns[$term] = '/' . $left . preg_quote($term, '/') . $right . '/iu';
-        }
-        $result = @preg_match($patterns[$term], $text);
-        if ($result === false) {
-            // Invalid UTF-8 in text or term: fall back to the plain substring check.
-            return mb_stripos($text, $term) !== false;
-        }
-        return $result === 1;
+        return glossary_signature((string) (self::settings()['glossary'] ?? ''), $text, $target_language);
     }
 
     /**

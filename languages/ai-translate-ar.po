@@ -788,21 +788,12 @@ msgid "Advanced Settings"
 msgstr "الإعدادات المتقدمة"
 
 #: includes/admin-page.php:1657
-msgid "Glossary (forced term translations)"
-msgstr "مسرد (ترجمات مصطلحات إلزامية)"
+msgid "Names that are not translated"
+msgstr "أسماء لا تُترجم"
 
 #: includes/admin-page.php:1663
-msgid ""
-"One term per line: source term = lang: translation, lang: translation. The "
-"source term is matched against your default language; the given translation "
-"is then enforced in the translation prompt for that target language. "
-"Example: Bike = de: Fahrrad, nl: Fiets. Clear the page cache after changing "
-"the glossary."
-msgstr ""
-"مصطلح واحد في كل سطر: المصطلح المصدر = لغة: ترجمة، لغة: ترجمة. يُطابق المصطلح "
-"المصدر لغتك الافتراضية؛ ثم تُفرَض الترجمة المعطاة في موجّه الترجمة لتلك اللغة "
-"الهدف. مثال: Bike = de: Fahrrad, nl: Fiets. امسح ذاكرة الصفحات المؤقتة بعد "
-"تغيير المسرد."
+msgid "One name per line, for example a brand or product name. It stays the same in every language and is written as you enter it here; upper and lower case in your texts do not matter. Clear the page cache after changing this list."
+msgstr "اسم واحد في كل سطر، مثل اسم علامة تجارية أو منتج. يبقى الاسم كما هو في كل اللغات ويُكتب كما تُدخله هنا؛ ولا يهم اختلاف الأحرف الكبيرة والصغيرة في نصوصك. امسح ذاكرة الصفحات المؤقتة بعد تغيير هذه القائمة."
 
 #: includes/admin-page.php:1675
 msgid "Homepage Meta Description"
