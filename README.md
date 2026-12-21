@@ -3,7 +3,7 @@ Contributors: gkanters
 Tags: translation, multilingual, woocommerce, seo, artificial intelligence
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.4.7
+Stable tag: 2.4.8
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -214,13 +214,16 @@ Once a week the plugin downloads a small public file with the preferred model pe
 
 
 
+### 2.4.8
+- Better: the glossary is now a simple list of names that are not translated, one per line, for all languages at once. Upper and lower case do not matter. Lines that repeated a name for every language are shortened to that name; lines with a real translation per language keep working.
+- Better: a text that is only such a name, like a menu item, is no longer sent to the AI.
+
 ### 2.4.7
 - Fix: the language switcher now links straight to the translated page address (for example /de/kontakt/ instead of /de/contact/), the same address as the hreflang tags, also on pages that were already cached. Visitors and search engines no longer go through a redirect, so Google Search Console stops reporting these links as "Page with redirect".
 - Fix: on sites with a separate blog page, the hreflang tags of that page pointed to the homepage of each language. They now point to the blog page itself, in each language.
 - Fix: clearing the slug cache no longer breaks translated URLs. The current slugs are kept in the slug history first, so old links and search results still redirect to the page.
 - Fix: when the translation API fails (invalid key, no credit, retired model), a page that is still in the source language is no longer cached under the language URL.
 - Better: when a page cannot be translated again (for example when the API credit has run out), visitors keep seeing the previous translation instead of the untranslated page.
-- Better: the glossary is now a simple list of names that are not translated, one per line, for all languages at once. Upper and lower case do not matter. Lines that repeated a name for every language are shortened to that name; lines with a real translation per language keep working.
 - Better: shorter meta descriptions, and language redirects keep the query string.
 - Better: one database lookup less per request for old slugs; admin actions with an expired security token now show a clear error.
 
