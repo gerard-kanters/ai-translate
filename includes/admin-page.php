@@ -1312,25 +1312,6 @@ function register_language_settings_section()
         'ai-translate',
         'ai_translate_languages'
     );
-
-    add_settings_field(
-        'show_credit_link',
-        __('Credit link', 'ai-translate'),
-        function () {
-            $settings = AI_Translate_Core::settings();
-            $raw = $settings['show_credit_link'] ?? true;
-            $value = function_exists('wp_validate_boolean') ? wp_validate_boolean($raw) : (bool) $raw;
-            echo '<label>';
-            echo '<input type="checkbox" name="ai_translate_settings[show_credit_link]" value="1" ' . checked($value, true, false) . '> ';
-            echo esc_html__('Show a small "AI Translate" link in the floating language switcher', 'ai-translate');
-            echo '</label>';
-            echo '<p class="description">';
-            echo esc_html__('Adds a subtle link to the plugin page below the languages. Untick to remove it.', 'ai-translate');
-            echo '</p>';
-        },
-        'ai-translate',
-        'ai_translate_languages'
-    );
 }
 
 /**

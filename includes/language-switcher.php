@@ -93,7 +93,7 @@ function ai_translate_generate_switcher_html($type = 'dropdown', $show_flags = t
             $output .= '</a>';
         }
         if ($credit) {
-            $output .= '<div class="ai-language-credit" role="none"><a href="' . esc_url('https://netcare.nl/product/ai-translate-voor-wordpress/') . '" target="_blank" rel="noopener" tabindex="-1">AI Translate</a></div>';
+            $output .= '<div class="ai-language-credit" role="none"><a href="' . esc_url(ai_translate_credit_url($current_lang)) . '" target="_blank" rel="noopener" tabindex="-1">AI Translate</a></div>';
         }
         $output .= '</div></div>';
     }

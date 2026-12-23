@@ -418,7 +418,7 @@ add_action('wp_footer', function () {
             true,
             true,
             'ai-language-switcher-floating ai-language-switcher-pos-' . $position,
-            (bool) \AITranslate\AI_Translate_Core::get_setting('show_credit_link', true)
+            true
         );
     }
 });

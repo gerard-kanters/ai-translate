@@ -133,4 +133,17 @@ final class SwitcherUrlsTest extends TestCase
         $this->assertSame(['nl', '/'], ai_translate_split_lang_path('', 'nl'));
         $this->assertSame(['nl', '/deutsch/'], ai_translate_split_lang_path('/deutsch/', 'nl'), 'no prefix');
     }
+
+    public function test_credit_url_links_to_the_plugin_page_in_the_page_language(): void
+    {
+        $this->assertSame('https://netcare.nl/product/ai-translate-voor-wordpress/', ai_translate_credit_url('nl'));
+        $this->assertSame('https://netcare.nl/en/product/ai-translate-go-international/', ai_translate_credit_url('en'));
+        $this->assertSame('https://netcare.nl/de/product/ki-%C3%BCbersetzung-international-expandieren/', ai_translate_credit_url('DE'));
+    }
+
+    public function test_credit_url_falls_back_to_english_for_a_language_netcare_lacks(): void
+    {
+        $this->assertSame('https://netcare.nl/en/product/ai-translate-go-international/', ai_translate_credit_url('vi'));
+        $this->assertSame('https://netcare.nl/en/product/ai-translate-go-international/', ai_translate_credit_url(''));
+    }
 }

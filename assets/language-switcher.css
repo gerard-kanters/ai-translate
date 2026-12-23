@@ -296,7 +296,7 @@
     font-weight: 600;
 }
 
-/* Optional credit link (opt-in setting), kept small and quiet */
+/* Credit link in the floating switcher, kept small and quiet */
 .ai-language-switcher-floating .ai-language-credit {
     margin-top: 4px;
     padding: 4px 10px 0;
