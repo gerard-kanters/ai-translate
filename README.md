@@ -39,8 +39,6 @@ Automatic hreflang tags, translated URL slugs, and proper indexing ensure search
 - **🔗 SEO-Friendly** - Also translates URLs for better search engine optimization.
 - **🔥 Cache-Warming** - Have all pages pre-translated so they are immediately available to visitors.
 
-
-
 ## Installation
 
 1. **Install the plugin** - Upload to `/wp-content/plugins/ai-translate/` or install directly via  WordPress (plugin screen)
@@ -49,8 +47,6 @@ Automatic hreflang tags, translated URL slugs, and proper indexing ensure search
 4. **Add API key** - Add your API key and select which languages you want to support
 5. **Tip for best performance** - Use Memcached or Redis for even faster caching (optional)
 
-
-
 ### Permalinks
 
 AI Translate requires **friendly permalinks** to function properly. The plugin automatically sets your permalinks to the "Post name" structure (`/%postname%/`) during activation if they are currently set to "Plain". This is necessary for the language-prefixed URLs (e.g., `/de/`, `/en/`) to work correctly.
@@ -58,8 +54,6 @@ AI Translate requires **friendly permalinks** to function properly. The plugin a
 If you manually change permalinks to "Plain" after activation, you will see a warning in the WordPress admin, and the language switching will not work as expected.
 
 ## Frequently Asked Questions
-
-
 
 ### What are the costs for using AI Translate?
 
@@ -131,15 +125,11 @@ All plugin settings can be found under 'AI Translate' in your WordPress admin me
 - **🔐 API Key** - Your API authentication key
 - **🤖 Translation Model** - Choose your preferred AI model
 
-
-
 ### Language Settings
 
 - **🌍 Default Language** - The main language of your website
 - **🎯 Enabled Languages** - Languages visible in the language switcher
 - **🔍 Detectable Languages** - Automatic translation on browser match, but not in switcher
-
-
 
 ### Cache Settings
 
@@ -147,14 +137,10 @@ All plugin settings can be found under 'AI Translate' in your WordPress admin me
 - **🗑️ Cache Management** - Clear all cache, only transient cache, or cache per language
 - **🔄 Automatic cache invalidation** - Cache is only refreshed on content changes
 
-
-
 ### Advanced Settings
 
 - **📄 Homepage Meta Description** - Set a custom meta description that will be automatically translated.
 - **✨ Auto-generate site context** - Let the AI automatically analyze your site for better translations
-
-
 
 ## Usage
 
@@ -167,8 +153,6 @@ Each visitor's language preference is remembered for future visits.
 - **📁 Location** - Translations are cached in `/wp-content/uploads/ai-translate/cache/`
 - **🧹 Auto-cleanup** - Expired cache is automatically cleaned up
 - **🔧 Manual clearing** - Clear cache manually via plugin settings
-
-
 
 ## Recommended Model Selection
 
@@ -185,8 +169,6 @@ These defaults were chosen by benchmarking translation quality in 25 languages a
 - 🚀 Support for more content types and translation improvements are in development
 - ⚡ Caching and API optimization are continuously improved
 
-
-
 ## External Services
 
 AI Translate requires an API key from one of the supported providers:
@@ -200,19 +182,13 @@ AI Translate requires an API key from one of the supported providers:
 
 Once a week the plugin downloads a small public file with the preferred model per provider from `https://raw.githubusercontent.com/gerard-kanters/ai-translate/master/includes/default-models.json` (GitHub). The request is a plain download and sends no data about your site or visitors. If it fails, the list bundled with the plugin is used. Use the `ai_translate_default_models_url` filter to change the address, or return an empty string to turn the download off.
 
-
-
 ## Requirements
 
 - ✅ WordPress 6.2 or higher
 - ✅ PHP 8 or higher
 - 🔑 API key for OpenAI, Deepseek, or compatible service
 
-
-
 ## Changelog
-
-
 
 ### 2.4.8
 - Better: the glossary is now a simple list of names that are not translated, one per line, for all languages at once. Upper and lower case do not matter. Lines that repeated a name for every language are shortened to that name; lines with a real translation per language keep working.
