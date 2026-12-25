@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.3.12\n"
+"Project-Id-Version: AI Translate 2.4.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-11-07T10:59:49+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -16,9 +16,9 @@ msgstr ""
 "X-Domain: ai-translate\n"
 
 #. Plugin Name of the plugin
-#: ai-translate.php includes/admin-page.php:1026 includes/admin-page.php:1027
+#: ai-translate.php includes/admin-page.php:950 includes/admin-page.php:951
 msgid "AI Translate"
-msgstr "人工智能翻译"
+msgstr "AI Translate"
 
 #. Description of the plugin
 #: ai-translate.php
@@ -39,241 +39,221 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:228
+#: ai-translate.php:219
 msgid "Rate on WordPress.org"
 msgstr "在 WordPress.org 上评分"
 
-#: ai-translate.php:309
-msgid "Instellingen"
+#: ai-translate.php:305
+msgid "Settings"
 msgstr "设置"
 
-#: includes/admin-page.php:88 includes/admin-page.php:135
-#: includes/admin-page.php:248 includes/admin-page.php:682
-#: includes/admin-page.php:882 includes/admin-page.php:948
-msgid "Insufficient permissions to perform this action."
-msgstr "权限不足，无法执行此操作。"
-
-#: includes/admin-page.php:95 includes/admin-page.php:142
-#: includes/admin-page.php:254 includes/admin-page.php:689
-#: includes/admin-page.php:889 includes/admin-page.php:955
-msgid "Security check failed (nonce). Refresh the page and try again."
-msgstr "安全检查失败（nonce）。请刷新页面后重试。"
-
-#: includes/admin-page.php:101 includes/admin-page.php:260
+#: includes/admin-page.php:93 includes/admin-page.php:242
 msgid "No language selected."
 msgstr "未选择语言。"
 
 #. translators: %1$s: string value, %2$s: number value
-#: includes/admin-page.php:113
+#: includes/admin-page.php:103
 msgid "Cache for language \"%1$s\" cleared. %2$d files removed."
 msgstr "已清除语言 \"%1$s\" 的缓存。删除了 %2$d 个文件。"
 
-#: includes/admin-page.php:118
+#: includes/admin-page.php:108
 msgid "Error clearing cache:"
 msgstr "清除缓存时出错："
 
-#: includes/admin-page.php:149 includes/admin-page.php:696
+#: includes/admin-page.php:127
 msgid "No post ID provided."
-msgstr "未提供文章ID。"
+msgstr "未提供文章 ID。"
 
-#: includes/admin-page.php:156 includes/admin-page.php:703
+#: includes/admin-page.php:132
 msgid "Invalid post ID."
 msgstr "无效的文章 ID。"
 
-#: includes/admin-page.php:165 includes/admin-page.php:712
+#: includes/admin-page.php:136
 msgid "Post not found."
 msgstr "未找到文章。"
 
 #. translators: %s: string value
-#: includes/admin-page.php:194
+#: includes/admin-page.php:182
 msgid "Invalid file path: %s"
 msgstr "无效的文件路径：%s"
 
 #. translators: %s: string value
-#: includes/admin-page.php:205
+#: includes/admin-page.php:193
 msgid "Invalid file type: %s"
 msgstr "无效的文件类型：%s"
 
 #. translators: %s: string value
-#: includes/admin-page.php:213
+#: includes/admin-page.php:201
 msgid "Could not delete file: %s"
 msgstr "无法删除文件：%s"
 
 #. translators: %d: number value
-#: includes/admin-page.php:224
+#: includes/admin-page.php:212
 msgid "Cache deleted for %d languages"
 msgstr "已删除 %d 种语言的缓存"
 
 #. translators: %1$s: number of languages warmed, %2$s: number skipped because already cached
-#: includes/admin-page.php:226 includes/admin-page.php:851
-#: includes/admin-page.php:1162
+#: includes/admin-page.php:214 includes/admin-page.php:855
+#: includes/admin-page.php:1085
 msgid "Warnings:"
 msgstr "警告："
 
-#: includes/admin-page.php:282
-msgid "Security check failed"
-msgstr "安全检查失败"
-
-#: includes/admin-page.php:288
-msgid "Insufficient permissions"
-msgstr "权限不足"
-
-#: includes/admin-page.php:298
+#: includes/admin-page.php:271
 msgid "No cache file specified"
 msgstr "未指定缓存文件"
 
-#: includes/admin-page.php:311
+#: includes/admin-page.php:284
 msgid "Invalid cache file path"
 msgstr "无效的缓存文件路径"
 
-#: includes/admin-page.php:316
+#: includes/admin-page.php:289
 msgid "Cache file not found"
 msgstr "未找到缓存文件"
 
-#: includes/admin-page.php:323 includes/admin-page.php:1156
+#: includes/admin-page.php:296 includes/admin-page.php:1079
 msgid "Failed to delete cache file"
 msgstr "无法删除缓存文件"
 
-#: includes/admin-page.php:332
+#: includes/admin-page.php:305
 msgid "Cache file deleted successfully"
 msgstr "缓存文件已成功删除"
 
-#: includes/admin-page.php:379 includes/admin-page.php:585
-#: includes/admin-page.php:753
+#: includes/admin-page.php:368 includes/admin-page.php:610
+#: includes/admin-page.php:754
 msgid "Could not generate post URL."
-msgstr "无法生成文章URL。"
+msgstr "无法生成文章 URL。"
 
-#: includes/admin-page.php:500
+#: includes/admin-page.php:522
 msgid "Cache file not generated"
 msgstr "缓存文件未生成"
 
-#: includes/admin-page.php:509
+#: includes/admin-page.php:531
 msgid "lang directory missing"
 msgstr "缺少语言目录"
 
-#: includes/admin-page.php:514
+#: includes/admin-page.php:536
 msgid "no write occurred"
 msgstr "未发生写入"
 
-#: includes/admin-page.php:517
+#: includes/admin-page.php:539
 msgid "not writable"
 msgstr "不可写"
 
-#: includes/admin-page.php:520
+#: includes/admin-page.php:542
 msgid "check logs"
 msgstr "请查看日志"
 
-#: includes/admin-page.php:546
+#: includes/admin-page.php:571
 msgid "Error page (404/500)"
 msgstr "错误页 (404/500)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:558
+#: includes/admin-page.php:583
 msgid "HTTP %d (redirect)"
 msgstr "HTTP %d (重定向)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:561 includes/admin-page.php:670
+#: includes/admin-page.php:586 includes/admin-page.php:695
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-#: includes/admin-page.php:656
+#: includes/admin-page.php:681
 msgid "Cache file not generated after successful request"
 msgstr "请求成功后未生成缓存文件"
 
-#: includes/admin-page.php:718
+#: includes/admin-page.php:719
 msgid "Only published posts can be cached."
 msgstr "只有已发布的文章才能被缓存。"
 
-#: includes/admin-page.php:726
+#: includes/admin-page.php:727
 msgid "This page is dynamic and is never cached."
 msgstr "此页面是动态的，永远不会被缓存。"
 
-#: includes/admin-page.php:740
+#: includes/admin-page.php:741
 msgid "No languages configured."
 msgstr "未配置任何语言。"
 
-#: includes/admin-page.php:762
+#: includes/admin-page.php:763
 msgid "Invalid post URL."
-msgstr "无效的文章URL。"
+msgstr "无效的文章 URL。"
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin-page.php:816 includes/admin-page.php:821
+#: includes/admin-page.php:820 includes/admin-page.php:825
 msgid "Error for %1$s: %2$s"
-msgstr "%1$s的错误：%2$s"
+msgstr "%1$s 的错误：%2$s"
 
 #. translators: %d: number value
-#: includes/admin-page.php:846
+#: includes/admin-page.php:850
 msgid "Cache warmed for %d languages"
 msgstr "已预热 %d 种语言的缓存"
 
 #. translators: %d: number value
-#: includes/admin-page.php:848
+#: includes/admin-page.php:852
 msgid " (%d skipped)"
-msgstr "（%d 已跳过）"
+msgstr "（已跳过 %d 个）"
 
 #. translators: %d: number value
-#: includes/admin-page.php:853
+#: includes/admin-page.php:857
 msgid " and %d more"
-msgstr " 以及另外%d个"
+msgstr " 以及另外 %d 个"
 
-#: includes/admin-page.php:933 includes/admin-page.php:1130
+#: includes/admin-page.php:911 includes/admin-page.php:1053
 msgid "Error generating context:"
 msgstr "生成背景信息时出错："
 
-#: includes/admin-page.php:996 includes/admin-page.php:1135
+#: includes/admin-page.php:922 includes/admin-page.php:1058
 msgid "Error generating meta description:"
 msgstr "生成元描述时出错："
 
-#: includes/admin-page.php:1092
+#: includes/admin-page.php:1015
 msgid "Saving language settings..."
 msgstr "正在保存语言设置..."
 
-#: includes/admin-page.php:1093
+#: includes/admin-page.php:1016
 msgid "Languages saved"
 msgstr "语言已保存"
 
-#: includes/admin-page.php:1094
+#: includes/admin-page.php:1017
 msgid "Failed to save language settings"
 msgstr "保存语言设置失败"
 
-#: includes/admin-page.php:1097
+#: includes/admin-page.php:1020
 msgid "Enter API Key first..."
 msgstr "请先输入 API 密钥..."
 
-#: includes/admin-page.php:1098
+#: includes/admin-page.php:1021
 msgid "Enter API Key first to load models."
 msgstr "请先输入 API 密钥以加载模型。"
 
-#: includes/admin-page.php:1099
+#: includes/admin-page.php:1022
 msgid "Loading models..."
 msgstr "正在加载模型..."
 
-#: includes/admin-page.php:1100
+#: includes/admin-page.php:1023
 msgid "Models loaded successfully."
 msgstr "模型加载成功。"
 
-#: includes/admin-page.php:1101
+#: includes/admin-page.php:1024
 msgid "No models found"
 msgstr "未找到模型"
 
-#: includes/admin-page.php:1102 includes/admin-page.php:2584
+#: includes/admin-page.php:1025 includes/admin-page.php:2363
 msgid "Invalid key"
 msgstr "无效密钥"
 
-#: includes/admin-page.php:1103
+#: includes/admin-page.php:1026
 msgid "Error loading models"
 msgstr "加载模型时出错"
 
-#: includes/admin-page.php:1104
+#: includes/admin-page.php:1027
 msgid "Select API Provider first..."
 msgstr "请先选择 API 提供商..."
 
-#: includes/admin-page.php:1105
+#: includes/admin-page.php:1028
 msgid "Select a model..."
 msgstr "选择模型..."
 
-#: includes/admin-page.php:1106
+#: includes/admin-page.php:1029
 msgid ""
 "This model always thinks and that cannot be switched off. Thinking models "
 "have little benefit for translation and are usually slower and more "
@@ -283,231 +263,231 @@ msgstr ""
 "贵。"
 
 #. translators: 1: input price, 2: output price, both in dollars per million tokens
-#: includes/admin-page.php:1108
+#: includes/admin-page.php:1031
 msgid "Price: $%1$s input / $%2$s output per million tokens."
 msgstr "价格：输入 $%1$s / 输出 $%2$s（每百万 token）。"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1109 includes/admin-page.php:1166
-#: includes/admin-page.php:1899 includes/admin-page.php:2011
+#: includes/admin-page.php:1032 includes/admin-page.php:1089
+#: includes/admin-page.php:1691 includes/admin-page.php:1803
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: includes/admin-page.php:1110
+#: includes/admin-page.php:1033
 msgid "Save your settings first before opening the menu editor."
 msgstr "在打开菜单编辑器之前，请先保存您的设置。"
 
-#: includes/admin-page.php:1111
+#: includes/admin-page.php:1034
 msgid "Request Key"
-msgstr "请求密钥"
+msgstr "申请密钥"
 
-#: includes/admin-page.php:1112
+#: includes/admin-page.php:1035
 msgid "Validating API settings..."
 msgstr "正在验证 API 设置..."
 
-#: includes/admin-page.php:1113
+#: includes/admin-page.php:1036
 msgid "Connection and model OK. API settings saved."
 msgstr "连接和模型正常。API 设置已保存。"
 
-#: includes/admin-page.php:1114
+#: includes/admin-page.php:1037
 msgid "Validation failed"
 msgstr "验证失败"
 
-#: includes/admin-page.php:1115
+#: includes/admin-page.php:1038
 msgid "Validation AJAX Error"
-msgstr "验证 AJAX 错误"
+msgstr "验证时出现 AJAX 错误"
 
-#: includes/admin-page.php:1116
+#: includes/admin-page.php:1039
 msgid "Validate API settings"
 msgstr "验证 API 设置"
 
-#: includes/admin-page.php:1117 includes/admin-page.php:1272
+#: includes/admin-page.php:1040 includes/admin-page.php:1199
 msgid "Select..."
 msgstr "选择..."
 
-#: includes/admin-page.php:1118
+#: includes/admin-page.php:1041
 msgid "Enter model name manually"
 msgstr "请手动输入模型名称"
 
-#: includes/admin-page.php:1119 includes/admin-page.php:2190
+#: includes/admin-page.php:1042 includes/admin-page.php:1953
 msgid "No cache files"
 msgstr "无缓存文件"
 
-#: includes/admin-page.php:1120
+#: includes/admin-page.php:1043
 msgid "Security token not found. Refresh the page and try again."
 msgstr "未找到安全令牌。请刷新页面后重试。"
 
-#: includes/admin-page.php:1121
+#: includes/admin-page.php:1044
 msgid "Processing..."
 msgstr "处理中..."
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1122
+#: includes/admin-page.php:1045
 msgid "An error occurred while clearing the cache: %s"
 msgstr "清除缓存时出错：%s"
 
 #. translators: %s: number of cache files
-#: includes/admin-page.php:1123
+#: includes/admin-page.php:1046
 msgid "%s files in cache"
 msgstr "缓存中有 %s 个文件"
 
 #. translators: %s: number of cache files
-#: includes/admin-page.php:1124
+#: includes/admin-page.php:1047
 msgid "Note: Enter API Key to use translation functionality."
 msgstr "注意：请输入 API 密钥以使用翻译功能。"
 
-#: includes/admin-page.php:1125
+#: includes/admin-page.php:1048
 msgid "Please configure API key first"
 msgstr "请先配置 API 密钥"
 
-#: includes/admin-page.php:1126
+#: includes/admin-page.php:1049
 msgid ""
 "The context field already has content. Do you want to replace it with a "
 "generated suggestion?"
-msgstr "上下文栏已有内容。要用生成的建议替换吗？"
+msgstr "背景信息栏已有内容。要用生成的建议替换吗？"
 
-#: includes/admin-page.php:1127
+#: includes/admin-page.php:1050
 msgid "Generating context from homepage..."
-msgstr "正在从首页生成上下文..."
+msgstr "正在从首页生成背景信息..."
 
-#: includes/admin-page.php:1128
+#: includes/admin-page.php:1051
 msgid "Context generated successfully!"
-msgstr "上下文已成功生成！"
+msgstr "背景信息已成功生成！"
 
-#: includes/admin-page.php:1129
+#: includes/admin-page.php:1052
 msgid "Failed to generate context"
-msgstr "生成上下文失败"
+msgstr "生成背景信息失败"
 
-#: includes/admin-page.php:1131
+#: includes/admin-page.php:1054
 msgid ""
 "The meta description field already has content. Do you want to replace it "
 "with a generated suggestion?"
-msgstr "摘要栏已有内容。要用生成的建议替换吗？"
+msgstr "元描述栏已有内容。要用生成的建议替换吗？"
 
-#: includes/admin-page.php:1132
+#: includes/admin-page.php:1055
 msgid "Generating meta description from homepage..."
-msgstr "正在从首页生成摘要..."
+msgstr "正在从首页生成元描述..."
 
-#: includes/admin-page.php:1133
+#: includes/admin-page.php:1056
 msgid "Meta description generated successfully!"
-msgstr "摘要已成功生成！"
+msgstr "元描述已成功生成！"
 
-#: includes/admin-page.php:1134
+#: includes/admin-page.php:1057
 msgid "Failed to generate meta description"
-msgstr "生成摘要失败"
+msgstr "生成元描述失败"
 
 #. translators: %s: HTTP status code
-#: includes/admin-page.php:1136
+#: includes/admin-page.php:1059
 msgid "Server response was not ok: %s"
 msgstr "服务器响应不正常：%s"
 
-#: includes/admin-page.php:1146
+#: includes/admin-page.php:1069
 msgid "Loading cached URLs..."
 msgstr "正在加载缓存的 URL..."
 
-#: includes/admin-page.php:1147
+#: includes/admin-page.php:1070
 msgid "Could not load cached URLs. Please try again."
 msgstr "无法加载缓存的 URL。请重试。"
 
-#: includes/admin-page.php:1148
+#: includes/admin-page.php:1071
 msgid ""
 "Request timed out. The site may have many cache files. Please try again or "
 "use the rescan function."
 msgstr "请求超时。该站点可能有许多缓存文件。请重试或使用重新扫描功能。"
 
-#: includes/admin-page.php:1149
+#: includes/admin-page.php:1072
 msgid "No cached pages for this language."
 msgstr "此语言没有已缓存的页面。"
 
-#: includes/admin-page.php:1150
+#: includes/admin-page.php:1073
 msgid "Show cached URLs"
 msgstr "显示已缓存的 URL"
 
-#: includes/admin-page.php:1151
+#: includes/admin-page.php:1074
 msgid "Hide cached URLs"
 msgstr "隐藏已缓存的 URL"
 
 #. translators: %1$s: number of shown entries, %2$s: total number of entries
-#: includes/admin-page.php:1152
+#: includes/admin-page.php:1075
 msgid "Showing first %1$s of %2$s entries"
-msgstr "显示%2$s条目中的前%1$s条"
+msgstr "显示 %2$s 个条目中的前 %1$s 个"
 
 #. translators: %1$s: number of shown entries, %2$s: total number of entries
-#: includes/admin-page.php:1153
+#: includes/admin-page.php:1076
 msgid "Delete file"
 msgstr "删除文件"
 
-#: includes/admin-page.php:1154
+#: includes/admin-page.php:1077
 msgid "Deleting..."
-msgstr "删除中..."
+msgstr "正在删除..."
 
-#: includes/admin-page.php:1155
+#: includes/admin-page.php:1078
 msgid "Are you sure you want to delete this cache file?"
 msgstr "确定要删除此缓存文件吗？"
 
-#: includes/admin-page.php:1157
+#: includes/admin-page.php:1080
 msgid "Are you sure you want to delete the cache for this page?"
 msgstr "确定要删除此页面的缓存吗？"
 
-#: includes/admin-page.php:1158
+#: includes/admin-page.php:1081
 msgid "Error: AJAX URL not found. Please refresh the page and try again."
 msgstr "错误：未找到 AJAX URL。请刷新页面后重试。"
 
-#: includes/admin-page.php:1159
+#: includes/admin-page.php:1082
 msgid "Warming..."
 msgstr "预热中..."
 
 #. translators: %1$s: languages processed so far, %2$s: total languages
-#: includes/admin-page.php:1160
+#: includes/admin-page.php:1083
 msgid "Warming... %1$s / %2$s"
 msgstr "预热中... %1$s / %2$s"
 
 #. translators: %1$s: number of languages warmed, %2$s: number skipped because already cached
-#: includes/admin-page.php:1161
+#: includes/admin-page.php:1084
 msgid "Cache warmed for %1$s languages (%2$s skipped)"
 msgstr "已预热 %1$s 种语言的缓存（跳过 %2$s 种）"
 
 #. translators: %1$s: cached language count, %2$s: total languages
-#: includes/admin-page.php:1163 includes/admin-page.php:2366
+#: includes/admin-page.php:1086 includes/admin-page.php:2129
 msgid "%1$s of %2$s"
 msgstr "%1$s / %2$s"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1164
+#: includes/admin-page.php:1087
 msgid "Error: %s"
 msgstr "错误：%s"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1165
+#: includes/admin-page.php:1088
 msgid "AJAX error: %s"
 msgstr "AJAX 错误：%s"
 
-#: includes/admin-page.php:1179
+#: includes/admin-page.php:1102
 msgid "API Settings"
 msgstr "API 设置"
 
-#: includes/admin-page.php:1185
+#: includes/admin-page.php:1108
 msgid "API Provider"
 msgstr "API 提供商"
 
-#: includes/admin-page.php:1192
+#: includes/admin-page.php:1115
 msgid "— Select provider —"
 msgstr "— 选择提供商 —"
 
-#: includes/admin-page.php:1198 includes/admin-page.php:1541
-#: includes/admin-page.php:1886
+#: includes/admin-page.php:1121 includes/admin-page.php:1384
+#: includes/admin-page.php:1678
 msgid "Note:"
 msgstr "注意："
 
-#: includes/admin-page.php:1198
+#: includes/admin-page.php:1121
 msgid ""
 "Reasoning/thinking is turned off when the provider allows it (otherwise the "
 "lowest supported effort is used) to keep translations fast and cheap."
 msgstr ""
-"在提供商允许时关闭推理/thinking（否则使用所支持的最低 effort），以使翻译保持"
+"在提供商允许时关闭推理/thinking（否则使用所支持的最低推理强度），以使翻译保持"
 "快速且便宜。"
 
-#: includes/admin-page.php:1214
+#: includes/admin-page.php:1139
 msgid ""
 "Enter the base URL of your API provider, or pick a known one with the arrow. "
 "The plugin appends /chat/completions automatically."
@@ -515,27 +495,44 @@ msgstr ""
 "请输入您的 API 提供商的基础 URL，或通过箭头选择已知的 URL。插件会自动追加 /"
 "chat/completions。"
 
-#: includes/admin-page.php:1240
+#: includes/admin-page.php:1166
 msgid "API Key"
 msgstr "API 密钥"
 
-#: includes/admin-page.php:1259
+#: includes/admin-page.php:1185
 msgid "Translation Model"
 msgstr "翻译模型"
 
-#: includes/admin-page.php:1268
+#: includes/admin-page.php:1195
 msgid "— Select model —"
 msgstr "— 选择模型 —"
 
-#: includes/admin-page.php:1275
+#: includes/admin-page.php:1205
 msgid "E.g.: deepseek-chat, gpt-4o, ..."
 msgstr "例如：deepseek-chat, gpt-4o, ..."
 
-#: includes/admin-page.php:1295
+#: includes/admin-page.php:1217
+msgid "Zero Data Retention"
+msgstr "Zero Data Retention（零数据保留）"
+
+#: includes/admin-page.php:1222
+msgid "Only use OpenRouter providers that do not store prompts or translations"
+msgstr "仅使用不存储提示词或翻译内容的 OpenRouter 提供商"
+
+#: includes/admin-page.php:1225
+msgid ""
+"Applies to OpenRouter only, and is sent with every request of this plugin. "
+"Not every model has such a provider: when you switch this on, the chosen "
+"model is tested first. A model without one cannot be used while this is on."
+msgstr ""
+"仅适用于 OpenRouter，并随此插件的每个请求一起发送。并非每个模型都有这样的提供"
+"商：开启时会先测试所选模型。没有此类提供商的模型在此选项开启期间无法使用。"
+
+#: includes/admin-page.php:1241
 msgid "Language Settings"
 msgstr "语言设置"
 
-#: includes/admin-page.php:1297
+#: includes/admin-page.php:1243
 msgid ""
 "Select the default language for your site and which languages should be "
 "available in the language switcher. Detectable languages will be used if a "
@@ -544,43 +541,31 @@ msgstr ""
 "选择您网站的默认语言，以及语言切换器中应提供的语言。如果访问者的浏览器偏好设"
 "置匹配，将使用可检测到的语言，但不会显示在切换器中。"
 
-#: includes/admin-page.php:1304
+#: includes/admin-page.php:1250
 msgid "Default Language"
 msgstr "默认语言"
 
-#: includes/admin-page.php:1311
+#: includes/admin-page.php:1257
 msgid "— Select default language —"
 msgstr "— 选择默认语言 —"
 
-#: includes/admin-page.php:1314
+#: includes/admin-page.php:1260
 msgid "Current"
 msgstr "当前"
 
-#: includes/admin-page.php:1326
+#: includes/admin-page.php:1272
 msgid "Enabled Languages (in Switcher)"
 msgstr "已启用语言（在切换器中）"
 
-#: includes/admin-page.php:1349 includes/admin-page.php:1413
-msgid "Instant save"
-msgstr "即时保存"
-
-#: includes/admin-page.php:1351 includes/admin-page.php:1415
-msgid "Enable all"
-msgstr "全部启用"
-
-#: includes/admin-page.php:1352 includes/admin-page.php:1416
-msgid "Disable all"
-msgstr "全部禁用"
-
-#: includes/admin-page.php:1375
+#: includes/admin-page.php:1274
 msgid "Languages selected here will appear in the language switcher."
 msgstr "在此处选择的语言将出现在语言切换器中。"
 
-#: includes/admin-page.php:1383
+#: includes/admin-page.php:1281
 msgid "Detectable Languages (Auto-Translate)"
 msgstr "可检测语言（自动翻译）"
 
-#: includes/admin-page.php:1439
+#: includes/admin-page.php:1283
 msgid ""
 "If a visitor's browser language matches one of these, the site will be "
 "automatically translated (if enabled), but these languages won't show in the "
@@ -589,31 +574,31 @@ msgstr ""
 "如果访问者的浏览器语言与其中之一匹配，网站将自动翻译（如果已启用），但这些语"
 "言不会显示在切换器中。"
 
-#: includes/admin-page.php:1448
+#: includes/admin-page.php:1291
 msgid "Language Switcher Position"
 msgstr "语言切换器位置"
 
-#: includes/admin-page.php:1453
+#: includes/admin-page.php:1296
 msgid "Bottom Left Corner"
 msgstr "左下角"
 
-#: includes/admin-page.php:1454
+#: includes/admin-page.php:1297
 msgid "Bottom Right Corner"
 msgstr "右下角"
 
-#: includes/admin-page.php:1455
+#: includes/admin-page.php:1298
 msgid "Top Left Corner"
 msgstr "左上角"
 
-#: includes/admin-page.php:1456
+#: includes/admin-page.php:1299
 msgid "Top Right Corner"
 msgstr "右上角"
 
-#: includes/admin-page.php:1457
+#: includes/admin-page.php:1300
 msgid "Hidden - Add manually via Appearance > Menus"
 msgstr "隐藏 - 通过外观 > 菜单手动添加"
 
-#: includes/admin-page.php:1467
+#: includes/admin-page.php:1310
 msgid ""
 "Choose where the language switcher appears on your website. A corner "
 "position shows a floating switcher; the \"Hidden\" option disables the "
@@ -623,65 +608,65 @@ msgstr ""
 "选择语言切换器在网站上的显示位置。角落位置会显示浮动切换器；“隐藏”会关闭浮动"
 "切换器，以便改为把语言切换器加到导航菜单。同一时间只有一种方式生效。"
 
-#: includes/admin-page.php:1468
+#: includes/admin-page.php:1311
 msgid "Open Menu Editor"
 msgstr "打开菜单编辑器"
 
-#: includes/admin-page.php:1468
+#: includes/admin-page.php:1311
 msgid "Add language switcher to your navigation menus"
 msgstr "将语言切换器添加到您的导航菜单"
 
-#: includes/admin-page.php:1483
+#: includes/admin-page.php:1326
 msgid "Cache Settings"
 msgstr "缓存设置"
 
-#: includes/admin-page.php:1489
+#: includes/admin-page.php:1332
 msgid "Cache Duration (days)"
 msgstr "缓存时长（天）"
 
-#: includes/admin-page.php:1510
+#: includes/admin-page.php:1353
 msgid "days"
 msgstr "天"
 
-#: includes/admin-page.php:1511
+#: includes/admin-page.php:1354
 msgid "minimum 14 days"
 msgstr "最少 14 天"
 
-#: includes/admin-page.php:1518
+#: includes/admin-page.php:1361
 msgid "Keep URL Slugs in English"
 msgstr "保持 URL 别名为英语"
 
-#: includes/admin-page.php:1523
+#: includes/admin-page.php:1366
 msgid ""
 "Keep URL slugs in English instead of translating them to target languages"
 msgstr "保持 URL 别名为英语，而不是翻译成目标语言"
 
-#: includes/admin-page.php:1524
+#: includes/admin-page.php:1367
 msgid ""
 "When enabled, URLs will remain consistent across languages (e.g., /zh/cv-"
 "tips/ instead of /zh/简历技巧/)."
 msgstr ""
 "启用后，URL 将在各语言间保持一致（例如：/zh/cv-tips/ 而不是 /zh/简历技巧/）。"
 
-#: includes/admin-page.php:1531
+#: includes/admin-page.php:1374
 msgid "Auto-Clear Pages on Menu Update"
 msgstr "菜单更新时自动清除页面"
 
-#: includes/admin-page.php:1538
+#: includes/admin-page.php:1381
 msgid "Automatically clear all page caches when menu items are updated"
 msgstr "菜单项更新时自动清除所有页面缓存"
 
-#: includes/admin-page.php:1542
+#: includes/admin-page.php:1385
 msgid ""
 "Menu translation caches (transients) are ALWAYS cleared when you update "
 "menus, regardless of this setting."
-msgstr "无论如何设置，更新菜单时总是会清除菜单翻译缓存 (transients)。"
+msgstr "无论此设置如何，更新菜单时总是会清除菜单翻译缓存 (transients)。"
 
-#: includes/admin-page.php:1544
+#: includes/admin-page.php:1387
 msgid "When enabled:"
 msgstr "启用时："
 
-#: includes/admin-page.php:1545
+#: includes/admin-page.php:1388
 msgid ""
 "All translated page HTML caches will also be cleared. Menu changes are "
 "visible immediately, but requires re-translating pages on next visit "
@@ -690,11 +675,11 @@ msgstr ""
 "所有已翻译的页面 HTML 缓存也将被清除。菜单更改立即生效，但下次访问时需要重新"
 "翻译页面（对于拥有多种语言的大型网站来说成本较高）。"
 
-#: includes/admin-page.php:1547
+#: includes/admin-page.php:1390
 msgid "When disabled:"
 msgstr "禁用时："
 
-#: includes/admin-page.php:1548
+#: includes/admin-page.php:1391
 msgid ""
 "Only menu caches are cleared. Page HTML caches remain. Menu changes in "
 "already-cached pages will only be visible after cache expires or manual "
@@ -703,28 +688,28 @@ msgstr ""
 "仅清除菜单缓存。页面 HTML 缓存保留。已缓存页面中的菜单更改仅在缓存过期或通过"
 "“缓存”选项卡手动清除后才可见。"
 
-#: includes/admin-page.php:1556
+#: includes/admin-page.php:1399
 msgid "Multi-Domain Caching"
-msgstr "多域缓存"
+msgstr "多域名缓存"
 
-#: includes/admin-page.php:1563
+#: includes/admin-page.php:1406
 msgid "Enable separate cache per domain"
-msgstr "启用每个域的独立缓存"
+msgstr "为每个域名启用独立缓存"
 
-#: includes/admin-page.php:1566
+#: includes/admin-page.php:1409
 msgid ""
 "When enabled, each domain will have its own cache directory named after the "
 "site name. This prevents cache conflicts when multiple domains share the "
 "same WordPress installation."
 msgstr ""
-"启用后，每个域将拥有自己以网站名称命名的缓存目录。这可以防止多个域共享同一个 "
-"WordPress 安装时发生缓存冲突。"
+"启用后，每个域名将拥有自己以网站名称命名的缓存目录。这可以防止多个域名共享同"
+"一个 WordPress 安装时发生缓存冲突。"
 
-#: includes/admin-page.php:1574 includes/admin-page.php:1581
+#: includes/admin-page.php:1417 includes/admin-page.php:1424
 msgid "Stop translations (except cache invalidation)"
 msgstr "停止翻译（缓存失效除外）"
 
-#: includes/admin-page.php:1584
+#: includes/admin-page.php:1427
 msgid ""
 "When enabled, new translations via API will be blocked. Translations will "
 "only occur when cached pages expire and need to be refreshed."
@@ -732,16 +717,16 @@ msgstr ""
 "启用后，将阻止通过 API 进行的新翻译。翻译仅在缓存页面过期并需要刷新时才会发"
 "生。"
 
-#: includes/admin-page.php:1592
+#: includes/admin-page.php:1435
 msgid "Translate new pages in the background"
 msgstr "在后台翻译新页面"
 
-#: includes/admin-page.php:1599
+#: includes/admin-page.php:1442
 msgid ""
 "Translate a page in all languages right after it is published or updated"
 msgstr "在页面发布或更新后立即翻译成所有语言"
 
-#: includes/admin-page.php:1602
+#: includes/admin-page.php:1445
 msgid ""
 "Visitors then get the translated page straight away instead of waiting for "
 "the first translation. This uses your translation service for every enabled "
@@ -750,19 +735,19 @@ msgstr ""
 "访客可立即看到已翻译的页面，而无需等待首次翻译。每次保存后，将为每种已启用的"
 "语言使用您的翻译服务。"
 
-#: includes/admin-page.php:1618
+#: includes/admin-page.php:1461
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/admin-page.php:1624
+#: includes/admin-page.php:1467
 msgid "Product Names"
 msgstr "产品名称"
 
-#: includes/admin-page.php:1630
+#: includes/admin-page.php:1473
 msgid "Do not translate product names"
 msgstr "不翻译产品名称"
 
-#: includes/admin-page.php:1633
+#: includes/admin-page.php:1476
 msgid ""
 "When enabled, product names stay in the original language on product pages, "
 "listings and cart tables — useful for brand names and SKUs. Clear the page "
@@ -771,27 +756,36 @@ msgstr ""
 "启用后，产品页、列表和购物车表格中的产品名称保持原文——适合品牌名和 SKU。更改"
 "此设置后请清除页面缓存。"
 
-#: includes/admin-page.php:1649
+#: includes/admin-page.php:1492
 msgid "Advanced Settings"
 msgstr "高级设置"
 
-#: includes/admin-page.php:1657
+#: includes/admin-page.php:1500
 msgid "Names that are not translated"
 msgstr "不翻译的名称"
 
-#: includes/admin-page.php:1663
-msgid "One name per line, for example a brand or product name. It stays the same in every language and is written as you enter it here; upper and lower case in your texts do not matter. Clear the page cache after changing this list."
-msgstr "每行一个名称，例如品牌名或产品名。该名称在所有语言中保持不变，并按您在此处输入的写法显示；文本中的大小写不影响匹配。更改此列表后请清除页面缓存。"
+#: includes/admin-page.php:1506
+msgid ""
+"One name per line, for example a brand or product name. It stays the same in "
+"every language and is written as you enter it here; upper and lower case in "
+"your texts do not matter. Clear the page cache after changing this list."
+msgstr ""
+"每行一个名称，例如品牌名或产品名。该名称在所有语言中保持不变，并按您在此处输"
+"入的写法显示；文本中的大小写不影响匹配。更改此列表后请清除页面缓存。"
 
-#: includes/admin-page.php:1675
+#: includes/admin-page.php:1516
 msgid "Homepage Meta Description"
 msgstr "首页元描述"
 
-#: includes/admin-page.php:1704 includes/admin-page.php:1755
-msgid "Active domain:"
-msgstr "当前域名："
+#: includes/admin-page.php:1522
+msgid ""
+"Enter the specific meta description for the homepage (in the default "
+"language). This will override the site tagline or generated excerpt on the "
+"homepage."
+msgstr ""
+"输入首页的特定元描述（以默认语言）。这将覆盖首页上的站点标语或生成的摘要。"
 
-#: includes/admin-page.php:1711
+#: includes/admin-page.php:1523
 msgid ""
 "Enter the specific meta description for the homepage for the current domain "
 "(in the default language). This will override the site tagline or generated "
@@ -800,27 +794,19 @@ msgstr ""
 "输入当前域名的首页特定元描述（以默认语言）。这将覆盖首页上的站点标语或生成的"
 "摘要。"
 
-#: includes/admin-page.php:1713
-msgid ""
-"Enter the specific meta description for the homepage (in the default "
-"language). This will override the site tagline or generated excerpt on the "
-"homepage."
-msgstr ""
-"输入首页的特定元描述（以默认语言）。这将覆盖首页上的站点标语或生成的摘要。"
-
-#: includes/admin-page.php:1715
+#: includes/admin-page.php:1525
 msgid "Generate Meta Description"
 msgstr "生成元描述"
 
-#: includes/admin-page.php:1726
+#: includes/admin-page.php:1535
 msgid "Website Context"
 msgstr "网站背景"
 
-#: includes/admin-page.php:1760
+#: includes/admin-page.php:1540
 msgid "Describe your website, business, or organization. For example:"
 msgstr "描述您的网站、业务或组织。例如："
 
-#: includes/admin-page.php:1761
+#: includes/admin-page.php:1541
 msgid ""
 "We are a healthcare technology company specializing in patient management "
 "systems. Our services include electronic health records, appointment "
@@ -831,11 +817,11 @@ msgstr ""
 "录、预约安排和远程医疗解决方案。我们为欧洲各地的医院、诊所和医疗保健提供者提"
 "供服务。"
 
-#: includes/admin-page.php:1762
+#: includes/admin-page.php:1542
 msgid "Or:"
 msgstr "或者："
 
-#: includes/admin-page.php:1763
+#: includes/admin-page.php:1543
 msgid ""
 "This is a personal blog about sustainable gardening and organic farming "
 "techniques. I share tips, tutorials, and experiences from my own garden."
@@ -843,7 +829,13 @@ msgstr ""
 "这是一个关于可持续园艺和有机农业技术的个人博客。我分享自己花园的秘诀、教程和"
 "经验。"
 
-#: includes/admin-page.php:1766
+#: includes/admin-page.php:1544
+msgid ""
+"Provide context about your website or business to help the AI generate more "
+"accurate and contextually appropriate translations. "
+msgstr "提供有关您的网站或业务背景信息，以帮助 AI 生成更准确且符合语境的翻译。"
+
+#: includes/admin-page.php:1545
 msgid ""
 "Provide context about your website or business for the current domain to "
 "help the AI generate more accurate and contextually appropriate translations."
@@ -851,409 +843,430 @@ msgstr ""
 "提供有关您当前域名的网站或业务背景信息，以帮助 AI 生成更准确且符合语境的翻"
 "译。"
 
-#: includes/admin-page.php:1768
-msgid ""
-"Provide context about your website or business to help the AI generate more "
-"accurate and contextually appropriate translations. "
-msgstr "提供有关您的网站或业务背景信息，以帮助 AI 生成更准确且符合语境的翻译。"
-
-#: includes/admin-page.php:1770
+#: includes/admin-page.php:1547
 msgid "Generate Context from Homepage"
 msgstr "从首页生成背景信息"
 
+#: includes/admin-page.php:1572
+msgid "Instant save"
+msgstr "即时保存"
+
+#: includes/admin-page.php:1574
+msgid "Enable all"
+msgstr "全部启用"
+
+#: includes/admin-page.php:1575
+msgid "Disable all"
+msgstr "全部禁用"
+
+#: includes/admin-page.php:1612
+msgid "Active domain:"
+msgstr "当前域名："
+
 #. translators: %s: string value
-#: includes/admin-page.php:1879
+#: includes/admin-page.php:1671
 msgid "Cache for language %s cleared."
 msgstr "已清除语言 %s 的缓存。"
 
 #. translators: %d: number value
-#: includes/admin-page.php:1882
+#: includes/admin-page.php:1674
 msgid "Files removed: %d"
 msgstr "已删除文件：%d"
 
 #. translators: %d: number value
-#: includes/admin-page.php:1883
+#: includes/admin-page.php:1675
 msgid "Remaining files: %d"
 msgstr "剩余文件：%d"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1893
+#: includes/admin-page.php:1685
 msgid "No cache files found for language %s."
 msgstr "未找到语言 %s 的缓存文件。"
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin-page.php:1902
+#: includes/admin-page.php:1694
 msgid "Error clearing cache for language %1$s: %2$s"
 msgstr "清除语言 %1$s 的缓存时出错：%2$s"
 
-#: includes/admin-page.php:1921 includes/admin-page.php:1941
+#: includes/admin-page.php:1713 includes/admin-page.php:1733
 msgid "Clear all language caches"
 msgstr "清除所有语言缓存"
 
-#: includes/admin-page.php:1922
+#: includes/admin-page.php:1714
 msgid "Clear all language caches."
 msgstr "清除所有语言缓存。"
 
-#: includes/admin-page.php:1922
+#: includes/admin-page.php:1714
 msgid "Menu and slug cache are preserved to maintain URL stability."
 msgstr "为保持 URL 稳定，菜单和别名缓存会被保留。"
 
-#: includes/admin-page.php:1936
+#: includes/admin-page.php:1728
 msgid ""
 "All language caches and translation transients cleared. Menu and slug cache "
 "preserved."
 msgstr "已清除所有语言缓存和翻译 transients。保留菜单和别名缓存。"
 
-#: includes/admin-page.php:1955 includes/admin-page.php:1983
+#: includes/admin-page.php:1747 includes/admin-page.php:1775
 msgid "Clear menu cache"
 msgstr "清除菜单缓存"
 
-#: includes/admin-page.php:1956
+#: includes/admin-page.php:1748
 msgid ""
 "Clear menu caches including all menu-item translations. This will force "
 "fresh translations for all menu items. Languages and Slug map are not "
 "affected."
 msgstr ""
-"清除菜单缓存，包括所有菜单项翻译。这将强制重新翻译所有菜单项。语言和别名图不"
+"清除菜单缓存，包括所有菜单项翻译。这将强制重新翻译所有菜单项。语言和别名表不"
 "受影响。"
 
-#: includes/admin-page.php:1960 includes/admin-page.php:2002
-#: includes/admin-page.php:2483 includes/admin-page.php:2504
-#: includes/admin-page.php:2708 includes/admin-page.php:2721
-#: includes/admin-page.php:2735 includes/admin-page.php:2987
+#: includes/admin-page.php:1752 includes/admin-page.php:1794
+#: includes/zdr-admin.php:60
 msgid "Insufficient permissions."
 msgstr "权限不足。"
 
-#: includes/admin-page.php:1969
+#: includes/admin-page.php:1761
 msgid "Menu cache cleared"
 msgstr "菜单缓存已清除"
 
 #. translators: %d: number of removed menu-item translations
-#: includes/admin-page.php:1971
+#: includes/admin-page.php:1763
 msgid "%d menu-item translation removed"
 msgid_plural "%d menu-item translations removed"
 msgstr[0] "删除了 %d 个菜单项翻译"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1975
+#: includes/admin-page.php:1767
 msgid "and tables truncated: %s"
-msgstr "且表已截断：%s"
+msgstr "且已清空数据表：%s"
 
-#: includes/admin-page.php:1997 includes/admin-page.php:2019
+#: includes/admin-page.php:1789 includes/admin-page.php:1811
 msgid "Clear slug cache"
 msgstr "清除别名缓存"
 
-#: includes/admin-page.php:1998
+#: includes/admin-page.php:1790
 msgid ""
 "Clear the slug table used for translated URLs. Language and menu caches are "
 "not affected."
 msgstr "清除用于翻译 URL 的别名表。语言和菜单缓存不受影响。"
 
 #. translators: %d: number value
-#: includes/admin-page.php:2009
+#: includes/admin-page.php:1801
 msgid "Slug cache cleared. Rows removed: %d."
 msgstr "别名缓存已清除。删除的行数：%d。"
 
 #. translators: %s: string value
-#: includes/admin-page.php:2012
+#: includes/admin-page.php:1804
 msgid "Failed to clear slug cache: %s."
 msgstr "无法清除别名缓存：%s。"
 
-#: includes/admin-page.php:2032
+#: includes/admin-page.php:1824
 msgid "Clear cache per language"
 msgstr "清除每种语言的缓存"
 
-#: includes/admin-page.php:2060
+#: includes/admin-page.php:1852
 msgid "Cache overview per language"
 msgstr "每种语言的缓存概览"
 
-#: includes/admin-page.php:2097
+#: includes/admin-page.php:1860
 msgid "Cache directory:"
 msgstr "缓存目录："
 
-#: includes/admin-page.php:2111
+#: includes/admin-page.php:1874
 msgid "Unknown"
 msgstr "未知"
 
-#: includes/admin-page.php:2116
+#: includes/admin-page.php:1879
 msgid "Total number of files:"
 msgstr "文件总数："
 
-#: includes/admin-page.php:2119
+#: includes/admin-page.php:1882
 msgid "Total size:"
 msgstr "总大小："
 
-#: includes/admin-page.php:2122
+#: includes/admin-page.php:1885
 msgid "Expired files:"
 msgstr "过期文件："
 
-#: includes/admin-page.php:2125
+#: includes/admin-page.php:1888
 msgid "Last update:"
 msgstr "最后更新："
 
-#: includes/admin-page.php:2133
+#: includes/admin-page.php:1896
 msgid "Language"
 msgstr "语言"
 
-#: includes/admin-page.php:2137
+#: includes/admin-page.php:1900
 msgid "Cache files"
 msgstr "缓存文件"
 
-#: includes/admin-page.php:2141
+#: includes/admin-page.php:1904
 msgid "Size"
 msgstr "大小"
 
-#: includes/admin-page.php:2145
+#: includes/admin-page.php:1908
 msgid "Expired"
 msgstr "已过期"
 
-#: includes/admin-page.php:2149
+#: includes/admin-page.php:1912
 msgid "Last update"
 msgstr "最后更新"
 
-#: includes/admin-page.php:2152
+#: includes/admin-page.php:1915
 msgid "Action"
 msgstr "操作"
 
-#: includes/admin-page.php:2167
+#: includes/admin-page.php:1930
 msgid "N/A"
 msgstr "无"
 
-#: includes/admin-page.php:2180 includes/admin-page.php:2204
+#: includes/admin-page.php:1943 includes/admin-page.php:1967
 msgid "file"
 msgstr "文件"
 
-#: includes/admin-page.php:2180 includes/admin-page.php:2204
+#: includes/admin-page.php:1943 includes/admin-page.php:1967
 msgid "files"
 msgstr "文件"
 
-#: includes/admin-page.php:2187
+#: includes/admin-page.php:1950
 msgid "Clear Cache"
 msgstr "清除缓存"
 
-#: includes/admin-page.php:2203
+#: includes/admin-page.php:1966
 msgid "Total"
 msgstr "总计"
 
-#: includes/admin-page.php:2225
+#: includes/admin-page.php:1988
 msgid "Translated Pages Overview"
 msgstr "翻译页面概览"
 
-#: includes/admin-page.php:2226
+#: includes/admin-page.php:1989
 msgid ""
 "Manage cache per page or blog. Delete cache to retranslate, or warm cache to "
 "proactively generate translations."
 msgstr "按页面或博客管理缓存。删除缓存以重新翻译，或预热缓存以主动生成翻译。"
 
 #. translators: %d: number value
-#: includes/admin-page.php:2241
+#: includes/admin-page.php:2004
 msgid "Cache metadata rescanned: %d cache records added or updated."
-msgstr "缓存元数据已重新扫描：添加或更新了%d个缓存记录。"
+msgstr "缓存元数据已重新扫描：添加或更新了 %d 条缓存记录。"
 
-#: includes/admin-page.php:2245
+#: includes/admin-page.php:2008
 msgid "No cache records added. There are currently no cache files available."
-msgstr "No cache records added. There are currently no cache files available."
+msgstr "未添加缓存记录。目前没有可用的缓存文件。"
 
 #. translators: %d: number value
-#: includes/admin-page.php:2257
+#: includes/admin-page.php:2020
 msgid "Cache metadata initialized: %d existing cache records added."
-msgstr "缓存元数据已初始化：添加了%d个现有缓存记录。"
+msgstr "缓存元数据已初始化：添加了 %d 条现有缓存记录。"
 
-#: includes/admin-page.php:2297
+#: includes/admin-page.php:2060
 msgid ""
 "Cache directory found but no metadata. Click \"Scan Cache Files\" to "
 "generate metadata."
-msgstr "找到缓存目录但没有元数据。点击\"扫描缓存文件\"来生成元数据。"
+msgstr "找到缓存目录但没有元数据。点击“扫描缓存文件”来生成元数据。"
 
-#: includes/admin-page.php:2308
+#: includes/admin-page.php:2071
 msgid "Scan cache files"
 msgstr "扫描缓存文件"
 
-#: includes/admin-page.php:2311
+#: includes/admin-page.php:2074
 msgid "Scan the filesystem for cache files and add metadata to the database."
 msgstr "扫描文件系统以查找缓存文件并将元数据添加到数据库。"
 
-#: includes/admin-page.php:2319 assets/ai-translate-block.js:31
+#: includes/admin-page.php:2082 assets/ai-translate-block.js:31
 msgid "Type"
 msgstr "类型"
 
-#: includes/admin-page.php:2320
+#: includes/admin-page.php:2083
 msgid "Title"
 msgstr "标题"
 
-#: includes/admin-page.php:2321
+#: includes/admin-page.php:2084
 msgid "URL"
 msgstr "URL"
 
-#: includes/admin-page.php:2322
+#: includes/admin-page.php:2085
 msgid "Status"
 msgstr "状态"
 
-#: includes/admin-page.php:2323
+#: includes/admin-page.php:2086
 msgid "Actions"
 msgstr "操作"
 
-#: includes/admin-page.php:2330
+#: includes/admin-page.php:2093
 msgid "No published pages or posts found."
 msgstr "未找到已发布的页面或文章。"
 
-#: includes/admin-page.php:2375
+#: includes/admin-page.php:2138
 msgid "Delete cache for this page in all languages"
 msgstr "删除此页面在所有语言中的缓存"
 
-#: includes/admin-page.php:2377
+#: includes/admin-page.php:2140
 msgid "Delete Cache"
 msgstr "删除缓存"
 
-#: includes/admin-page.php:2385
+#: includes/admin-page.php:2148
 msgid "Generate translations for all enabled languages"
 msgstr "为所有启用的语言生成翻译"
 
-#: includes/admin-page.php:2387
+#: includes/admin-page.php:2150
 msgid "Warm Cache"
 msgstr "预热缓存"
 
-#: includes/admin-page.php:2403
+#: includes/admin-page.php:2166
 msgid "&laquo; Previous"
 msgstr "&laquo; 上一页"
 
-#: includes/admin-page.php:2404
+#: includes/admin-page.php:2167
 msgid "Next &raquo;"
 msgstr "下一页 &raquo;"
 
-#: includes/admin-page.php:2435
+#: includes/admin-page.php:2198
 msgid "General"
 msgstr "常规"
 
-#: includes/admin-page.php:2436
+#: includes/admin-page.php:2199
 msgid "Cache"
 msgstr "缓存"
 
-#: includes/admin-page.php:2454
+#: includes/admin-page.php:2217
 msgid "Cache Management"
 msgstr "缓存管理"
 
-#: includes/admin-page.php:2487
-msgid "Security check failed."
-msgstr "安全检查失败。"
-
-#: includes/admin-page.php:2491
+#: includes/admin-page.php:2251
 msgid "Provider missing."
 msgstr "缺少提供商。"
 
-#: includes/admin-page.php:2519 includes/admin-page.php:2757
+#: includes/admin-page.php:2265
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "请先在“设置 > 连接”中连接 AI 提供商。"
+
+#: includes/admin-page.php:2294 includes/admin-page.php:2494
 msgid "API provider is missing."
 msgstr "缺少 API 提供商。"
 
-#: includes/admin-page.php:2537
+#: includes/admin-page.php:2312
 msgid "API Provider, API Key or Custom API URL is missing or invalid."
 msgstr "API 提供商、API 密钥或自定义 API URL 缺失或无效。"
 
-#: includes/admin-page.php:2590
+#: includes/admin-page.php:2369
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
 msgstr "此提供商不支持自动列出模型。请手动输入模型名称。"
 
-#: includes/admin-page.php:2594
+#: includes/admin-page.php:2373
 msgid "API error:"
 msgstr "API 错误："
 
-#: includes/admin-page.php:2599
+#: includes/admin-page.php:2378
 msgid "Invalid response from API"
 msgstr "来自 API 的响应无效"
 
-#: includes/admin-page.php:2761
+#: includes/admin-page.php:2498
 msgid "API key is missing."
 msgstr "缺少 API 密钥。"
 
-#: includes/admin-page.php:2764
+#: includes/admin-page.php:2501
 msgid "Custom API URL is missing for the custom provider."
 msgstr "自定义提供商缺少自定义 API URL。"
 
-#: includes/admin-page.php:2943
+#: includes/admin-page.php:2598
 msgid "API and model are working. API settings have been saved."
 msgstr "API 和模型正常工作。API 设置已保存。"
 
-#: includes/admin-page.php:2949
+#: includes/admin-page.php:2604
 msgid "API validation failed:"
 msgstr "API 验证失败："
 
-#: includes/admin-page.php:2982
-msgid "Security check failed. Please refresh the page."
-msgstr "安全检查失败。请刷新页面。"
-
-#: includes/admin-page.php:2993
+#: includes/admin-page.php:2641
 msgid "Section parameter missing."
 msgstr "缺少区块参数。"
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2997
+#: includes/admin-page.php:2645
 msgid "Invalid section: %s"
 msgstr "无效区块：%s"
 
-#: includes/admin-page.php:3009
+#: includes/admin-page.php:2656
 msgid "Language settings saved."
 msgstr "语言设置已保存。"
 
-#: includes/class-ai-cache-meta.php:670 includes/class-ai-cache-meta.php:900
+#: includes/class-ai-cache-meta.php:661 includes/class-ai-cache-meta.php:891
 msgid "Homepage"
 msgstr "首页"
 
-#: includes/class-ai-cache-meta.php:694 includes/class-ai-cache-meta.php:900
+#: includes/class-ai-cache-meta.php:685 includes/class-ai-cache-meta.php:891
 msgid "404 Page"
 msgstr "404 页面"
 
 #. translators: %d: number value
-#: includes/class-ai-cache-meta.php:902
+#: includes/class-ai-cache-meta.php:893
 msgid "Post %d"
 msgstr "文章 %d"
 
-#: includes/class-ai-cache-meta.php:968
+#: includes/class-ai-cache-meta.php:959
 msgid "Unknown (not in DB)"
 msgstr "未知（不在数据库中）"
 
-#: includes/class-ai-cache-meta.php:973
+#: includes/class-ai-cache-meta.php:964
 msgid "Homepage (not in DB)"
-msgstr "主页（不在数据库中）"
+msgstr "首页（不在数据库中）"
 
-#: includes/class-ai-cache-meta.php:982
+#: includes/class-ai-cache-meta.php:973
 msgid "not in DB"
 msgstr "不在数据库中"
 
 #. translators: %d: number value
-#: includes/class-ai-cache-meta.php:1005
+#: includes/class-ai-cache-meta.php:996
 msgid "... and %d more files not in database (use rescan to add them)"
 msgstr "... 另有 %d 个文件不在数据库中（请重新扫描以添加）"
 
-#: includes/class-ai-settings-sanitizer.php:132
+#: includes/class-ai-settings-sanitizer.php:114
 msgid "Invalid API provider selected."
 msgstr "所选 API 提供商无效。"
 
 #. translators: %s: corrected base URL
-#: includes/class-ai-settings-sanitizer.php:147
+#: includes/class-ai-settings-sanitizer.php:129
 msgid ""
 "The custom API URL was automatically corrected to the base URL: %s (the "
 "plugin appends /chat/completions automatically)."
 msgstr ""
 "自定义 API URL 已自动更正为基址：%s（插件会自动追加 /chat/completions）。"
 
-#: includes/class-ai-settings-sanitizer.php:159
+#: includes/class-ai-settings-sanitizer.php:141
 msgid "Custom API URL is required for the custom provider."
 msgstr "自定义提供商需要自定义 API URL。"
 
-#: includes/class-ai-settings-sanitizer.php:161
-#: includes/class-ai-translate-core.php:1394
+#: includes/class-ai-settings-sanitizer.php:143
+#: includes/class-ai-translate-core.php:1534
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
-"Google API 与 OpenAI 不兼容。请使用 Openrouter 或 Deepinfra 获取 Gemini。"
+"Google API 与 OpenAI 不兼容。如需使用 Gemini，请通过 Openrouter 或 "
+"Deepinfra。"
 
-#: includes/class-ai-settings-sanitizer.php:176
+#: includes/class-ai-settings-sanitizer.php:158
 msgid ""
 "Cache duration cannot be less than 14 days. It has been automatically set to "
 "14 days."
 msgstr "缓存时长不能少于 14 天。已自动设置为 14 天。"
+
+#: includes/class-ai-settings-sanitizer.php:204
+msgid ""
+"Zero Data Retention was not switched on: OpenRouter has no provider without "
+"data retention for the chosen model. Choose another model and try again."
+msgstr ""
+"未开启 Zero Data Retention：对于所选模型，OpenRouter 没有不保留数据的提供商。"
+"请选择其他模型后重试。"
+
+#: includes/class-ai-settings-sanitizer.php:206
+msgid ""
+"Zero Data Retention is on, but it could not be tested with the chosen model "
+"right now. If translations fail, check the model or switch it off."
+msgstr ""
+"Zero Data Retention 已开启，但目前无法用所选模型进行测试。如果翻译失败，请检"
+"查模型或关闭此选项。"
 
 #: includes/class-ai-settings-sanitizer.php:221
 msgid "Custom model name is required when selecting a custom model."
@@ -1263,7 +1276,16 @@ msgstr "选择自定义模型时，必须提供自定义模型名称。"
 msgid "API key is required for the selected provider."
 msgstr "所选提供商需要 API 密钥。"
 
-#: includes/class-ai-translate-core.php:1346
+#. translators: 1: saved model ID, 2: model used instead
+#: includes/class-ai-translate-core.php:269
+msgid ""
+"The model \"%1$s\" is no longer offered by the provider. Translations now "
+"use \"%2$s\". Save the settings to keep this choice, or pick another model."
+msgstr ""
+"提供商已不再提供模型“%1$s”。翻译现在使用“%2$s”。请保存设置以保留此选择，或选"
+"择其他模型。"
+
+#: includes/class-ai-translate-core.php:1459
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1272,7 +1294,7 @@ msgstr ""
 "提供商拒绝了该 API 密钥。请检查密钥是否完整（没有缺失或多余的字符）、是否属于"
 "所选提供商，以及是否已被删除或撤销。"
 
-#: includes/class-ai-translate-core.php:1349
+#: includes/class-ai-translate-core.php:1462
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1281,12 +1303,12 @@ msgstr ""
 "API 密钥有效，但账户已没有余额。请在提供商处充值或添加付款方式（API 余额与 "
 "ChatGPT Plus 等聊天订阅是分开的），然后重试。"
 
-#: includes/class-ai-translate-core.php:1352
+#: includes/class-ai-translate-core.php:1465
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr "提供商正在限制请求频率。请稍等片刻后重试。"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1445
+#: includes/class-ai-translate-core.php:1568
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1296,17 +1318,25 @@ msgstr ""
 "如：gpt-4o-mini、gpt-4.1-mini、deepseek-chat）。"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1543
+#: includes/class-ai-translate-core.php:1654
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
 msgstr "所选模型“%s”不支持基于聊天的翻译。请改用 chat/completions 模型。"
 
+#: includes/helpers.php:143
+msgid "Insufficient permissions to perform this action."
+msgstr "权限不足，无法执行此操作。"
+
+#: includes/helpers.php:148
+msgid "Security check failed (nonce). Refresh the page and try again."
+msgstr "安全检查失败（nonce）。请刷新页面后重试。"
+
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"
 msgstr "🌐 语言切换器"
 
-#: includes/nav-menus.php:31 includes/nav-menus.php:274
+#: includes/nav-menus.php:31 includes/nav-menus.php:285
 msgid "Language Switcher"
 msgstr "语言切换器"
 
@@ -1355,6 +1385,58 @@ msgstr "此插件需要“朴素”以外的固定链接结构。"
 msgid "Configure Permalinks"
 msgstr "配置固定链接"
 
+#: includes/wp-ai-client.php:119
+msgid "The WordPress AI Client needs WordPress 7.0 or later."
+msgstr "WordPress AI Client 需要 WordPress 7.0 或更高版本。"
+
+#: includes/wp-ai-client.php:320
+msgid ""
+"Uses the AI providers you connected in WordPress. WordPress keeps the API "
+"key, so you do not enter one here."
+msgstr ""
+"使用您在 WordPress 中连接的 AI 提供商。API 密钥由 WordPress 保管，因此无需在"
+"此输入。"
+
+#: includes/wp-ai-client.php:322
+msgid "Open Settings > Connectors"
+msgstr "打开“设置 > 连接”"
+
+#: includes/zdr-admin.php:32 includes/zdr-admin.php:52
+msgid "AI Translate:"
+msgstr "AI Translate："
+
+#. translators: %s: comma-separated model IDs
+#: includes/zdr-admin.php:35
+msgid ""
+"Zero Data Retention is on, but OpenRouter has no endpoint without data "
+"retention for: %s. Translations with this model are failing."
+msgstr ""
+"Zero Data Retention 已开启，但 OpenRouter 没有适用于以下模型且不保留数据的端"
+"点：%s。使用此模型的翻译正在失败。"
+
+#: includes/zdr-admin.php:38
+msgid "Choose another model or switch ZDR off"
+msgstr "选择其他模型或关闭 ZDR"
+
+#: includes/zdr-admin.php:53
+msgid ""
+"You can now require OpenRouter to use only providers that do not store your "
+"prompts or translations (Zero Data Retention). It is off for existing "
+"installs, so nothing changes until you switch it on. Recommended after the "
+"recent incidents at AI providers."
+msgstr ""
+"现在您可以要求 OpenRouter 仅使用不存储您的提示词或翻译内容的提供商（Zero "
+"Data Retention）。现有安装默认关闭此选项，因此在您开启之前不会有任何变化。鉴"
+"于 AI 提供商近期发生的事件，建议开启。"
+
+#: includes/zdr-admin.php:54
+msgid "Open settings"
+msgstr "打开设置"
+
+#: includes/zdr-admin.php:55
+msgid "Do not show again"
+msgstr "不再显示"
+
 #: assets/ai-translate-block.js:10
 msgid "AI Language Switcher"
 msgstr "AI 语言切换器"
@@ -1373,8 +1455,4 @@ msgstr "显示旗帜"
 
 #: assets/ai-translate-block.js:55
 msgid "AI Language Switcher (rendered on the frontend)"
-msgstr "AI 语言切换器（在前端渲染）"
-
-#, php-format
-#~ msgid "Output price: $%s per million tokens."
-#~ msgstr "输出价格：每百万 token $%s。"
+msgstr "AI 语言切换器（显示在网站前端）"

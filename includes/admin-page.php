@@ -1120,6 +1120,7 @@ function register_api_settings_section()
             echo '<div id="openai_gpt5_warning" class="ai-translate-provider-note" style="margin-top:10px; display:none;">';
             echo '<p class="description"><strong>' . esc_html__('Note:', 'ai-translate') . '</strong> ' . esc_html__('Reasoning/thinking is turned off when the provider allows it (otherwise the lowest supported effort is used) to keep translations fast and cheap.', 'ai-translate') . '</p>';
             echo '</div>';
+            render_wp_ai_note();
             // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- addresses the site owner can pick for the Custom provider
             // Custom URL field
             echo '<div id="custom_api_url_div" style="margin-top:10px; display:none;">';
@@ -2256,6 +2257,21 @@ add_action('wp_ajax_ai_translate_get_api_key', function () {
     wp_send_json_success(['api_key' => $has_key ? KEY_MASK : '']);
 });
 
+/** Answer the model list request for the WordPress AI Client, which knows the models of its connectors. */
+function send_wp_ai_models(): void
+{
+    $models = array_column(wp_ai_model_rows(), 'id');
+    if ($models === []) {
+        wp_send_json_error(['message' => __('Connect an AI provider under Settings > Connectors first.', 'ai-translate')]);
+    }
+    $always_thinking = array_filter($models, static fn(string $model): bool => AI_Translate_Core::measured_thinking_state(WP_AI_PROVIDER, $model) === 'always');
+    wp_send_json_success([
+        'models' => $models,
+        'preferred' => find_preferred_model($models, AI_Translate_Core::default_models_for(WP_AI_PROVIDER)),
+        'always_thinking' => (object) array_fill_keys($always_thinking, null),
+    ]);
+}
+
 // --- AJAX handler voor dynamisch ophalen van modellen ---
 add_action('wp_ajax_ai_translate_get_models', function () {
     $input = ajax_guard('ai_translate_get_models_nonce', ['api_provider', 'api_key', 'custom_api_url_value']);
@@ -2295,6 +2311,10 @@ add_action('wp_ajax_ai_translate_get_models', function () {
     if (empty($api_url) || empty($api_key)) {
         wp_send_json_error(['message' => __('API Provider, API Key or Custom API URL is missing or invalid.', 'ai-translate')]);
         return;
+    }
+
+    if ($provider_key === WP_AI_PROVIDER) {
+        send_wp_ai_models();
     }
 
     $endpoint = rtrim($api_url, '/') . '/models';
@@ -2365,33 +2385,14 @@ add_action('wp_ajax_ai_translate_get_models', function () {
 
     // Place preferred translation models first per provider.
     // Existing saved selections are kept by the UI; this only controls default-first ordering.
-    // The preferred models come from includes/default-models.json (best first); a dated variant
-    // such as claude-haiku-5-5-20260101 counts as the same model.
-    $preferred_model_patterns = [];
-    foreach (AI_Translate_Core::default_models_for($provider_key, (string) $api_url) as $preferred_id) {
-        $preferred_model_patterns[] = '/^' . preg_quote($preferred_id, '/') . '(?:-\d+)?$/i';
-    }
-    $preferred_model_found = null;
-    if ($is_anthropic) {
-        array_push($preferred_model_patterns, '/^claude-haiku/i', '/^claude-sonnet/i', '/^claude/i');
-    }
-    if ($preferred_model_patterns !== []) {
-        $preferred_index = false;
-        foreach ($preferred_model_patterns as $pattern) {
-            foreach ($models as $index => $model) {
-                if (preg_match($pattern, $model)) {
-                    $preferred_index = $index;
-                    break 2;
-                }
-            }
-        }
-        if ($preferred_index !== false) {
-            $preferred_model = $models[$preferred_index];
-            unset($models[$preferred_index]);
-            array_unshift($models, $preferred_model);
-            $models = array_values($models);
-            $preferred_model_found = $preferred_model;
-        }
+    // The preferred models come from includes/default-models.json (best first).
+    $preferred_model_found = find_preferred_model(
+        $models,
+        AI_Translate_Core::default_models_for($provider_key, (string) $api_url),
+        $is_anthropic ? ['/^claude-haiku/i', '/^claude-sonnet/i', '/^claude/i'] : []
+    );
+    if ($preferred_model_found !== null) {
+        $models = array_values(array_unique(array_merge([$preferred_model_found], $models)));
     }
     // Models measured as always thinking (thinking on, and no parameter lowered it): the UI warns about these.
     $always_thinking = [];

@@ -7,8 +7,18 @@ use AITranslate\Tests\Api\Stubs\FakeWp;
 
 class WP_Error
 {
-    public function __construct(private string $code = '', private string $message = '')
+    public function __construct(private string $code = '', private string $message = '', private $data = '')
     {
+    }
+
+    public function get_error_code(): string
+    {
+        return $this->code;
+    }
+
+    public function get_error_data()
+    {
+        return $this->data;
     }
 
     public function get_error_message(): string
@@ -74,14 +84,19 @@ function wp_remote_post($url, $args)
     return ['response' => ['code' => $answer[0]], 'body' => $answer[1], 'headers' => $answer[2] ?? []];
 }
 
+function wp_remote_get($url, $args)
+{
+    return ['response' => ['code' => 200], 'body' => json_encode(['data' => [['id' => 'gpt-4.1-mini']]])];
+}
+
 function wp_remote_retrieve_response_code($response)
 {
-    return $response['response']['code'] ?? '';
+    return is_wp_error($response) ? '' : $response['response']['code'] ?? '';
 }
 
 function wp_remote_retrieve_body($response)
 {
-    return $response['body'] ?? '';
+    return is_wp_error($response) ? '' : $response['body'] ?? '';
 }
 
 function wp_remote_retrieve_header($response, $name)
@@ -122,4 +137,34 @@ function apply_filters($hook, $value)
 function __($text, $domain = 'default')
 {
     return $text;
+}
+
+function esc_html($text): string
+{
+    return (string) $text;
+}
+
+function esc_html__($text, $domain = 'default'): string
+{
+    return $text;
+}
+
+function get_bloginfo($show = ''): string
+{
+    return ['name' => 'MyVox', 'description' => 'Laat je stem horen'][$show] ?? '';
+}
+
+function home_url($path = ''): string
+{
+    return 'https://example.test' . $path;
+}
+
+function get_posts($args = []): array
+{
+    return [];
+}
+
+function wp_strip_all_tags($text): string
+{
+    return trim(strip_tags((string) $text));
 }

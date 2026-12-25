@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.3.12\n"
+"Project-Id-Version: AI Translate 2.4.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-11-07T10:59:49+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Domain: ai-translate\n"
 
 #. Plugin Name of the plugin
-#: ai-translate.php includes/admin-page.php:1026 includes/admin-page.php:1027
+#: ai-translate.php includes/admin-page.php:950 includes/admin-page.php:951
 msgid "AI Translate"
 msgstr "AI Translate"
 
@@ -40,241 +40,221 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:228
+#: ai-translate.php:219
 msgid "Rate on WordPress.org"
 msgstr "قيم على WordPress.org"
 
-#: ai-translate.php:309
-msgid "Instellingen"
+#: ai-translate.php:305
+msgid "Settings"
 msgstr "الإعدادات"
 
-#: includes/admin-page.php:88 includes/admin-page.php:135
-#: includes/admin-page.php:248 includes/admin-page.php:682
-#: includes/admin-page.php:882 includes/admin-page.php:948
-msgid "Insufficient permissions to perform this action."
-msgstr "أذونات غير كافية لتنفيذ هذا الإجراء."
-
-#: includes/admin-page.php:95 includes/admin-page.php:142
-#: includes/admin-page.php:254 includes/admin-page.php:689
-#: includes/admin-page.php:889 includes/admin-page.php:955
-msgid "Security check failed (nonce). Refresh the page and try again."
-msgstr "فشل التحقق الأمني (nonce). حدّث الصفحة وحاول مرة أخرى."
-
-#: includes/admin-page.php:101 includes/admin-page.php:260
+#: includes/admin-page.php:93 includes/admin-page.php:242
 msgid "No language selected."
 msgstr "لم يتم اختيار لغة."
 
 #. translators: %1$s: string value, %2$s: number value
-#: includes/admin-page.php:113
+#: includes/admin-page.php:103
 msgid "Cache for language \"%1$s\" cleared. %2$d files removed."
 msgstr "تم مسح ذاكرة التخزين المؤقت للغة \"%1$s\". تمت إزالة %2$d ملفًا."
 
-#: includes/admin-page.php:118
+#: includes/admin-page.php:108
 msgid "Error clearing cache:"
 msgstr "خطأ في مسح ذاكرة التخزين المؤقت:"
 
-#: includes/admin-page.php:149 includes/admin-page.php:696
+#: includes/admin-page.php:127
 msgid "No post ID provided."
-msgstr "لم يتم توفير معرف المقالة."
+msgstr "لم يتم توفير معرّف المقالة."
 
-#: includes/admin-page.php:156 includes/admin-page.php:703
+#: includes/admin-page.php:132
 msgid "Invalid post ID."
-msgstr "معرّف المقال غير صالح."
+msgstr "معرّف المقالة غير صالح."
 
-#: includes/admin-page.php:165 includes/admin-page.php:712
+#: includes/admin-page.php:136
 msgid "Post not found."
 msgstr "المقالة غير موجودة."
 
 #. translators: %s: string value
-#: includes/admin-page.php:194
+#: includes/admin-page.php:182
 msgid "Invalid file path: %s"
 msgstr "مسار الملف غير صالح: %s"
 
 #. translators: %s: string value
-#: includes/admin-page.php:205
+#: includes/admin-page.php:193
 msgid "Invalid file type: %s"
 msgstr "نوع الملف غير صالح: %s"
 
 #. translators: %s: string value
-#: includes/admin-page.php:213
+#: includes/admin-page.php:201
 msgid "Could not delete file: %s"
 msgstr "تعذر حذف الملف: %s"
 
 #. translators: %d: number value
-#: includes/admin-page.php:224
+#: includes/admin-page.php:212
 msgid "Cache deleted for %d languages"
 msgstr "تم حذف الذاكرة المؤقتة لـ %d لغات"
 
 #. translators: %1$s: number of languages warmed, %2$s: number skipped because already cached
-#: includes/admin-page.php:226 includes/admin-page.php:851
-#: includes/admin-page.php:1162
+#: includes/admin-page.php:214 includes/admin-page.php:855
+#: includes/admin-page.php:1085
 msgid "Warnings:"
 msgstr "تحذيرات:"
 
-#: includes/admin-page.php:282
-msgid "Security check failed"
-msgstr "فشل فحص الأمان"
-
-#: includes/admin-page.php:288
-msgid "Insufficient permissions"
-msgstr "أذونات غير كافية"
-
-#: includes/admin-page.php:298
+#: includes/admin-page.php:271
 msgid "No cache file specified"
 msgstr "لم يتم تحديد ملف تخزين مؤقت"
 
-#: includes/admin-page.php:311
+#: includes/admin-page.php:284
 msgid "Invalid cache file path"
 msgstr "مسار ملف التخزين المؤقت غير صالح"
 
-#: includes/admin-page.php:316
+#: includes/admin-page.php:289
 msgid "Cache file not found"
 msgstr "ملف الذاكرة المؤقتة غير موجود"
 
-#: includes/admin-page.php:323 includes/admin-page.php:1156
+#: includes/admin-page.php:296 includes/admin-page.php:1079
 msgid "Failed to delete cache file"
 msgstr "تعذر حذف ملف الذاكرة المؤقتة"
 
-#: includes/admin-page.php:332
+#: includes/admin-page.php:305
 msgid "Cache file deleted successfully"
 msgstr "تم حذف ملف الذاكرة المؤقتة بنجاح"
 
-#: includes/admin-page.php:379 includes/admin-page.php:585
-#: includes/admin-page.php:753
+#: includes/admin-page.php:368 includes/admin-page.php:610
+#: includes/admin-page.php:754
 msgid "Could not generate post URL."
-msgstr "تعذر إنشاء رابط المنشور."
+msgstr "تعذر إنشاء رابط المقالة."
 
-#: includes/admin-page.php:500
+#: includes/admin-page.php:522
 msgid "Cache file not generated"
 msgstr "لم يتم إنشاء ملف التخزين المؤقت"
 
-#: includes/admin-page.php:509
+#: includes/admin-page.php:531
 msgid "lang directory missing"
 msgstr "مجلد اللغة مفقود"
 
-#: includes/admin-page.php:514
+#: includes/admin-page.php:536
 msgid "no write occurred"
-msgstr "لم يتم أي كتابة"
+msgstr "لم تحدث أي كتابة"
 
-#: includes/admin-page.php:517
+#: includes/admin-page.php:539
 msgid "not writable"
 msgstr "غير قابل للكتابة"
 
-#: includes/admin-page.php:520
+#: includes/admin-page.php:542
 msgid "check logs"
 msgstr "راجع السجلات"
 
-#: includes/admin-page.php:546
+#: includes/admin-page.php:571
 msgid "Error page (404/500)"
 msgstr "صفحة خطأ (404/500)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:558
+#: includes/admin-page.php:583
 msgid "HTTP %d (redirect)"
 msgstr "HTTP %d (إعادة توجيه)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:561 includes/admin-page.php:670
+#: includes/admin-page.php:586 includes/admin-page.php:695
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-#: includes/admin-page.php:656
+#: includes/admin-page.php:681
 msgid "Cache file not generated after successful request"
 msgstr "لم يُنشأ ملف الذاكرة المؤقتة بعد طلب ناجح"
 
-#: includes/admin-page.php:718
+#: includes/admin-page.php:719
 msgid "Only published posts can be cached."
-msgstr "يمكن تخزين المنشورات المنشورة فقط في الذاكرة المؤقتة."
+msgstr "يمكن تخزين المقالات المنشورة فقط في الذاكرة المؤقتة."
 
-#: includes/admin-page.php:726
+#: includes/admin-page.php:727
 msgid "This page is dynamic and is never cached."
 msgstr "هذه الصفحة ديناميكية ولا تُخزَّن مؤقتًا أبدًا."
 
-#: includes/admin-page.php:740
+#: includes/admin-page.php:741
 msgid "No languages configured."
 msgstr "لم يتم تكوين أي لغة."
 
-#: includes/admin-page.php:762
+#: includes/admin-page.php:763
 msgid "Invalid post URL."
-msgstr "رابط المنشور غير صالح."
+msgstr "رابط المقالة غير صالح."
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin-page.php:816 includes/admin-page.php:821
+#: includes/admin-page.php:820 includes/admin-page.php:825
 msgid "Error for %1$s: %2$s"
 msgstr "خطأ لـ %1$s: %2$s"
 
 #. translators: %d: number value
-#: includes/admin-page.php:846
+#: includes/admin-page.php:850
 msgid "Cache warmed for %d languages"
 msgstr "تم تسخين الذاكرة المؤقتة لـ %d لغات"
 
 #. translators: %d: number value
-#: includes/admin-page.php:848
+#: includes/admin-page.php:852
 msgid " (%d skipped)"
-msgstr " (%d تم تجاهله)"
+msgstr " (تم تخطي %d)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:853
+#: includes/admin-page.php:857
 msgid " and %d more"
 msgstr " و%d أكثر"
 
-#: includes/admin-page.php:933 includes/admin-page.php:1130
+#: includes/admin-page.php:911 includes/admin-page.php:1053
 msgid "Error generating context:"
 msgstr "خطأ في إنشاء السياق:"
 
-#: includes/admin-page.php:996 includes/admin-page.php:1135
+#: includes/admin-page.php:922 includes/admin-page.php:1058
 msgid "Error generating meta description:"
-msgstr "خطأ في إنشاء وصف الصفحة:"
+msgstr "خطأ في إنشاء وصف الميتا:"
 
-#: includes/admin-page.php:1092
+#: includes/admin-page.php:1015
 msgid "Saving language settings..."
 msgstr "جارٍ حفظ إعدادات اللغة..."
 
-#: includes/admin-page.php:1093
+#: includes/admin-page.php:1016
 msgid "Languages saved"
 msgstr "تم حفظ اللغات"
 
-#: includes/admin-page.php:1094
+#: includes/admin-page.php:1017
 msgid "Failed to save language settings"
 msgstr "فشل حفظ إعدادات اللغة"
 
-#: includes/admin-page.php:1097
+#: includes/admin-page.php:1020
 msgid "Enter API Key first..."
 msgstr "أدخل مفتاح API أولاً..."
 
-#: includes/admin-page.php:1098
+#: includes/admin-page.php:1021
 msgid "Enter API Key first to load models."
 msgstr "أدخل مفتاح API أولاً لتحميل النماذج."
 
-#: includes/admin-page.php:1099
+#: includes/admin-page.php:1022
 msgid "Loading models..."
 msgstr "جاري تحميل النماذج..."
 
-#: includes/admin-page.php:1100
+#: includes/admin-page.php:1023
 msgid "Models loaded successfully."
 msgstr "تم تحميل النماذج بنجاح."
 
-#: includes/admin-page.php:1101
+#: includes/admin-page.php:1024
 msgid "No models found"
 msgstr "لم يتم العثور على نماذج"
 
-#: includes/admin-page.php:1102 includes/admin-page.php:2584
+#: includes/admin-page.php:1025 includes/admin-page.php:2363
 msgid "Invalid key"
 msgstr "مفتاح غير صالح"
 
-#: includes/admin-page.php:1103
+#: includes/admin-page.php:1026
 msgid "Error loading models"
 msgstr "خطأ في تحميل النماذج"
 
-#: includes/admin-page.php:1104
+#: includes/admin-page.php:1027
 msgid "Select API Provider first..."
-msgstr "اختر موفر API أولاً..."
+msgstr "اختر مزود API أولاً..."
 
-#: includes/admin-page.php:1105
+#: includes/admin-page.php:1028
 msgid "Select a model..."
 msgstr "اختر نموذجًا..."
 
-#: includes/admin-page.php:1106
+#: includes/admin-page.php:1029
 msgid ""
 "This model always thinks and that cannot be switched off. Thinking models "
 "have little benefit for translation and are usually slower and more "
@@ -284,133 +264,133 @@ msgstr ""
 "الترجمة وعادةً ما تكون أبطأ وأغلى."
 
 #. translators: 1: input price, 2: output price, both in dollars per million tokens
-#: includes/admin-page.php:1108
+#: includes/admin-page.php:1031
 msgid "Price: $%1$s input / $%2$s output per million tokens."
 msgstr "السعر: $%1$s للإدخال / $%2$s للإخراج لكل مليون رمز."
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1109 includes/admin-page.php:1166
-#: includes/admin-page.php:1899 includes/admin-page.php:2011
+#: includes/admin-page.php:1032 includes/admin-page.php:1089
+#: includes/admin-page.php:1691 includes/admin-page.php:1803
 msgid "Unknown error"
 msgstr "خطأ غير معروف"
 
-#: includes/admin-page.php:1110
+#: includes/admin-page.php:1033
 msgid "Save your settings first before opening the menu editor."
 msgstr "احفظ إعداداتك أولاً قبل فتح محرر القائمة."
 
-#: includes/admin-page.php:1111
+#: includes/admin-page.php:1034
 msgid "Request Key"
-msgstr "مفتاح الطلب"
+msgstr "طلب مفتاح"
 
-#: includes/admin-page.php:1112
+#: includes/admin-page.php:1035
 msgid "Validating API settings..."
 msgstr "جارٍ التحقق من إعدادات API..."
 
-#: includes/admin-page.php:1113
+#: includes/admin-page.php:1036
 msgid "Connection and model OK. API settings saved."
-msgstr "الاتصال والنموذج سليمات. تم حفظ إعدادات API."
+msgstr "الاتصال والنموذج يعملان. تم حفظ إعدادات API."
 
-#: includes/admin-page.php:1114
+#: includes/admin-page.php:1037
 msgid "Validation failed"
 msgstr "فشل التحقق"
 
-#: includes/admin-page.php:1115
+#: includes/admin-page.php:1038
 msgid "Validation AJAX Error"
 msgstr "خطأ AJAX في التحقق"
 
-#: includes/admin-page.php:1116
+#: includes/admin-page.php:1039
 msgid "Validate API settings"
 msgstr "التحقق من إعدادات API"
 
-#: includes/admin-page.php:1117 includes/admin-page.php:1272
+#: includes/admin-page.php:1040 includes/admin-page.php:1199
 msgid "Select..."
 msgstr "اختر..."
 
-#: includes/admin-page.php:1118
+#: includes/admin-page.php:1041
 msgid "Enter model name manually"
 msgstr "أدخل اسم النموذج يدويًا"
 
-#: includes/admin-page.php:1119 includes/admin-page.php:2190
+#: includes/admin-page.php:1042 includes/admin-page.php:1953
 msgid "No cache files"
 msgstr "لا توجد ملفات تخزين مؤقت"
 
-#: includes/admin-page.php:1120
+#: includes/admin-page.php:1043
 msgid "Security token not found. Refresh the page and try again."
 msgstr "لم يتم العثور على رمز الأمان. حدّث الصفحة وحاول مرة أخرى."
 
-#: includes/admin-page.php:1121
+#: includes/admin-page.php:1044
 msgid "Processing..."
 msgstr "جارٍ المعالجة..."
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1122
+#: includes/admin-page.php:1045
 msgid "An error occurred while clearing the cache: %s"
 msgstr "حدث خطأ أثناء مسح الذاكرة المؤقتة: %s"
 
 #. translators: %s: number of cache files
-#: includes/admin-page.php:1123
+#: includes/admin-page.php:1046
 msgid "%s files in cache"
 msgstr "%s ملفات في الذاكرة المؤقتة"
 
 #. translators: %s: number of cache files
-#: includes/admin-page.php:1124
+#: includes/admin-page.php:1047
 msgid "Note: Enter API Key to use translation functionality."
 msgstr "ملاحظة: أدخل مفتاح API لاستخدام وظيفة الترجمة."
 
-#: includes/admin-page.php:1125
+#: includes/admin-page.php:1048
 msgid "Please configure API key first"
 msgstr "يُرجى ضبط مفتاح API أولًا"
 
-#: includes/admin-page.php:1126
+#: includes/admin-page.php:1049
 msgid ""
 "The context field already has content. Do you want to replace it with a "
 "generated suggestion?"
 msgstr "حقل السياق يحتوي بالفعل على محتوى. هل تريد استبداله باقتراح مُولَّد؟"
 
-#: includes/admin-page.php:1127
+#: includes/admin-page.php:1050
 msgid "Generating context from homepage..."
 msgstr "جارٍ إنشاء السياق من الصفحة الرئيسية..."
 
-#: includes/admin-page.php:1128
+#: includes/admin-page.php:1051
 msgid "Context generated successfully!"
 msgstr "تم إنشاء السياق بنجاح!"
 
-#: includes/admin-page.php:1129
+#: includes/admin-page.php:1052
 msgid "Failed to generate context"
 msgstr "فشل إنشاء السياق"
 
-#: includes/admin-page.php:1131
+#: includes/admin-page.php:1054
 msgid ""
 "The meta description field already has content. Do you want to replace it "
 "with a generated suggestion?"
 msgstr "حقل وصف الميتا يحتوي بالفعل على محتوى. هل تريد استبداله باقتراح مُولَّد؟"
 
-#: includes/admin-page.php:1132
+#: includes/admin-page.php:1055
 msgid "Generating meta description from homepage..."
 msgstr "جارٍ إنشاء وصف الميتا من الصفحة الرئيسية..."
 
-#: includes/admin-page.php:1133
+#: includes/admin-page.php:1056
 msgid "Meta description generated successfully!"
 msgstr "تم إنشاء وصف الميتا بنجاح!"
 
-#: includes/admin-page.php:1134
+#: includes/admin-page.php:1057
 msgid "Failed to generate meta description"
 msgstr "فشل إنشاء وصف الميتا"
 
 #. translators: %s: HTTP status code
-#: includes/admin-page.php:1136
+#: includes/admin-page.php:1059
 msgid "Server response was not ok: %s"
 msgstr "استجابة الخادم لم تكن سليمة: %s"
 
-#: includes/admin-page.php:1146
+#: includes/admin-page.php:1069
 msgid "Loading cached URLs..."
 msgstr "جاري تحميل عناوين URL المخزنة مؤقتاً..."
 
-#: includes/admin-page.php:1147
+#: includes/admin-page.php:1070
 msgid "Could not load cached URLs. Please try again."
 msgstr "تعذر تحميل عناوين URL المخزنة مؤقتاً. يرجى المحاولة مرة أخرى."
 
-#: includes/admin-page.php:1148
+#: includes/admin-page.php:1071
 msgid ""
 "Request timed out. The site may have many cache files. Please try again or "
 "use the rescan function."
@@ -418,91 +398,91 @@ msgstr ""
 "انتهت مهلة الطلب. قد يحتوي الموقع على ملفات تخزين مؤقت كثيرة. يرجى المحاولة "
 "مرة أخرى أو استخدام وظيفة إعادة المسح."
 
-#: includes/admin-page.php:1149
+#: includes/admin-page.php:1072
 msgid "No cached pages for this language."
 msgstr "لا توجد صفحات مخزّنة مؤقتًا لهذه اللغة."
 
-#: includes/admin-page.php:1150
+#: includes/admin-page.php:1073
 msgid "Show cached URLs"
 msgstr "إظهار عناوين URL المخزّنة مؤقتًا"
 
-#: includes/admin-page.php:1151
+#: includes/admin-page.php:1074
 msgid "Hide cached URLs"
 msgstr "إخفاء عناوين URL المخزّنة مؤقتًا"
 
 #. translators: %1$s: number of shown entries, %2$s: total number of entries
-#: includes/admin-page.php:1152
+#: includes/admin-page.php:1075
 msgid "Showing first %1$s of %2$s entries"
-msgstr "عرض أول %1$s من %2$s إدخالات"
+msgstr "عرض أول %1$s من أصل %2$s من الإدخالات"
 
 #. translators: %1$s: number of shown entries, %2$s: total number of entries
-#: includes/admin-page.php:1153
+#: includes/admin-page.php:1076
 msgid "Delete file"
 msgstr "حذف الملف"
 
-#: includes/admin-page.php:1154
+#: includes/admin-page.php:1077
 msgid "Deleting..."
 msgstr "جاري الحذف..."
 
-#: includes/admin-page.php:1155
+#: includes/admin-page.php:1078
 msgid "Are you sure you want to delete this cache file?"
 msgstr "هل أنت متأكد أنك تريد حذف ملف الذاكرة المؤقتة هذا؟"
 
-#: includes/admin-page.php:1157
+#: includes/admin-page.php:1080
 msgid "Are you sure you want to delete the cache for this page?"
 msgstr "هل أنت متأكد أنك تريد حذف الذاكرة المؤقتة لهذه الصفحة؟"
 
-#: includes/admin-page.php:1158
+#: includes/admin-page.php:1081
 msgid "Error: AJAX URL not found. Please refresh the page and try again."
 msgstr "خطأ: لم يتم العثور على عنوان AJAX. حدّث الصفحة وحاول مرة أخرى."
 
-#: includes/admin-page.php:1159
+#: includes/admin-page.php:1082
 msgid "Warming..."
 msgstr "جارٍ التسخين..."
 
 #. translators: %1$s: languages processed so far, %2$s: total languages
-#: includes/admin-page.php:1160
+#: includes/admin-page.php:1083
 msgid "Warming... %1$s / %2$s"
 msgstr "جارٍ التسخين... %1$s / %2$s"
 
 #. translators: %1$s: number of languages warmed, %2$s: number skipped because already cached
-#: includes/admin-page.php:1161
+#: includes/admin-page.php:1084
 msgid "Cache warmed for %1$s languages (%2$s skipped)"
 msgstr "تم تسخين الذاكرة المؤقتة لـ %1$s لغات (تم تخطي %2$s)"
 
 #. translators: %1$s: cached language count, %2$s: total languages
-#: includes/admin-page.php:1163 includes/admin-page.php:2366
+#: includes/admin-page.php:1086 includes/admin-page.php:2129
 msgid "%1$s of %2$s"
 msgstr "%1$s من %2$s"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1164
+#: includes/admin-page.php:1087
 msgid "Error: %s"
 msgstr "خطأ: %s"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1165
+#: includes/admin-page.php:1088
 msgid "AJAX error: %s"
 msgstr "خطأ AJAX: %s"
 
-#: includes/admin-page.php:1179
+#: includes/admin-page.php:1102
 msgid "API Settings"
 msgstr "إعدادات API"
 
-#: includes/admin-page.php:1185
+#: includes/admin-page.php:1108
 msgid "API Provider"
 msgstr "مزود API"
 
-#: includes/admin-page.php:1192
+#: includes/admin-page.php:1115
 msgid "— Select provider —"
 msgstr "— اختر المزود —"
 
-#: includes/admin-page.php:1198 includes/admin-page.php:1541
-#: includes/admin-page.php:1886
+#: includes/admin-page.php:1121 includes/admin-page.php:1384
+#: includes/admin-page.php:1678
 msgid "Note:"
 msgstr "ملاحظة:"
 
-#: includes/admin-page.php:1198
+#: includes/admin-page.php:1121
 msgid ""
 "Reasoning/thinking is turned off when the provider allows it (otherwise the "
 "lowest supported effort is used) to keep translations fast and cheap."
@@ -510,7 +490,7 @@ msgstr ""
 "يُوقَف الاستدلال/thinking عندما يسمح المزوّد بذلك (وإلا يُستخدم أدنى جهد مدعوم) "
 "لإبقاء الترجمات سريعة ورخيصة."
 
-#: includes/admin-page.php:1214
+#: includes/admin-page.php:1139
 msgid ""
 "Enter the base URL of your API provider, or pick a known one with the arrow. "
 "The plugin appends /chat/completions automatically."
@@ -518,106 +498,112 @@ msgstr ""
 "أدخل عنوان URL الأساسي لمزوّد API الخاص بك أو اختر عنوانًا معروفًا بالسهم. تضيف "
 "الإضافة /chat/completions تلقائيًا."
 
-#: includes/admin-page.php:1240
+#: includes/admin-page.php:1166
 msgid "API Key"
 msgstr "مفتاح API"
 
-#: includes/admin-page.php:1259
+#: includes/admin-page.php:1185
 msgid "Translation Model"
 msgstr "نموذج الترجمة"
 
-#: includes/admin-page.php:1268
+#: includes/admin-page.php:1195
 msgid "— Select model —"
 msgstr "— اختر النموذج —"
 
-#: includes/admin-page.php:1275
+#: includes/admin-page.php:1205
 msgid "E.g.: deepseek-chat, gpt-4o, ..."
 msgstr "مثال: deepseek-chat، gpt-4o، ..."
 
-#: includes/admin-page.php:1295
+#: includes/admin-page.php:1217
+msgid "Zero Data Retention"
+msgstr "Zero Data Retention (عدم الاحتفاظ بالبيانات)"
+
+#: includes/admin-page.php:1222
+msgid "Only use OpenRouter providers that do not store prompts or translations"
+msgstr "استخدام مزوّدي OpenRouter الذين لا يخزّنون المطالبات أو الترجمات فقط"
+
+#: includes/admin-page.php:1225
+msgid ""
+"Applies to OpenRouter only, and is sent with every request of this plugin. "
+"Not every model has such a provider: when you switch this on, the chosen "
+"model is tested first. A model without one cannot be used while this is on."
+msgstr ""
+"ينطبق على OpenRouter فقط ويُرسَل مع كل طلب من هذه الإضافة. ليس لكل نموذج مزوّد "
+"من هذا النوع: عند تفعيل هذا الخيار يُختبَر النموذج المختار أولًا. لا يمكن "
+"استخدام نموذج ليس له مزوّد كهذا ما دام الخيار مفعّلًا."
+
+#: includes/admin-page.php:1241
 msgid "Language Settings"
 msgstr "إعدادات اللغة"
 
-#: includes/admin-page.php:1297
+#: includes/admin-page.php:1243
 msgid ""
 "Select the default language for your site and which languages should be "
 "available in the language switcher. Detectable languages will be used if a "
 "visitor's browser preference matches, but won't show in the switcher."
 msgstr ""
-"اختر اللغة الافتراضية لموقعك وأي اللغات يجب أن تكون متاحة في محول اللغة. "
-"سيتم استخدام اللغات القابلة للكشف إذا تطابقت تفضيلات متصفح الزائر، لكنها لن "
-"تظهر في المحول."
+"اختر اللغة الافتراضية لموقعك واللغات التي يجب أن تكون متاحة في مبدّل اللغة. "
+"سيتم استخدام اللغات القابلة للكشف إذا تطابقت مع تفضيلات متصفح الزائر، لكنها "
+"لن تظهر في المبدّل."
 
-#: includes/admin-page.php:1304
+#: includes/admin-page.php:1250
 msgid "Default Language"
 msgstr "اللغة الافتراضية"
 
-#: includes/admin-page.php:1311
+#: includes/admin-page.php:1257
 msgid "— Select default language —"
 msgstr "— اختر اللغة الافتراضية —"
 
-#: includes/admin-page.php:1314
+#: includes/admin-page.php:1260
 msgid "Current"
 msgstr "الحالي"
 
-#: includes/admin-page.php:1326
+#: includes/admin-page.php:1272
 msgid "Enabled Languages (in Switcher)"
-msgstr "اللغات المفعّلة (في المحول)"
+msgstr "اللغات المفعّلة (في المبدّل)"
 
-#: includes/admin-page.php:1349 includes/admin-page.php:1413
-msgid "Instant save"
-msgstr "حفظ فوري"
-
-#: includes/admin-page.php:1351 includes/admin-page.php:1415
-msgid "Enable all"
-msgstr "تفعيل الكل"
-
-#: includes/admin-page.php:1352 includes/admin-page.php:1416
-msgid "Disable all"
-msgstr "تعطيل الكل"
-
-#: includes/admin-page.php:1375
+#: includes/admin-page.php:1274
 msgid "Languages selected here will appear in the language switcher."
-msgstr "اللغات المحددة هنا ستظهر في محول اللغة."
+msgstr "اللغات المحددة هنا ستظهر في مبدّل اللغة."
 
-#: includes/admin-page.php:1383
+#: includes/admin-page.php:1281
 msgid "Detectable Languages (Auto-Translate)"
 msgstr "اللغات القابلة للكشف (ترجمة تلقائية)"
 
-#: includes/admin-page.php:1439
+#: includes/admin-page.php:1283
 msgid ""
 "If a visitor's browser language matches one of these, the site will be "
 "automatically translated (if enabled), but these languages won't show in the "
 "switcher."
 msgstr ""
-"إذا تطابقت لغة متصفح الزائر مع إحدى هذه اللغات، سيتم ترجمة الموقع تلقائيًا "
-"(إذا تم التفعيل)، لكن هذه اللغات لن تظهر في المحول."
+"إذا تطابقت لغة متصفح الزائر مع إحدى هذه اللغات، ستتم ترجمة الموقع تلقائيًا "
+"(إذا تم التفعيل)، لكن هذه اللغات لن تظهر في المبدّل."
 
-#: includes/admin-page.php:1448
+#: includes/admin-page.php:1291
 msgid "Language Switcher Position"
-msgstr "موضع محول اللغة"
+msgstr "موضع مبدّل اللغة"
 
-#: includes/admin-page.php:1453
+#: includes/admin-page.php:1296
 msgid "Bottom Left Corner"
 msgstr "الزاوية السفلية اليسرى"
 
-#: includes/admin-page.php:1454
+#: includes/admin-page.php:1297
 msgid "Bottom Right Corner"
 msgstr "الزاوية السفلية اليمنى"
 
-#: includes/admin-page.php:1455
+#: includes/admin-page.php:1298
 msgid "Top Left Corner"
 msgstr "الزاوية العلوية اليسرى"
 
-#: includes/admin-page.php:1456
+#: includes/admin-page.php:1299
 msgid "Top Right Corner"
 msgstr "الزاوية العلوية اليمنى"
 
-#: includes/admin-page.php:1457
+#: includes/admin-page.php:1300
 msgid "Hidden - Add manually via Appearance > Menus"
-msgstr "مخفي - إضافة يدوياً عبر المظهر > القوائم"
+msgstr "مخفي - إضافة يدويًا عبر المظهر > القوائم"
 
-#: includes/admin-page.php:1467
+#: includes/admin-page.php:1310
 msgid ""
 "Choose where the language switcher appears on your website. A corner "
 "position shows a floating switcher; the \"Hidden\" option disables the "
@@ -628,40 +614,42 @@ msgstr ""
 "\"مخفي\" يعطّل المبدّل العائم حتى تضيف مبدّل لغة إلى قائمة التنقل بدلًا منه. "
 "طريقة واحدة فقط تكون نشطة في كل مرة."
 
-#: includes/admin-page.php:1468
+#: includes/admin-page.php:1311
 msgid "Open Menu Editor"
 msgstr "فتح محرر القائمة"
 
-#: includes/admin-page.php:1468
+#: includes/admin-page.php:1311
 msgid "Add language switcher to your navigation menus"
-msgstr "إضافة مبدل اللغة إلى قوائم التنقل الخاصة بك"
+msgstr "إضافة مبدّل لغة إلى قوائم التنقل الخاصة بك"
 
-#: includes/admin-page.php:1483
+#: includes/admin-page.php:1326
 msgid "Cache Settings"
 msgstr "إعدادات التخزين المؤقت"
 
-#: includes/admin-page.php:1489
+#: includes/admin-page.php:1332
 msgid "Cache Duration (days)"
 msgstr "مدة التخزين المؤقت (أيام)"
 
-#: includes/admin-page.php:1510
+#: includes/admin-page.php:1353
 msgid "days"
 msgstr "أيام"
 
-#: includes/admin-page.php:1511
+#: includes/admin-page.php:1354
 msgid "minimum 14 days"
 msgstr "الحد الأدنى 14 يومًا"
 
-#: includes/admin-page.php:1518
+#: includes/admin-page.php:1361
 msgid "Keep URL Slugs in English"
-msgstr "الإبقاء على شرائح URL بالإنجليزية"
+msgstr "الإبقاء على الأسماء اللطيفة (slugs) في الروابط بالإنجليزية"
 
-#: includes/admin-page.php:1523
+#: includes/admin-page.php:1366
 msgid ""
 "Keep URL slugs in English instead of translating them to target languages"
-msgstr "الإبقاء على شرائح URL بالإنجليزية بدل ترجمتها إلى اللغات الهدف"
+msgstr ""
+"الإبقاء على الأسماء اللطيفة (slugs) في الروابط بالإنجليزية بدل ترجمتها إلى "
+"اللغات الهدف"
 
-#: includes/admin-page.php:1524
+#: includes/admin-page.php:1367
 msgid ""
 "When enabled, URLs will remain consistent across languages (e.g., /zh/cv-"
 "tips/ instead of /zh/简历技巧/)."
@@ -669,27 +657,27 @@ msgstr ""
 "عند التمكين، ستظل عناوين URL متسقة عبر اللغات (مثال: /zh/cv-tips/ بدلاً من /"
 "zh/简历技巧/)."
 
-#: includes/admin-page.php:1531
+#: includes/admin-page.php:1374
 msgid "Auto-Clear Pages on Menu Update"
 msgstr "مسح الصفحات تلقائيًا عند تحديث القائمة"
 
-#: includes/admin-page.php:1538
+#: includes/admin-page.php:1381
 msgid "Automatically clear all page caches when menu items are updated"
 msgstr "مسح جميع ذاكرة التخزين المؤقت للصفحات تلقائيًا عند تحديث عناصر القائمة"
 
-#: includes/admin-page.php:1542
+#: includes/admin-page.php:1385
 msgid ""
 "Menu translation caches (transients) are ALWAYS cleared when you update "
 "menus, regardless of this setting."
 msgstr ""
-"يتم مسح ذاكرة التخزين المؤقت لترجمة القائمة (المؤقتة) دائمًا عند تحديث "
+"يتم دائمًا مسح ذاكرة التخزين المؤقت لترجمات القوائم (transients) عند تحديث "
 "القوائم، بغض النظر عن هذا الإعداد."
 
-#: includes/admin-page.php:1544
+#: includes/admin-page.php:1387
 msgid "When enabled:"
 msgstr "عند التفعيل:"
 
-#: includes/admin-page.php:1545
+#: includes/admin-page.php:1388
 msgid ""
 "All translated page HTML caches will also be cleared. Menu changes are "
 "visible immediately, but requires re-translating pages on next visit "
@@ -699,11 +687,11 @@ msgstr ""
 "القائمة مرئية فورًا، لكنها تتطلب إعادة ترجمة الصفحات في الزيارة التالية "
 "(مكلفة للمواقع الكبيرة مع العديد من اللغات)."
 
-#: includes/admin-page.php:1547
+#: includes/admin-page.php:1390
 msgid "When disabled:"
 msgstr "عند التعطيل:"
 
-#: includes/admin-page.php:1548
+#: includes/admin-page.php:1391
 msgid ""
 "Only menu caches are cleared. Page HTML caches remain. Menu changes in "
 "already-cached pages will only be visible after cache expires or manual "
@@ -714,15 +702,15 @@ msgstr ""
 "بعد انتهاء صلاحية التخزين المؤقت أو المسح اليدوي عبر علامة تبويب التخزين "
 "المؤقت."
 
-#: includes/admin-page.php:1556
+#: includes/admin-page.php:1399
 msgid "Multi-Domain Caching"
 msgstr "التخزين المؤقت متعدد النطاقات"
 
-#: includes/admin-page.php:1563
+#: includes/admin-page.php:1406
 msgid "Enable separate cache per domain"
 msgstr "تفعيل تخزين مؤقت منفصل لكل نطاق"
 
-#: includes/admin-page.php:1566
+#: includes/admin-page.php:1409
 msgid ""
 "When enabled, each domain will have its own cache directory named after the "
 "site name. This prevents cache conflicts when multiple domains share the "
@@ -731,11 +719,11 @@ msgstr ""
 "عند التفعيل، سيكون لكل نطاق مجلد تخزين مؤقت خاص به باسم الموقع. هذا يمنع "
 "تعارضات التخزين المؤقت عندما تشارك عدة نطاقات نفس تثبيت WordPress."
 
-#: includes/admin-page.php:1574 includes/admin-page.php:1581
+#: includes/admin-page.php:1417 includes/admin-page.php:1424
 msgid "Stop translations (except cache invalidation)"
 msgstr "إيقاف الترجمات (باستثناء إبطال التخزين المؤقت)"
 
-#: includes/admin-page.php:1584
+#: includes/admin-page.php:1427
 msgid ""
 "When enabled, new translations via API will be blocked. Translations will "
 "only occur when cached pages expire and need to be refreshed."
@@ -743,16 +731,16 @@ msgstr ""
 "عند التفعيل، سيتم حظر الترجمات الجديدة عبر API. ستحدث الترجمات فقط عندما "
 "تنتهي صلاحية الصفحات المخزنة مؤقتًا وتحتاج إلى التحديث."
 
-#: includes/admin-page.php:1592
+#: includes/admin-page.php:1435
 msgid "Translate new pages in the background"
 msgstr "ترجمة الصفحات الجديدة في الخلفية"
 
-#: includes/admin-page.php:1599
+#: includes/admin-page.php:1442
 msgid ""
 "Translate a page in all languages right after it is published or updated"
 msgstr "ترجمة الصفحة إلى جميع اللغات فور نشرها أو تحديثها"
 
-#: includes/admin-page.php:1602
+#: includes/admin-page.php:1445
 msgid ""
 "Visitors then get the translated page straight away instead of waiting for "
 "the first translation. This uses your translation service for every enabled "
@@ -761,19 +749,19 @@ msgstr ""
 "يحصل الزوار على الصفحة المترجمة فورًا بدلًا من انتظار الترجمة الأولى. يستخدم "
 "هذا خدمة الترجمة لديك لكل لغة مفعّلة بعد كل حفظ."
 
-#: includes/admin-page.php:1618
+#: includes/admin-page.php:1461
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/admin-page.php:1624
+#: includes/admin-page.php:1467
 msgid "Product Names"
 msgstr "أسماء المنتجات"
 
-#: includes/admin-page.php:1630
+#: includes/admin-page.php:1473
 msgid "Do not translate product names"
 msgstr "عدم ترجمة أسماء المنتجات"
 
-#: includes/admin-page.php:1633
+#: includes/admin-page.php:1476
 msgid ""
 "When enabled, product names stay in the original language on product pages, "
 "listings and cart tables — useful for brand names and SKUs. Clear the page "
@@ -783,57 +771,59 @@ msgstr ""
 "وجداول السلة — مفيد لأسماء العلامات التجارية وSKU. امسح ذاكرة الصفحات "
 "المؤقتة بعد تغيير هذا الإعداد."
 
-#: includes/admin-page.php:1649
+#: includes/admin-page.php:1492
 msgid "Advanced Settings"
 msgstr "الإعدادات المتقدمة"
 
-#: includes/admin-page.php:1657
+#: includes/admin-page.php:1500
 msgid "Names that are not translated"
 msgstr "أسماء لا تُترجم"
 
-#: includes/admin-page.php:1663
-msgid "One name per line, for example a brand or product name. It stays the same in every language and is written as you enter it here; upper and lower case in your texts do not matter. Clear the page cache after changing this list."
-msgstr "اسم واحد في كل سطر، مثل اسم علامة تجارية أو منتج. يبقى الاسم كما هو في كل اللغات ويُكتب كما تُدخله هنا؛ ولا يهم اختلاف الأحرف الكبيرة والصغيرة في نصوصك. امسح ذاكرة الصفحات المؤقتة بعد تغيير هذه القائمة."
-
-#: includes/admin-page.php:1675
-msgid "Homepage Meta Description"
-msgstr "وصف الصفحة الرئيسية"
-
-#: includes/admin-page.php:1704 includes/admin-page.php:1755
-msgid "Active domain:"
-msgstr "النطاق النشط:"
-
-#: includes/admin-page.php:1711
+#: includes/admin-page.php:1506
 msgid ""
-"Enter the specific meta description for the homepage for the current domain "
-"(in the default language). This will override the site tagline or generated "
-"excerpt on the homepage."
+"One name per line, for example a brand or product name. It stays the same in "
+"every language and is written as you enter it here; upper and lower case in "
+"your texts do not matter. Clear the page cache after changing this list."
 msgstr ""
-"أدخل وصف الصفحة المحدد للصفحة الرئيسية للنطاق الحالي (باللغة الافتراضية). "
-"سيؤدي هذا إلى تجاوز شعار الموقع أو المقتطف المولد على الصفحة الرئيسية."
+"اسم واحد في كل سطر، مثل اسم علامة تجارية أو منتج. يبقى الاسم كما هو في كل "
+"اللغات ويُكتب كما تُدخله هنا؛ ولا يهم اختلاف الأحرف الكبيرة والصغيرة في نصوصك. "
+"امسح ذاكرة الصفحات المؤقتة بعد تغيير هذه القائمة."
 
-#: includes/admin-page.php:1713
+#: includes/admin-page.php:1516
+msgid "Homepage Meta Description"
+msgstr "وصف الميتا للصفحة الرئيسية"
+
+#: includes/admin-page.php:1522
 msgid ""
 "Enter the specific meta description for the homepage (in the default "
 "language). This will override the site tagline or generated excerpt on the "
 "homepage."
 msgstr ""
-"أدخل وصف الصفحة المحدد للصفحة الرئيسية (باللغة الافتراضية). سيؤدي هذا إلى "
-"تجاوز شعار الموقع أو المقتطف المولد على الصفحة الرئيسية."
+"أدخل وصف الميتا المخصص للصفحة الرئيسية (باللغة الافتراضية). سيحل هذا محل "
+"شعار الموقع أو المقتطف المُنشأ على الصفحة الرئيسية."
 
-#: includes/admin-page.php:1715
+#: includes/admin-page.php:1523
+msgid ""
+"Enter the specific meta description for the homepage for the current domain "
+"(in the default language). This will override the site tagline or generated "
+"excerpt on the homepage."
+msgstr ""
+"أدخل وصف الميتا المخصص للصفحة الرئيسية للنطاق الحالي (باللغة الافتراضية). "
+"سيحل هذا محل شعار الموقع أو المقتطف المُنشأ على الصفحة الرئيسية."
+
+#: includes/admin-page.php:1525
 msgid "Generate Meta Description"
-msgstr "إنشاء وصف الصفحة"
+msgstr "إنشاء وصف الميتا"
 
-#: includes/admin-page.php:1726
+#: includes/admin-page.php:1535
 msgid "Website Context"
 msgstr "سياق الموقع الإلكتروني"
 
-#: includes/admin-page.php:1760
+#: includes/admin-page.php:1540
 msgid "Describe your website, business, or organization. For example:"
-msgstr "اوصف موقعك الإلكتروني أو عملك أو مؤسستك. على سبيل المثال:"
+msgstr "صف موقعك الإلكتروني أو عملك أو مؤسستك. على سبيل المثال:"
 
-#: includes/admin-page.php:1761
+#: includes/admin-page.php:1541
 msgid ""
 "We are a healthcare technology company specializing in patient management "
 "systems. Our services include electronic health records, appointment "
@@ -844,11 +834,11 @@ msgstr ""
 "الصحية الإلكترونية وجدولة المواعيد وحلول التطبيب عن بُعد. نخدم المستشفيات "
 "والعيادات ومقدمي الرعاية الصحية في جميع أنحاء أوروبا."
 
-#: includes/admin-page.php:1762
+#: includes/admin-page.php:1542
 msgid "Or:"
 msgstr "أو:"
 
-#: includes/admin-page.php:1763
+#: includes/admin-page.php:1543
 msgid ""
 "This is a personal blog about sustainable gardening and organic farming "
 "techniques. I share tips, tutorials, and experiences from my own garden."
@@ -856,15 +846,7 @@ msgstr ""
 "هذه مدونة شخصية عن البستنة المستدامة وتقنيات الزراعة العضوية. أشارك نصائح "
 "ودروسًا وتجارب من حديقتي الخاصة."
 
-#: includes/admin-page.php:1766
-msgid ""
-"Provide context about your website or business for the current domain to "
-"help the AI generate more accurate and contextually appropriate translations."
-msgstr ""
-"قدم سياقًا حول موقعك الإلكتروني أو عملك للنطاق الحالي لمساعدة الذكاء "
-"الاصطناعي على إنشاء ترجمات أكثر دقة ومناسبة للسياق."
-
-#: includes/admin-page.php:1768
+#: includes/admin-page.php:1544
 msgid ""
 "Provide context about your website or business to help the AI generate more "
 "accurate and contextually appropriate translations. "
@@ -872,224 +854,249 @@ msgstr ""
 "قدم سياقًا حول موقعك الإلكتروني أو عملك لمساعدة الذكاء الاصطناعي على إنشاء "
 "ترجمات أكثر دقة ومناسبة للسياق. "
 
-#: includes/admin-page.php:1770
+#: includes/admin-page.php:1545
+msgid ""
+"Provide context about your website or business for the current domain to "
+"help the AI generate more accurate and contextually appropriate translations."
+msgstr ""
+"قدم سياقًا حول موقعك الإلكتروني أو عملك للنطاق الحالي لمساعدة الذكاء "
+"الاصطناعي على إنشاء ترجمات أكثر دقة ومناسبة للسياق."
+
+#: includes/admin-page.php:1547
 msgid "Generate Context from Homepage"
 msgstr "إنشاء السياق من الصفحة الرئيسية"
 
+#: includes/admin-page.php:1572
+msgid "Instant save"
+msgstr "حفظ فوري"
+
+#: includes/admin-page.php:1574
+msgid "Enable all"
+msgstr "تفعيل الكل"
+
+#: includes/admin-page.php:1575
+msgid "Disable all"
+msgstr "تعطيل الكل"
+
+#: includes/admin-page.php:1612
+msgid "Active domain:"
+msgstr "النطاق النشط:"
+
 #. translators: %s: string value
-#: includes/admin-page.php:1879
+#: includes/admin-page.php:1671
 msgid "Cache for language %s cleared."
 msgstr "تم مسح الذاكرة المؤقتة للغة %s."
 
 #. translators: %d: number value
-#: includes/admin-page.php:1882
+#: includes/admin-page.php:1674
 msgid "Files removed: %d"
 msgstr "الملفات المحذوفة: %d"
 
 #. translators: %d: number value
-#: includes/admin-page.php:1883
+#: includes/admin-page.php:1675
 msgid "Remaining files: %d"
 msgstr "الملفات المتبقية: %d"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1893
+#: includes/admin-page.php:1685
 msgid "No cache files found for language %s."
 msgstr "لم يتم العثور على ملفات ذاكرة مؤقتة للغة %s."
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin-page.php:1902
+#: includes/admin-page.php:1694
 msgid "Error clearing cache for language %1$s: %2$s"
 msgstr "خطأ أثناء مسح الذاكرة المؤقتة للغة %1$s: %2$s"
 
-#: includes/admin-page.php:1921 includes/admin-page.php:1941
+#: includes/admin-page.php:1713 includes/admin-page.php:1733
 msgid "Clear all language caches"
 msgstr "مسح جميع ذاكرة التخزين المؤقت للغات"
 
-#: includes/admin-page.php:1922
+#: includes/admin-page.php:1714
 msgid "Clear all language caches."
 msgstr "مسح جميع ذاكرة التخزين المؤقت للغات."
 
-#: includes/admin-page.php:1922
+#: includes/admin-page.php:1714
 msgid "Menu and slug cache are preserved to maintain URL stability."
 msgstr ""
-"يتم الإبقاء على ذاكرة القائمة والslug المؤقتة للحفاظ على استقرار عناوين URL."
+"يتم الإبقاء على الذاكرة المؤقتة للقوائم والأسماء اللطيفة (slugs) للحفاظ على "
+"استقرار الروابط."
 
-#: includes/admin-page.php:1936
+#: includes/admin-page.php:1728
 msgid ""
 "All language caches and translation transients cleared. Menu and slug cache "
 "preserved."
 msgstr ""
-"تم مسح جميع ذاكرة التخزين المؤقت للغات والترجمات المؤقتة. تم الحفاظ على "
-"ذاكرة التخزين المؤقت للقائمة والرابط."
+"تم مسح جميع ذاكرات التخزين المؤقت للغات وبيانات الترجمة المؤقتة "
+"(transients). تم الإبقاء على الذاكرة المؤقتة للقوائم والأسماء اللطيفة "
+"(slugs)."
 
-#: includes/admin-page.php:1955 includes/admin-page.php:1983
+#: includes/admin-page.php:1747 includes/admin-page.php:1775
 msgid "Clear menu cache"
 msgstr "مسح ذاكرة التخزين المؤقت للقائمة"
 
-#: includes/admin-page.php:1956
+#: includes/admin-page.php:1748
 msgid ""
 "Clear menu caches including all menu-item translations. This will force "
 "fresh translations for all menu items. Languages and Slug map are not "
 "affected."
 msgstr ""
-"مسح ذاكرة التخزين المؤقت للقائمة بما في ذلك جميع ترجمات عناصر القائمة. سيؤدي "
-"هذا إلى فرض ترجمات جديدة لجميع عناصر القائمة. اللغات وخريطة الرابط غير "
-"متأثرة."
+"مسح ذاكرة التخزين المؤقت للقوائم بما في ذلك جميع ترجمات عناصر القائمة. سيؤدي "
+"هذا إلى فرض ترجمات جديدة لجميع عناصر القائمة. لا تتأثر اللغات ولا جدول "
+"الأسماء اللطيفة (slugs)."
 
-#: includes/admin-page.php:1960 includes/admin-page.php:2002
-#: includes/admin-page.php:2483 includes/admin-page.php:2504
-#: includes/admin-page.php:2708 includes/admin-page.php:2721
-#: includes/admin-page.php:2735 includes/admin-page.php:2987
+#: includes/admin-page.php:1752 includes/admin-page.php:1794
+#: includes/zdr-admin.php:60
 msgid "Insufficient permissions."
 msgstr "صلاحيات غير كافية."
 
-#: includes/admin-page.php:1969
+#: includes/admin-page.php:1761
 msgid "Menu cache cleared"
 msgstr "تم مسح ذاكرة التخزين المؤقت للقائمة"
 
 #. translators: %d: number of removed menu-item translations
-#: includes/admin-page.php:1971
+#: includes/admin-page.php:1763
 msgid "%d menu-item translation removed"
 msgid_plural "%d menu-item translations removed"
-msgstr[0] "تمت إزالة ترجمة عنصر قائمة واحد"
-msgstr[1] "تمت إزالة ترجمتين لعنصر القائمة"
-msgstr[2] "تمت إزالة %d ترجمات لعنصر القائمة"
-msgstr[3] "تمت إزالة %d ترجمة لعنصر القائمة"
-msgstr[4] "تمت إزالة %d ترجمة لعنصر القائمة"
-msgstr[5] "تمت إزالة %d ترجمة لعنصر القائمة"
+msgstr[0] "لم تتم إزالة أي ترجمة لعناصر القائمة"
+msgstr[1] "تمت إزالة ترجمة واحدة لعناصر القائمة"
+msgstr[2] "تمت إزالة ترجمتين لعناصر القائمة"
+msgstr[3] "تمت إزالة %d ترجمات لعناصر القائمة"
+msgstr[4] "تمت إزالة %d ترجمة لعناصر القائمة"
+msgstr[5] "تمت إزالة %d ترجمة لعناصر القائمة"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1975
+#: includes/admin-page.php:1767
 msgid "and tables truncated: %s"
-msgstr "وتم اقتطاع الجداول: %s"
+msgstr "وتم إفراغ الجداول: %s"
 
-#: includes/admin-page.php:1997 includes/admin-page.php:2019
+#: includes/admin-page.php:1789 includes/admin-page.php:1811
 msgid "Clear slug cache"
-msgstr "مسح ذاكرة التخزين المؤقت للرابط"
+msgstr "مسح ذاكرة التخزين المؤقت للأسماء اللطيفة (slugs)"
 
-#: includes/admin-page.php:1998
+#: includes/admin-page.php:1790
 msgid ""
 "Clear the slug table used for translated URLs. Language and menu caches are "
 "not affected."
 msgstr ""
-"مسح جدول الرابط المستخدم لروابط URL المترجمة. ذاكرة التخزين المؤقت للغة "
-"والقائمة غير متأثرة."
+"مسح جدول الأسماء اللطيفة (slugs) المستخدم للروابط المترجمة. لا تتأثر ذاكرة "
+"التخزين المؤقت للغات والقوائم."
 
 #. translators: %d: number value
-#: includes/admin-page.php:2009
+#: includes/admin-page.php:1801
 msgid "Slug cache cleared. Rows removed: %d."
-msgstr "تم مسح ذاكرة التخزين المؤقت للرابط. تمت إزالة الصفوف: %d."
+msgstr ""
+"تم مسح ذاكرة التخزين المؤقت للأسماء اللطيفة (slugs). الصفوف المحذوفة: %d."
 
 #. translators: %s: string value
-#: includes/admin-page.php:2012
+#: includes/admin-page.php:1804
 msgid "Failed to clear slug cache: %s."
-msgstr "فشل في مسح ذاكرة التخزين المؤقت للرابط: %s."
+msgstr "فشل مسح ذاكرة التخزين المؤقت للأسماء اللطيفة (slugs): %s."
 
-#: includes/admin-page.php:2032
+#: includes/admin-page.php:1824
 msgid "Clear cache per language"
 msgstr "مسح ذاكرة التخزين المؤقت لكل لغة"
 
-#: includes/admin-page.php:2060
+#: includes/admin-page.php:1852
 msgid "Cache overview per language"
 msgstr "نظرة عامة على التخزين المؤقت لكل لغة"
 
-#: includes/admin-page.php:2097
+#: includes/admin-page.php:1860
 msgid "Cache directory:"
 msgstr "مجلد التخزين المؤقت:"
 
-#: includes/admin-page.php:2111
+#: includes/admin-page.php:1874
 msgid "Unknown"
 msgstr "غير معروف"
 
-#: includes/admin-page.php:2116
+#: includes/admin-page.php:1879
 msgid "Total number of files:"
 msgstr "إجمالي عدد الملفات:"
 
-#: includes/admin-page.php:2119
+#: includes/admin-page.php:1882
 msgid "Total size:"
 msgstr "الحجم الإجمالي:"
 
-#: includes/admin-page.php:2122
+#: includes/admin-page.php:1885
 msgid "Expired files:"
 msgstr "الملفات المنتهية الصلاحية:"
 
-#: includes/admin-page.php:2125
+#: includes/admin-page.php:1888
 msgid "Last update:"
 msgstr "آخر تحديث:"
 
-#: includes/admin-page.php:2133
+#: includes/admin-page.php:1896
 msgid "Language"
 msgstr "اللغة"
 
-#: includes/admin-page.php:2137
+#: includes/admin-page.php:1900
 msgid "Cache files"
 msgstr "ملفات التخزين المؤقت"
 
-#: includes/admin-page.php:2141
+#: includes/admin-page.php:1904
 msgid "Size"
 msgstr "الحجم"
 
-#: includes/admin-page.php:2145
+#: includes/admin-page.php:1908
 msgid "Expired"
 msgstr "منتهي الصلاحية"
 
-#: includes/admin-page.php:2149
+#: includes/admin-page.php:1912
 msgid "Last update"
 msgstr "آخر تحديث"
 
-#: includes/admin-page.php:2152
+#: includes/admin-page.php:1915
 msgid "Action"
 msgstr "إجراء"
 
-#: includes/admin-page.php:2167
+#: includes/admin-page.php:1930
 msgid "N/A"
 msgstr "غير متاح"
 
-#: includes/admin-page.php:2180 includes/admin-page.php:2204
+#: includes/admin-page.php:1943 includes/admin-page.php:1967
 msgid "file"
 msgstr "ملف"
 
-#: includes/admin-page.php:2180 includes/admin-page.php:2204
+#: includes/admin-page.php:1943 includes/admin-page.php:1967
 msgid "files"
 msgstr "ملفات"
 
-#: includes/admin-page.php:2187
+#: includes/admin-page.php:1950
 msgid "Clear Cache"
 msgstr "مسح التخزين المؤقت"
 
-#: includes/admin-page.php:2203
+#: includes/admin-page.php:1966
 msgid "Total"
 msgstr "الإجمالي"
 
-#: includes/admin-page.php:2225
+#: includes/admin-page.php:1988
 msgid "Translated Pages Overview"
 msgstr "نظرة عامة على الصفحات المترجمة"
 
-#: includes/admin-page.php:2226
+#: includes/admin-page.php:1989
 msgid ""
 "Manage cache per page or blog. Delete cache to retranslate, or warm cache to "
 "proactively generate translations."
 msgstr ""
 "إدارة ذاكرة التخزين المؤقت لكل صفحة أو مدونة. احذف ذاكرة التخزين المؤقت "
-"لإعادة الترجمة، أو قم بتسخين ذاكرة التخزين المؤقت لإنشاء الترجمات بشكل "
-"استباقي."
+"لإعادة الترجمة، أو سخّنها لإنشاء الترجمات مسبقًا."
 
 #. translators: %d: number value
-#: includes/admin-page.php:2241
+#: includes/admin-page.php:2004
 msgid "Cache metadata rescanned: %d cache records added or updated."
 msgstr ""
 "تم إعادة فحص بيانات الذاكرة المؤقتة: تمت إضافة أو تحديث %d سجل ذاكرة مؤقتة."
 
-#: includes/admin-page.php:2245
+#: includes/admin-page.php:2008
 msgid "No cache records added. There are currently no cache files available."
-msgstr "No cache records added. There are currently no cache files available."
+msgstr ""
+"لم تتم إضافة أي سجلات ذاكرة مؤقتة. لا توجد حاليًا ملفات تخزين مؤقت متاحة."
 
 #. translators: %d: number value
-#: includes/admin-page.php:2257
+#: includes/admin-page.php:2020
 msgid "Cache metadata initialized: %d existing cache records added."
 msgstr "تم تهيئة بيانات الذاكرة المؤقتة: تمت إضافة %d سجل ذاكرة مؤقتة موجود."
 
-#: includes/admin-page.php:2297
+#: includes/admin-page.php:2060
 msgid ""
 "Cache directory found but no metadata. Click \"Scan Cache Files\" to "
 "generate metadata."
@@ -1097,176 +1104,172 @@ msgstr ""
 "تم العثور على مجلد ذاكرة التخزين المؤقت ولكن بدون بيانات وصفية. انقر على "
 "\"فحص ملفات التخزين المؤقت\" لإنشاء البيانات الوصفية."
 
-#: includes/admin-page.php:2308
+#: includes/admin-page.php:2071
 msgid "Scan cache files"
-msgstr "ملفات التخزين المؤقت"
+msgstr "فحص ملفات التخزين المؤقت"
 
-#: includes/admin-page.php:2311
+#: includes/admin-page.php:2074
 msgid "Scan the filesystem for cache files and add metadata to the database."
 msgstr ""
-"فحص نظام الملفات لملفات التخزين المؤقت وإضافة البيانات الوصفية إلى قاعدة "
-"البيانات."
+"البحث في نظام الملفات عن ملفات التخزين المؤقت وإضافة البيانات الوصفية إلى "
+"قاعدة البيانات."
 
-#: includes/admin-page.php:2319 assets/ai-translate-block.js:31
+#: includes/admin-page.php:2082 assets/ai-translate-block.js:31
 msgid "Type"
 msgstr "النوع"
 
-#: includes/admin-page.php:2320
+#: includes/admin-page.php:2083
 msgid "Title"
 msgstr "العنوان"
 
-#: includes/admin-page.php:2321
+#: includes/admin-page.php:2084
 msgid "URL"
 msgstr "URL"
 
-#: includes/admin-page.php:2322
+#: includes/admin-page.php:2085
 msgid "Status"
 msgstr "الحالة"
 
-#: includes/admin-page.php:2323
+#: includes/admin-page.php:2086
 msgid "Actions"
 msgstr "إجراءات"
 
-#: includes/admin-page.php:2330
+#: includes/admin-page.php:2093
 msgid "No published pages or posts found."
 msgstr "لم يتم العثور على صفحات أو مقالات منشورة."
 
-#: includes/admin-page.php:2375
+#: includes/admin-page.php:2138
 msgid "Delete cache for this page in all languages"
 msgstr "حذف الذاكرة المؤقتة لهذه الصفحة في جميع اللغات"
 
-#: includes/admin-page.php:2377
+#: includes/admin-page.php:2140
 msgid "Delete Cache"
 msgstr "حذف الذاكرة المؤقتة"
 
-#: includes/admin-page.php:2385
+#: includes/admin-page.php:2148
 msgid "Generate translations for all enabled languages"
-msgstr "إنشاء ترجمات لجميع اللغات المفعلة"
+msgstr "إنشاء ترجمات لجميع اللغات المفعّلة"
 
-#: includes/admin-page.php:2387
+#: includes/admin-page.php:2150
 msgid "Warm Cache"
 msgstr "تسخين الذاكرة المؤقتة"
 
-#: includes/admin-page.php:2403
+#: includes/admin-page.php:2166
 msgid "&laquo; Previous"
 msgstr "&laquo; السابق"
 
-#: includes/admin-page.php:2404
+#: includes/admin-page.php:2167
 msgid "Next &raquo;"
 msgstr "التالي &raquo;"
 
-#: includes/admin-page.php:2435
+#: includes/admin-page.php:2198
 msgid "General"
 msgstr "عام"
 
-#: includes/admin-page.php:2436
+#: includes/admin-page.php:2199
 msgid "Cache"
 msgstr "التخزين المؤقت"
 
-#: includes/admin-page.php:2454
+#: includes/admin-page.php:2217
 msgid "Cache Management"
 msgstr "إدارة التخزين المؤقت"
 
-#: includes/admin-page.php:2487
-msgid "Security check failed."
-msgstr "فشل التحقق الأمني."
-
-#: includes/admin-page.php:2491
+#: includes/admin-page.php:2251
 msgid "Provider missing."
 msgstr "المزوّد مفقود."
 
-#: includes/admin-page.php:2519 includes/admin-page.php:2757
+#: includes/admin-page.php:2265
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "اربط أولًا مزوّد ذكاء اصطناعي من الإعدادات > الموصلات."
+
+#: includes/admin-page.php:2294 includes/admin-page.php:2494
 msgid "API provider is missing."
 msgstr "مزوّد API مفقود."
 
-#: includes/admin-page.php:2537
+#: includes/admin-page.php:2312
 msgid "API Provider, API Key or Custom API URL is missing or invalid."
 msgstr "مزود API أو مفتاح API أو عنوان URL لـ API المخصص مفقود أو غير صالح."
 
-#: includes/admin-page.php:2590
+#: includes/admin-page.php:2369
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
 msgstr "هذا المزوّد لا يدعم سرد النماذج تلقائيًا. أدخل اسم النموذج يدويًا."
 
-#: includes/admin-page.php:2594
+#: includes/admin-page.php:2373
 msgid "API error:"
 msgstr "خطأ في API:"
 
-#: includes/admin-page.php:2599
+#: includes/admin-page.php:2378
 msgid "Invalid response from API"
 msgstr "استجابة غير صالحة من API"
 
-#: includes/admin-page.php:2761
+#: includes/admin-page.php:2498
 msgid "API key is missing."
 msgstr "مفتاح API مفقود."
 
-#: includes/admin-page.php:2764
+#: includes/admin-page.php:2501
 msgid "Custom API URL is missing for the custom provider."
 msgstr "عنوان URL لواجهة API المخصصة مفقود للمزوّد المخصص."
 
-#: includes/admin-page.php:2943
+#: includes/admin-page.php:2598
 msgid "API and model are working. API settings have been saved."
 msgstr "API والنموذج يعملان. تم حفظ إعدادات API."
 
-#: includes/admin-page.php:2949
+#: includes/admin-page.php:2604
 msgid "API validation failed:"
 msgstr "فشل التحقق من API:"
 
-#: includes/admin-page.php:2982
-msgid "Security check failed. Please refresh the page."
-msgstr "فشل التحقق الأمني. يُرجى تحديث الصفحة."
-
-#: includes/admin-page.php:2993
+#: includes/admin-page.php:2641
 msgid "Section parameter missing."
 msgstr "معلمة القسم مفقودة."
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2997
+#: includes/admin-page.php:2645
 msgid "Invalid section: %s"
 msgstr "قسم غير صالح: %s"
 
-#: includes/admin-page.php:3009
+#: includes/admin-page.php:2656
 msgid "Language settings saved."
 msgstr "تم حفظ إعدادات اللغة."
 
-#: includes/class-ai-cache-meta.php:670 includes/class-ai-cache-meta.php:900
+#: includes/class-ai-cache-meta.php:661 includes/class-ai-cache-meta.php:891
 msgid "Homepage"
 msgstr "الصفحة الرئيسية"
 
-#: includes/class-ai-cache-meta.php:694 includes/class-ai-cache-meta.php:900
+#: includes/class-ai-cache-meta.php:685 includes/class-ai-cache-meta.php:891
 msgid "404 Page"
 msgstr "صفحة 404"
 
 #. translators: %d: number value
-#: includes/class-ai-cache-meta.php:902
+#: includes/class-ai-cache-meta.php:893
 msgid "Post %d"
 msgstr "المقالة %d"
 
-#: includes/class-ai-cache-meta.php:968
+#: includes/class-ai-cache-meta.php:959
 msgid "Unknown (not in DB)"
 msgstr "غير معروف (غير موجود في قاعدة البيانات)"
 
-#: includes/class-ai-cache-meta.php:973
+#: includes/class-ai-cache-meta.php:964
 msgid "Homepage (not in DB)"
 msgstr "الصفحة الرئيسية (غير موجودة في قاعدة البيانات)"
 
-#: includes/class-ai-cache-meta.php:982
+#: includes/class-ai-cache-meta.php:973
 msgid "not in DB"
 msgstr "غير موجود في قاعدة البيانات"
 
 #. translators: %d: number value
-#: includes/class-ai-cache-meta.php:1005
+#: includes/class-ai-cache-meta.php:996
 msgid "... and %d more files not in database (use rescan to add them)"
 msgstr ""
 "... و%d ملفات أخرى غير موجودة في قاعدة البيانات (استخدم إعادة الفحص لإضافتها)"
 
-#: includes/class-ai-settings-sanitizer.php:132
+#: includes/class-ai-settings-sanitizer.php:114
 msgid "Invalid API provider selected."
 msgstr "تم اختيار مزود API غير صالح."
 
 #. translators: %s: corrected base URL
-#: includes/class-ai-settings-sanitizer.php:147
+#: includes/class-ai-settings-sanitizer.php:129
 msgid ""
 "The custom API URL was automatically corrected to the base URL: %s (the "
 "plugin appends /chat/completions automatically)."
@@ -1274,25 +1277,41 @@ msgstr ""
 "تم تصحيح عنوان API المخصص تلقائيًا إلى عنوان الأساس: %s (تضيف الإضافة /chat/"
 "completions تلقائيًا)."
 
-#: includes/class-ai-settings-sanitizer.php:159
+#: includes/class-ai-settings-sanitizer.php:141
 msgid "Custom API URL is required for the custom provider."
 msgstr "عنوان URL لـ API مخصص مطلوب لمزود API المخصص."
 
-#: includes/class-ai-settings-sanitizer.php:161
-#: includes/class-ai-translate-core.php:1394
+#: includes/class-ai-settings-sanitizer.php:143
+#: includes/class-ai-translate-core.php:1534
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
 "واجهة Google API غير متوافقة مع OpenAI. استخدم Openrouter أو Deepinfra لـ "
 "Gemini."
 
-#: includes/class-ai-settings-sanitizer.php:176
+#: includes/class-ai-settings-sanitizer.php:158
 msgid ""
 "Cache duration cannot be less than 14 days. It has been automatically set to "
 "14 days."
 msgstr ""
 "لا يمكن أن تكون مدة التخزين المؤقت أقل من 14 يومًا. تم تعيينها تلقائيًا إلى 14 "
 "يومًا."
+
+#: includes/class-ai-settings-sanitizer.php:204
+msgid ""
+"Zero Data Retention was not switched on: OpenRouter has no provider without "
+"data retention for the chosen model. Choose another model and try again."
+msgstr ""
+"لم يتم تفعيل Zero Data Retention: لا يوجد لدى OpenRouter مزوّد لا يحتفظ "
+"بالبيانات للنموذج المختار. اختر نموذجًا آخر وحاول مرة أخرى."
+
+#: includes/class-ai-settings-sanitizer.php:206
+msgid ""
+"Zero Data Retention is on, but it could not be tested with the chosen model "
+"right now. If translations fail, check the model or switch it off."
+msgstr ""
+"Zero Data Retention مفعّل، لكن تعذّر اختباره مع النموذج المختار حاليًا. إذا "
+"فشلت الترجمات، فتحقق من النموذج أو عطّل الخيار."
 
 #: includes/class-ai-settings-sanitizer.php:221
 msgid "Custom model name is required when selecting a custom model."
@@ -1302,7 +1321,16 @@ msgstr "اسم النموذج المخصص مطلوب عند اختيار نمو
 msgid "API key is required for the selected provider."
 msgstr "مفتاح API مطلوب للمزود المحدد."
 
-#: includes/class-ai-translate-core.php:1346
+#. translators: 1: saved model ID, 2: model used instead
+#: includes/class-ai-translate-core.php:269
+msgid ""
+"The model \"%1$s\" is no longer offered by the provider. Translations now "
+"use \"%2$s\". Save the settings to keep this choice, or pick another model."
+msgstr ""
+"لم يعد المزوّد يوفّر النموذج \"%1$s\". تستخدم الترجمات الآن \"%2$s\". احفظ "
+"الإعدادات للإبقاء على هذا الاختيار، أو اختر نموذجًا آخر."
+
+#: includes/class-ai-translate-core.php:1459
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1311,7 +1339,7 @@ msgstr ""
 "رفض المزوّد مفتاح API. تحقق من أن المفتاح كامل (دون أحرف ناقصة أو زائدة) وأنه "
 "يخص المزوّد المحدد وأنه لم يُحذف أو يُلغَ."
 
-#: includes/class-ai-translate-core.php:1349
+#: includes/class-ai-translate-core.php:1462
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1320,12 +1348,12 @@ msgstr ""
 "مفتاح API صالح، لكن الحساب لا يملك رصيدًا. أضف رصيدًا أو وسيلة دفع لدى مزوّدك "
 "(رصيد API منفصل عن اشتراك المحادثة مثل ChatGPT Plus) ثم حاول مرة أخرى."
 
-#: includes/class-ai-translate-core.php:1352
+#: includes/class-ai-translate-core.php:1465
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr "يقوم المزوّد بتحديد عدد الطلبات. انتظر قليلًا ثم حاول مرة أخرى."
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1445
+#: includes/class-ai-translate-core.php:1568
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1335,7 +1363,7 @@ msgstr ""
 "اختر نموذج دردشة نصية (مثل: gpt-4o-mini وgpt-4.1-mini وdeepseek-chat)."
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1543
+#: includes/class-ai-translate-core.php:1654
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
@@ -1343,13 +1371,21 @@ msgstr ""
 "النموذج المحدد \"%s\" غير مدعوم للترجمات المعتمدة على الدردشة. اختر نموذج "
 "chat/completions بدلًا منه."
 
+#: includes/helpers.php:143
+msgid "Insufficient permissions to perform this action."
+msgstr "أذونات غير كافية لتنفيذ هذا الإجراء."
+
+#: includes/helpers.php:148
+msgid "Security check failed (nonce). Refresh the page and try again."
+msgstr "فشل التحقق الأمني (nonce). حدّث الصفحة وحاول مرة أخرى."
+
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"
-msgstr "🌐 محول اللغة"
+msgstr "🌐 مبدّل اللغة"
 
-#: includes/nav-menus.php:31 includes/nav-menus.php:274
+#: includes/nav-menus.php:31 includes/nav-menus.php:285
 msgid "Language Switcher"
-msgstr "محول اللغة"
+msgstr "مبدّل اللغة"
 
 #: includes/nav-menus.php:39
 msgid "Add to Menu"
@@ -1366,19 +1402,19 @@ msgstr ""
 
 #: includes/nav-menus.php:138
 msgid "Make this a language switcher"
-msgstr "اجعل هذا محول لغة"
+msgstr "اجعل هذا مبدّل لغة"
 
 #: includes/nav-menus.php:145
 msgid "Switcher Type:"
-msgstr "نوع المحول:"
+msgstr "نوع المبدّل:"
 
 #: includes/nav-menus.php:148 assets/ai-translate-block.js:34
 msgid "Dropdown"
-msgstr "القائمة المنسدلة"
+msgstr "قائمة منسدلة"
 
 #: includes/nav-menus.php:149 assets/ai-translate-block.js:35
 msgid "Inline"
-msgstr "مضمن"
+msgstr "في سطر واحد"
 
 #: includes/nav-menus.php:159
 msgid "Show language flags"
@@ -1395,6 +1431,59 @@ msgstr "تتطلب هذه الإضافة بنية رابط دائم بخلاف \
 #: includes/query-filters.php:110
 msgid "Configure Permalinks"
 msgstr "تكوين الروابط الدائمة"
+
+#: includes/wp-ai-client.php:119
+msgid "The WordPress AI Client needs WordPress 7.0 or later."
+msgstr "يتطلب WordPress AI Client الإصدار 7.0 من WordPress أو أحدث."
+
+#: includes/wp-ai-client.php:320
+msgid ""
+"Uses the AI providers you connected in WordPress. WordPress keeps the API "
+"key, so you do not enter one here."
+msgstr ""
+"يستخدم مزوّدي الذكاء الاصطناعي الذين ربطتهم في WordPress. يحتفظ WordPress "
+"بمفتاح API، لذلك لا حاجة إلى إدخاله هنا."
+
+#: includes/wp-ai-client.php:322
+msgid "Open Settings > Connectors"
+msgstr "فتح الإعدادات > الموصلات"
+
+#: includes/zdr-admin.php:32 includes/zdr-admin.php:52
+msgid "AI Translate:"
+msgstr "AI Translate:"
+
+#. translators: %s: comma-separated model IDs
+#: includes/zdr-admin.php:35
+msgid ""
+"Zero Data Retention is on, but OpenRouter has no endpoint without data "
+"retention for: %s. Translations with this model are failing."
+msgstr ""
+"Zero Data Retention مفعّل، لكن لا توجد لدى OpenRouter نقطة نهاية لا تحتفظ "
+"بالبيانات لـ: %s. الترجمات باستخدام هذا النموذج تفشل."
+
+#: includes/zdr-admin.php:38
+msgid "Choose another model or switch ZDR off"
+msgstr "اختر نموذجًا آخر أو عطّل ZDR"
+
+#: includes/zdr-admin.php:53
+msgid ""
+"You can now require OpenRouter to use only providers that do not store your "
+"prompts or translations (Zero Data Retention). It is off for existing "
+"installs, so nothing changes until you switch it on. Recommended after the "
+"recent incidents at AI providers."
+msgstr ""
+"يمكنك الآن إلزام OpenRouter باستخدام المزوّدين الذين لا يخزّنون مطالباتك أو "
+"ترجماتك فقط (Zero Data Retention). هذا الخيار معطّل في التثبيتات الحالية، "
+"لذلك لن يتغير شيء حتى تفعّله. يُنصح به بعد الحوادث الأخيرة لدى مزوّدي الذكاء "
+"الاصطناعي."
+
+#: includes/zdr-admin.php:54
+msgid "Open settings"
+msgstr "فتح الإعدادات"
+
+#: includes/zdr-admin.php:55
+msgid "Do not show again"
+msgstr "عدم الإظهار مرة أخرى"
 
 #: assets/ai-translate-block.js:10
 msgid "AI Language Switcher"
@@ -1415,7 +1504,3 @@ msgstr "إظهار الأعلام"
 #: assets/ai-translate-block.js:55
 msgid "AI Language Switcher (rendered on the frontend)"
 msgstr "مبدّل اللغة بالذكاء الاصطناعي (يُعرض في الواجهة الأمامية)"
-
-#, php-format
-#~ msgid "Output price: $%s per million tokens."
-#~ msgstr "سعر المخرجات: $%s لكل مليون رمز."

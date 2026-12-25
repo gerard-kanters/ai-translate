@@ -87,6 +87,9 @@ final class AI_Translate_Core
     public static function remote_api_post(string $endpoint, array $headers, $body, int $timeout = 45, bool $adaptReasoning = true)
     {
         $send = static function ($payload) use ($endpoint, $headers, $timeout) {
+            if (\AITranslate\is_wp_ai_endpoint($endpoint)) {
+                return \AITranslate\wp_ai_post($payload, $timeout);
+            }
             $payload = \AITranslate\apply_zdr($endpoint, $payload);
             $resp = wp_remote_post($endpoint, [
                 'headers' => $headers,
@@ -145,6 +148,9 @@ final class AI_Translate_Core
     public static function default_models_for(string $provider, string $api_url = ''): array
     {
         $lists = self::default_model_lists();
+        if ($provider === WP_AI_PROVIDER) {
+            return \AITranslate\wp_ai_preferred_models($lists);
+        }
         if ($provider === 'custom') {
             if (self::is_anthropic_url($api_url)) {
                 return $lists['anthropic'] ?? [];
@@ -218,16 +224,12 @@ final class AI_Translate_Core
         if ($key === '' || $base === '') {
             return;
         }
-        $resp = wp_remote_get(rtrim($base, '/') . '/models', [
-            'headers' => self::build_api_headers($key, $provider, []),
-            'timeout' => 20,
-            'sslverify' => true,
-        ]);
-        if (is_wp_error($resp) || (int) wp_remote_retrieve_response_code($resp) !== 200) {
+        try {
+            $data = self::fetch_model_list($base, self::build_api_headers($key, $provider, []));
+        } catch (\Exception $e) {
             return; // Keep the previous list; it expires by itself.
         }
-        $data = json_decode((string) wp_remote_retrieve_body($resp), true);
-        if (is_array($data) && isset($data['data']) && is_array($data['data'])) {
+        if (isset($data['data']) && is_array($data['data'])) {
             self::store_live_models($provider, $data['data']);
         }
     }
@@ -333,7 +335,7 @@ final class AI_Translate_Core
         if (function_exists('set_time_limit')) {
             @set_time_limit(240); // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged -- long translation request
         }
-        $endpoint = rtrim($base, '/') . self::get_model_endpoint_path($model);
+        $endpoint = rtrim($base, '/') . self::get_model_endpoint_path($model, $provider);
         $headers = self::build_api_headers($key, $provider, ['custom_api_url' => (string) ($settings['custom_api_url'] ?? '')]);
         try {
             $entry = self::probe_reasoning_params($endpoint, $headers, $model);
@@ -470,8 +472,8 @@ final class AI_Translate_Core
      */
     public static function get_api_providers()
     {
-        // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- the site owner picks the provider and model; the WordPress AI Client needs WordPress 7.0, the plugin supports 6.2
-        return [
+        // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- the site owner picks the provider and model; the WordPress AI Client (offered as a provider below) needs WordPress 7.0, the plugin supports 6.2
+        $providers = [
             'openai' => [ 'name' => 'OpenAI/ChatGPT', 'base_url' => 'https://api.openai.com/v1' ],
             'deepseek' => [ 'name' => 'DeepSeek', 'base_url' => 'https://api.deepseek.com/v1' ],
             'openrouter' => [ 'name' => 'OpenRouter', 'base_url' => 'https://openrouter.ai/api/v1' ],
@@ -480,6 +482,10 @@ final class AI_Translate_Core
             'custom' => [ 'name' => 'Custom API', 'base_url' => '' ],
             // phpcs:enable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
         ];
+        if (\AITranslate\wp_ai_available()) {
+            $providers[WP_AI_PROVIDER] = [ 'name' => 'WordPress AI (Connectors)', 'base_url' => WP_AI_BASE_URL ];
+        }
+        return $providers;
     }
 
     /**
@@ -686,30 +692,35 @@ final class AI_Translate_Core
      * Return the endpoint path for a model: '/responses' or '/chat/completions'.
      * Uses a transient cache so the detection only happens once.
      *
+     * The WordPress AI Client chooses the endpoint itself and takes chat bodies only.
+     *
      * @param string $model
+     * @param string $provider
      * @return string  '/responses' | '/chat/completions'
      */
-    public static function get_model_endpoint_path(string $model): string
+    public static function get_model_endpoint_path(string $model, string $provider): string
     {
-        if ($model === '') {
+        if ($model === '' || $provider === WP_AI_PROVIDER) {
             return '/chat/completions';
         }
-        $key = 'ai_tr_resp_' . md5($model);
-        if (get_transient($key)) {
-            return '/responses';
-        }
-        return '/chat/completions';
+        return get_transient(self::responses_api_key($model, $provider)) ? '/responses' : '/chat/completions';
+    }
+
+    /** Transient that marks a model of one provider as needing /responses; another provider may offer the same ID differently. */
+    private static function responses_api_key(string $model, string $provider): string
+    {
+        return 'ai_tr_resp_' . md5($provider . '|' . $model);
     }
 
     /**
      * Mark a model as requiring the /responses endpoint (cached 24 h).
      *
      * @param string $model
+     * @param string $provider
      */
-    public static function mark_model_responses_api(string $model): void
+    public static function mark_model_responses_api(string $model, string $provider): void
     {
-        $key = 'ai_tr_resp_' . md5($model);
-        set_transient($key, '1', DAY_IN_SECONDS);
+        set_transient(self::responses_api_key($model, $provider), '1', DAY_IN_SECONDS);
     }
 
     /**
@@ -1166,6 +1177,10 @@ final class AI_Translate_Core
             return $body;
         }
 
+        if ($provider === WP_AI_PROVIDER) {
+            return $body + \AITranslate\wp_ai_default_reasoning($model, $isReasoning ? self::resolve_min_reasoning_effort($model) : '');
+        }
+
         if (
             !$isReasoning
             || isset($body['reasoning_effort'])
@@ -1402,6 +1417,33 @@ final class AI_Translate_Core
         return true;
     }
 
+    /** The error message in a provider's JSON answer, or '' when there is none. */
+    private static function provider_error_message(string $body): string
+    {
+        $data = json_decode($body, true);
+        $message = is_array($data) && is_array($data['error'] ?? null) ? ($data['error']['message'] ?? '') : '';
+        return is_scalar($message) ? (string) $message : '';
+    }
+
+    /**
+     * Stop with a message for the user when the chat test failed.
+     *
+     * @param array|\WP_Error $response
+     * @throws \Exception
+     */
+    private static function require_chat_success($response, string $provider_key): void
+    {
+        if (is_wp_error($response)) {
+            throw new \Exception(esc_html('Chat test failed: ' . $response->get_error_message()));
+        }
+        $code = (int) wp_remote_retrieve_response_code($response);
+        if ($code !== 200) {
+            $body = (string) wp_remote_retrieve_body($response);
+            $detail = self::provider_error_message($body) ?: substr($body, 0, 500);
+            throw new \Exception(esc_html(self::friendly_chat_test_error($code, $detail, $provider_key)));
+        }
+    }
+
     /**
      * Turn a failed chat test into a message that tells the user what to do.
      *
@@ -1424,6 +1466,33 @@ final class AI_Translate_Core
             return $raw . ' — ' . __('The provider is rate limiting requests. Wait a moment and try again.', 'ai-translate');
         }
         return $raw;
+    }
+
+    /**
+     * The decoded /models response of a provider.
+     *
+     * @throws \Exception When the provider gives no list.
+     */
+    private static function fetch_model_list(string $base, array $headers): array
+    {
+        $resp = wp_remote_get(rtrim($base, '/') . '/models', [
+            'headers' => $headers,
+            'timeout' => 15,
+            'sslverify' => true,
+        ]);
+        if (is_wp_error($resp)) {
+            throw new \Exception(esc_html($resp->get_error_message()));
+        }
+        $body = (string) wp_remote_retrieve_body($resp);
+        $code = (int) wp_remote_retrieve_response_code($resp);
+        if ($code !== 200) {
+            throw new \Exception(esc_html('HTTP ' . $code . ' ' . $body));
+        }
+        $data = json_decode($body, true);
+        if (!is_array($data)) {
+            throw new \Exception('Unknown response from API');
+        }
+        return $data;
     }
 
     /**
@@ -1466,26 +1535,9 @@ final class AI_Translate_Core
             throw new \Exception(esc_html__('Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini.', 'ai-translate'));
         }
 
-        $endpoint = rtrim($base, '/') . '/models';
-        $headers = self::build_api_headers($api_key, $provider_key, ['custom_api_url' => $custom_api_url]);
-        $resp = wp_remote_get($endpoint, [
-            'headers' => $headers,
-            'timeout' => 15,
-            'sslverify' => true,
-        ]);
-        if (is_wp_error($resp)) {
-            throw new \Exception(esc_html($resp->get_error_message()));
-        }
-        $code = (int) wp_remote_retrieve_response_code($resp);
-        if ($code !== 200) {
-            $body = (string) wp_remote_retrieve_body($resp);
-            throw new \Exception(esc_html('HTTP ' . $code . ' ' . $body));
-        }
-        $body = (string) wp_remote_retrieve_body($resp);
-        $data = json_decode($body, true);
-        if (!is_array($data)) {
-            throw new \Exception('Unknown response from API');
-        }
+        $data = $provider_key === WP_AI_PROVIDER
+            ? ['data' => \AITranslate\wp_ai_model_rows(\AITranslate\wp_ai_split_model($model)[0])]
+            : self::fetch_model_list($base, self::build_api_headers($api_key, $provider_key, ['custom_api_url' => $custom_api_url]));
 
         // If model is provided, check if it exists in the models list first
         if ($model !== '') {
@@ -1520,7 +1572,7 @@ final class AI_Translate_Core
                 );
             }
 
-            $endpointPath = self::get_model_endpoint_path($model);
+            $endpointPath = self::get_model_endpoint_path($model, $provider_key);
             $chatEndpoint = rtrim($base, '/') . $endpointPath;
             $chatHeaders = self::build_api_headers($api_key, $provider_key, ['custom_api_url' => $custom_api_url]);
             $chatBody = [
@@ -1577,22 +1629,10 @@ final class AI_Translate_Core
                     }
                 }
             }
-            if (is_wp_error($chatResp)) {
-                throw new \Exception(esc_html('Chat test failed: ' . $chatResp->get_error_message()));
-            }
             $chatCode = (int) wp_remote_retrieve_response_code($chatResp);
             if ($chatCode !== 200) {
                 $chatBodyText = (string) wp_remote_retrieve_body($chatResp);
-                $chatErrorMessage = '';
-                $chatErrorData = json_decode($chatBodyText, true);
-                if (
-                    is_array($chatErrorData)
-                    && isset($chatErrorData['error'])
-                    && is_array($chatErrorData['error'])
-                    && isset($chatErrorData['error']['message'])
-                ) {
-                    $chatErrorMessage = (string) $chatErrorData['error']['message'];
-                }
+                $chatErrorMessage = self::provider_error_message($chatBodyText);
                 $haystack = strtolower($chatErrorMessage . ' ' . $chatBodyText);
                 $nonChatModelError = (
                     strpos($haystack, 'not allowed to sample from this model') !== false
@@ -1619,7 +1659,7 @@ final class AI_Translate_Core
                 }
                 // Auto-detect /responses API requirement and retry once
                 if ($chatCode === 404 && self::is_responses_api_error($chatBodyText)) {
-                    self::mark_model_responses_api($model);
+                    self::mark_model_responses_api($model, $provider_key);
                     $chatEndpoint = rtrim($base, '/') . '/responses';
                     $chatBody = self::adjust_body_for_model([
                         'model' => $model,
@@ -1627,28 +1667,8 @@ final class AI_Translate_Core
                     ], $model, $provider_key);
                     $chatBody = self::convert_body_to_responses($chatBody);
                     $chatResp = self::remote_api_post($chatEndpoint, $chatHeaders, $chatBody, 20);
-                    if (is_wp_error($chatResp)) {
-                        throw new \Exception(esc_html('Chat test failed: ' . $chatResp->get_error_message()));
-                    }
-                    $chatCode = (int) wp_remote_retrieve_response_code($chatResp);
-                    if ($chatCode !== 200) {
-                        $chatBodyText = (string) wp_remote_retrieve_body($chatResp);
-                        $chatErrorMessage = '';
-                        $chatErrorData = json_decode($chatBodyText, true);
-                        if (
-                            is_array($chatErrorData)
-                            && isset($chatErrorData['error']['message'])
-                            && is_string($chatErrorData['error']['message'])
-                        ) {
-                            $chatErrorMessage = $chatErrorData['error']['message'];
-                        }
-                        $detail = $chatErrorMessage !== '' ? $chatErrorMessage : substr($chatBodyText, 0, 500);
-                        throw new \Exception(esc_html(self::friendly_chat_test_error((int) $chatCode, (string) $detail, (string) $provider_key)));
-                    }
-                } else {
-                    $detail = $chatErrorMessage !== '' ? $chatErrorMessage : substr($chatBodyText, 0, 500);
-                    throw new \Exception(esc_html(self::friendly_chat_test_error((int) $chatCode, (string) $detail, (string) $provider_key)));
                 }
+                self::require_chat_success($chatResp, $provider_key);
             }
 
             // Probe the temperature value used for translations. A rejection does not
@@ -2442,6 +2462,75 @@ final class AI_Translate_Core
     }
 
     /**
+     * The provider, model, key and base URL that are set up, or null when one of them is missing.
+     *
+     * @return array{provider:string,model:string,api_key:string,base_url:string}|null
+     */
+    public static function active_connection(array $settings): ?array
+    {
+        $provider = (string) ($settings['api_provider'] ?? '');
+        if ($provider === '') {
+            return null;
+        }
+        $models = is_array($settings['models'] ?? null) ? $settings['models'] : [];
+        $connection = [
+            'provider' => $provider,
+            'model' => self::effective_model($provider, (string) ($models[$provider] ?? '')),
+            'api_key' => self::api_key_for($settings, $provider),
+            'base_url' => self::api_base_url($provider, $settings),
+        ];
+        return in_array('', $connection, true) ? null : $connection;
+    }
+
+    /** The site name for a homepage prompt: with multi-domain caching that of the domain itself. */
+    private static function homepage_site_name(array $settings, string $domain, string $content): string
+    {
+        if (empty($settings['multi_domain_caching']) || $domain === '') {
+            return (string) get_bloginfo('name');
+        }
+        // The content starts with the title of the domain.
+        $title = trim(explode("\n", $content)[0]);
+        return $title !== '' ? mb_substr($title, 0, 100) : (string) strtok($domain, ':');
+    }
+
+    /**
+     * Send a prompt about the homepage. A model that turns out to need /responses is asked again there.
+     *
+     * @param array $connection Result of active_connection().
+     * @return array|\WP_Error
+     */
+    private static function post_homepage_prompt(array $connection, string $system, string $prompt, string $domain, int $timeout)
+    {
+        ['provider' => $provider, 'model' => $model, 'base_url' => $base_url] = $connection;
+        $body = self::adjust_body_for_model([
+            'model' => $model,
+            'messages' => [
+                ['role' => 'system', 'content' => $system],
+                ['role' => 'user', 'content' => $prompt],
+            ],
+        ], $model, $provider);
+        if (\AITranslate\is_openrouter_url($base_url)) {
+            $body['user'] = $domain !== '' ? $domain : wp_parse_url(home_url(), PHP_URL_HOST);
+        }
+        $headers = self::build_api_headers($connection['api_key'], $provider, ['custom_api_url' => $base_url]);
+        $post = static fn(string $path) => self::remote_api_post(
+            rtrim($base_url, '/') . $path,
+            $headers,
+            $path === '/responses' ? self::convert_body_to_responses($body) : $body,
+            $timeout
+        );
+
+        $response = $post(self::get_model_endpoint_path($model, $provider));
+        if (!is_wp_error($response) && (int) wp_remote_retrieve_response_code($response) === 404
+            && self::is_responses_api_error((string) wp_remote_retrieve_body($response))
+        ) {
+            self::mark_model_responses_api($model, $provider);
+            $response = $post('/responses');
+        }
+        return $response;
+    }
+
+    /**
      * Generate a website context suggestion using the configured AI provider.
      * Falls back to local generation if API is not configured or fails.
      *
@@ -2452,42 +2541,16 @@ final class AI_Translate_Core
     {
         // 1. Get settings
         $settings = self::settings();
-        $provider = isset($settings['api_provider']) ? (string)$settings['api_provider'] : '';
-        $models = isset($settings['models']) && is_array($settings['models']) ? $settings['models'] : [];
-        $model = $provider !== '' ? self::effective_model($provider, (string) ($models[$provider] ?? '')) : '';
-        $apiKeys = isset($settings['api_keys']) && is_array($settings['api_keys']) ? $settings['api_keys'] : [];
-        $apiKey = $provider !== '' ? self::api_key_for($settings, $provider) : '';
-
-        // Custom provider settings
-        $baseUrl = self::api_base_url($provider, $settings);
+        $connection = self::active_connection($settings);
 
         // 2. Prepare content - use provided domain
         $content = $this->get_clean_homepage_content($domain);
         
-        // Get site name - use domain-specific if multi-domain caching is enabled
-        $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
-        $site_name = '';
-        if ($multi_domain && !empty($domain)) {
-            // For multi-domain, try to extract site name from content or use domain
-            $lines = explode("\n", $content);
-            if (!empty($lines[0]) && trim($lines[0]) !== '') {
-                $site_name = trim($lines[0]);
-                if (mb_strlen($site_name) > 100) {
-                    $site_name = mb_substr($site_name, 0, 100);
-                }
-            } else {
-                $site_name = strtok($domain, ':');
-            }
-        } else {
-            $site_name = (string) get_bloginfo('name');
-        }
+        $site_name = self::homepage_site_name($settings, (string) $domain, $content);
 
         // 3. Try AI generation if configured
-        if ($provider !== '' && $model !== '' && $apiKey !== '' && $baseUrl !== '') {
+        if ($connection !== null) {
             try {
-                $endpointPath = self::get_model_endpoint_path($model);
-                $endpoint = rtrim($baseUrl, '/') . $endpointPath;
-                
                 $prompt = "Analyze the following website content and generate a concise website context description of maximum 5 lines.\n" .
                           "This description will be used to inform an AI translator about the nature, tone, and subject matter of the site.\n" .
                           "Rules:\n" .
@@ -2499,43 +2562,7 @@ final class AI_Translate_Core
                           "6. Do NOT include navigation menus, footer links, or irrelevant UI text.\n\n" .
                           "Website Content:\n" . $content;
 
-                $body = [
-                    'model' => $model,
-                    'messages' => [
-                        ['role' => 'system', 'content' => 'You are a helpful assistant that summarizes website content.'],
-                        ['role' => 'user', 'content' => $prompt],
-                    ],
-                ];
-                $body = self::adjust_body_for_model($body, $model, $provider);
-                if ($provider === 'openrouter' || ($provider === 'custom' && strpos($baseUrl, 'openrouter.ai') !== false)) {
-                    $body['user'] = !empty($domain) ? $domain : wp_parse_url(home_url(), PHP_URL_HOST);
-                }
-                if ($endpointPath === '/responses') {
-                    $body = self::convert_body_to_responses($body);
-                }
-
-                $headers = self::build_api_headers($apiKey, $provider, ['custom_api_url' => $baseUrl]);
-
-                $response = self::remote_api_post($endpoint, $headers, $body, 30);
-
-                // Auto-detect /responses API and retry once on 404
-                if (!is_wp_error($response) && (int) wp_remote_retrieve_response_code($response) === 404) {
-                    $errBody = (string) wp_remote_retrieve_body($response);
-                    if (self::is_responses_api_error($errBody)) {
-                        self::mark_model_responses_api($model);
-                        $endpoint = rtrim($baseUrl, '/') . '/responses';
-                        $retryBody = [
-                            'model' => $model,
-                            'messages' => [
-                                ['role' => 'system', 'content' => 'You are a helpful assistant that summarizes website content.'],
-                                ['role' => 'user', 'content' => $prompt],
-                            ],
-                        ];
-                        $retryBody = self::adjust_body_for_model($retryBody, $model, $provider);
-                        $body = self::convert_body_to_responses($retryBody);
-                        $response = self::remote_api_post($endpoint, $headers, $body, 30);
-                    }
-                }
+                $response = self::post_homepage_prompt($connection, 'You are a helpful assistant that summarizes website content.', $prompt, (string) $domain, 30);
 
                 if (!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200) {
                     $data = json_decode(wp_remote_retrieve_body($response), true);
@@ -2583,150 +2610,75 @@ final class AI_Translate_Core
     {
         // 1. Get settings
         $settings = self::settings();
-        $provider = isset($settings['api_provider']) ? (string)$settings['api_provider'] : '';
-        $models = isset($settings['models']) && is_array($settings['models']) ? $settings['models'] : [];
-        $model = $provider !== '' ? self::effective_model($provider, (string) ($models[$provider] ?? '')) : '';
-        $apiKeys = isset($settings['api_keys']) && is_array($settings['api_keys']) ? $settings['api_keys'] : [];
-        $apiKey = $provider !== '' ? self::api_key_for($settings, $provider) : '';
-        
+        $connection = self::active_connection($settings);
+
         // Target language (default language of the site)
         $default_lang = isset($settings['default_language']) ? (string)$settings['default_language'] : 'en';
         $targetLangName = $this->get_language_name($default_lang);
 
-        // Custom provider settings
-        $baseUrl = self::api_base_url($provider, $settings);
-
         // 2. Prepare content - use provided domain or active domain
         $content = $this->get_clean_homepage_content($domain);
-        
-        // Get site name - use domain-specific if multi-domain caching is enabled
-        $multi_domain = isset($settings['multi_domain_caching']) ? (bool) $settings['multi_domain_caching'] : false;
-        $site_name = '';
-        if ($multi_domain && !empty($domain)) {
-            // For multi-domain, try to extract site name from content or use domain
-            // The content should already contain the title from the specific domain
-            // Extract first line (title) if available
-            $lines = explode("\n", $content);
-            if (!empty($lines[0]) && trim($lines[0]) !== '') {
-                $site_name = trim($lines[0]);
-                // Limit to reasonable length for site name
-                if (mb_strlen($site_name) > 100) {
-                    $site_name = mb_substr($site_name, 0, 100);
-                }
-            } else {
-                // Fallback to domain name (remove port if present)
-                $site_name = strtok($domain, ':');
-            }
-        } else {
-            $site_name = (string) get_bloginfo('name');
+        if ($connection === null) {
+            return mb_substr($content, 0, 160);
         }
-        
+
+        $site_name = self::homepage_site_name($settings, (string) $domain, $content);
+
         // Get website context (per-domain if multi-domain caching is enabled)
         $website_context = self::get_website_context($domain);
 
-        // 3. Try AI generation if configured
-        if ($provider !== '' && $model !== '' && $apiKey !== '' && $baseUrl !== '') {
-            try {
-                $context_section = '';
-                if ($website_context !== '') {
-                    $context_section = "\n\nWebsite Context (use this to understand the business/industry):\n" . $website_context;
-                }
-                
-                $prompt = "You are creating a <meta name=\"description\"> tag content for a website homepage.\n\n" .
-                          "CRITICAL REQUIREMENTS:\n" .
-                          "1. Language: Write in " . $targetLangName . ".\n" .
-                          "2. Length: EXACTLY 150-160 characters (not 180). This is the optimal length for search engines.\n" .
-                          "3. Content: Extract and use the PRIMARY KEYWORDS from the website content. Be SPECIFIC about what the company/site does.\n" .
-                          "4. NO generic phrases like 'hoogwaardige diensten', 'innovatieve oplossingen', 'expertise en kwaliteit', 'aansluiten bij uw behoeften'.\n" .
-                          "5. Include the company name (" . $site_name . ") if it fits naturally.\n" .
-                          "6. Be SPECIFIC: mention actual services, products, or unique value propositions mentioned in the content.\n" .
-                          "7. Include a subtle call-to-action (e.g., 'Ontdek...', 'Bekijk...', 'Vraag...') but keep it natural.\n" .
-                          "8. Write as if a professional SEO expert wrote it: keyword-rich, specific, compelling, and unique.\n" .
-                          "9. Output ONLY the meta description text. No quotes, no HTML tags, no explanations.\n\n" .
-                          "Website Content:\n" . $content . $context_section;
-
-                // Use cheaper model for meta descriptions when a reasoning model is selected.
-                $metaModel = (stripos($model, 'gpt-5') !== false || preg_match('/^o\d/i', $model)) ? 'gpt-4.1-mini' : $model;
-                $endpointPath = self::get_model_endpoint_path($metaModel);
-                $endpoint = rtrim($baseUrl, '/') . $endpointPath;
-                $body = [
-                    'model' => $metaModel,
-                    'messages' => [
-                        ['role' => 'system', 'content' => 'You are an expert SEO copywriter specializing in writing compelling, keyword-rich meta descriptions that drive click-through rates. You understand that generic descriptions hurt SEO performance.'],
-                        ['role' => 'user', 'content' => $prompt],
-                    ],
-                ];
-                $body = self::adjust_body_for_model($body, $metaModel, $provider);
-                if ($provider === 'openrouter' || ($provider === 'custom' && strpos($baseUrl, 'openrouter.ai') !== false)) {
-                    $body['user'] = !empty($domain) ? $domain : wp_parse_url(home_url(), PHP_URL_HOST);
-                }
-                if ($endpointPath === '/responses') {
-                    $body = self::convert_body_to_responses($body);
-                }
-
-                $headers = self::build_api_headers($apiKey, $provider, ['custom_api_url' => $baseUrl]);
-
-                $response = self::remote_api_post($endpoint, $headers, $body, 60);
-
-                // Auto-detect /responses API and retry once on 404
-                if (!is_wp_error($response) && (int) wp_remote_retrieve_response_code($response) === 404) {
-                    $errBody = (string) wp_remote_retrieve_body($response);
-                    if (self::is_responses_api_error($errBody)) {
-                        self::mark_model_responses_api($metaModel);
-                        $endpoint = rtrim($baseUrl, '/') . '/responses';
-                        $retryBody = [
-                            'model' => $metaModel,
-                            'messages' => [
-                                ['role' => 'system', 'content' => 'You are an expert SEO copywriter specializing in writing compelling, keyword-rich meta descriptions that drive click-through rates. You understand that generic descriptions hurt SEO performance.'],
-                                ['role' => 'user', 'content' => $prompt],
-                            ],
-                        ];
-                        $retryBody = self::adjust_body_for_model($retryBody, $metaModel, $provider);
-                        $body = self::convert_body_to_responses($retryBody);
-                        $response = self::remote_api_post($endpoint, $headers, $body, 60);
-                    }
-                }
-
-                if (is_wp_error($response)) {
-                    throw new \Exception(esc_html('API request failed: ' . $response->get_error_message()));
-                }
-                
-                $response_code = wp_remote_retrieve_response_code($response);
-                if ($response_code !== 200) {
-                    $response_body = wp_remote_retrieve_body($response);
-                    throw new \Exception(esc_html('API returned error code ' . $response_code . ': ' . $response_body));
-                }
-                
-                $response_body = wp_remote_retrieve_body($response);
-                $data = json_decode($response_body, true);
-                
-                $meta = self::extract_message_content($data);
-                if ($meta === null) {
-                    throw new \Exception('Invalid API response: missing content');
-                }
-                
-                $meta = trim($meta);
-                $meta = str_replace(["```json", "```JSON", "```"], '', $meta);
-                $meta = wp_strip_all_tags($meta);
-                $meta = trim($meta);
-                
-                if (empty($meta)) {
-                    throw new \Exception('API returned empty meta description');
-                }
-                
-                return $meta;
-            } catch (\Exception $e) {
-                // Re-throw exception so AJAX handler can show proper error message
-                throw $e;
-            }
-        }
-
-        // 4. Fallback only if AI is not configured
-        if ($provider === '' || $model === '' || $apiKey === '' || $baseUrl === '') {
-            return mb_substr($content, 0, 160);
+        // 3. AI generation; the caller shows the message of an exception
+        $context_section = '';
+        if ($website_context !== '') {
+            $context_section = "\n\nWebsite Context (use this to understand the business/industry):\n" . $website_context;
         }
         
-        // If AI is configured but failed, throw exception instead of using fallback
-        throw new \Exception('AI generation failed but no error was caught');
+        $prompt = "You are creating a <meta name=\"description\"> tag content for a website homepage.\n\n" .
+                  "CRITICAL REQUIREMENTS:\n" .
+                  "1. Language: Write in " . $targetLangName . ".\n" .
+                  "2. Length: EXACTLY 150-160 characters (not 180). This is the optimal length for search engines.\n" .
+                  "3. Content: Extract and use the PRIMARY KEYWORDS from the website content. Be SPECIFIC about what the company/site does.\n" .
+                  "4. NO generic phrases like 'hoogwaardige diensten', 'innovatieve oplossingen', 'expertise en kwaliteit', 'aansluiten bij uw behoeften'.\n" .
+                  "5. Include the company name (" . $site_name . ") if it fits naturally.\n" .
+                  "6. Be SPECIFIC: mention actual services, products, or unique value propositions mentioned in the content.\n" .
+                  "7. Include a subtle call-to-action (e.g., 'Ontdek...', 'Bekijk...', 'Vraag...') but keep it natural.\n" .
+                  "8. Write as if a professional SEO expert wrote it: keyword-rich, specific, compelling, and unique.\n" .
+                  "9. Output ONLY the meta description text. No quotes, no HTML tags, no explanations.\n\n" .
+                  "Website Content:\n" . $content . $context_section;
+
+        // Use cheaper model for meta descriptions when a reasoning model is selected.
+        if ($connection['provider'] !== WP_AI_PROVIDER && (stripos($connection['model'], 'gpt-5') !== false || preg_match('/^o\d/i', $connection['model']))) {
+            $connection['model'] = 'gpt-4.1-mini';
+        }
+        $response = self::post_homepage_prompt($connection, 'You are an expert SEO copywriter specializing in writing compelling, keyword-rich meta descriptions that drive click-through rates. You understand that generic descriptions hurt SEO performance.', $prompt, (string) $domain, 60);
+
+        if (is_wp_error($response)) {
+            throw new \Exception(esc_html('API request failed: ' . $response->get_error_message()));
+        }
+        
+        $response_code = wp_remote_retrieve_response_code($response);
+        if ($response_code !== 200) {
+            $response_body = wp_remote_retrieve_body($response);
+            throw new \Exception(esc_html('API returned error code ' . $response_code . ': ' . $response_body));
+        }
+        
+        $response_body = wp_remote_retrieve_body($response);
+        $data = json_decode($response_body, true);
+        
+        $meta = self::extract_message_content($data);
+        if ($meta === null) {
+            throw new \Exception('Invalid API response: missing content');
+        }
+        
+        $meta = trim($meta);
+        $meta = str_replace(["```json", "```JSON", "```"], '', $meta);
+        $meta = wp_strip_all_tags($meta);
+        $meta = trim($meta);
+        
+        if (empty($meta)) {
+            throw new \Exception('API returned empty meta description');
+        }
+        
+        return $meta;
     }
 }

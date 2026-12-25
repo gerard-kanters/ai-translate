@@ -127,6 +127,27 @@ function refresh_default_models(): void
     update_option(DEFAULT_MODELS_OPTION, $stored, false);
 }
 
+/**
+ * The first model that matches a preferred ID, in the order of preference. A dated variant such as
+ * claude-haiku-5-5-20260101 counts as the same model.
+ *
+ * @param string[] $models   Models that can be chosen.
+ * @param string[] $ids      Preferred model IDs, best first.
+ * @param string[] $patterns Regular expressions to try after those.
+ */
+function find_preferred_model(array $models, array $ids, array $patterns = []): ?string
+{
+    $exact = array_map(static fn(string $id): string => '/^' . preg_quote($id, '/') . '(?:-\d+)?$/i', $ids);
+    foreach (array_merge($exact, $patterns) as $pattern) {
+        foreach ($models as $model) {
+            if (preg_match($pattern, $model)) {
+                return $model;
+            }
+        }
+    }
+    return null;
+}
+
 /** Option holding the last model list each provider returned: provider => ['ids' => string[], 'ts' => int]. */
 const LIVE_MODELS_OPTION = 'ai_translate_live_models';
 

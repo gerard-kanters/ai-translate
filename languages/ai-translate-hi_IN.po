@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.3.12\n"
+"Project-Id-Version: AI Translate 2.4.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-11-07T10:59:49+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: ai-translate\n"
 
 #. Plugin Name of the plugin
-#: ai-translate.php includes/admin-page.php:1026 includes/admin-page.php:1027
+#: ai-translate.php includes/admin-page.php:950 includes/admin-page.php:951
 msgid "AI Translate"
 msgstr "AI Translate"
 
@@ -38,241 +38,221 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:228
+#: ai-translate.php:219
 msgid "Rate on WordPress.org"
 msgstr "WordPress.org पर रेट करें"
 
-#: ai-translate.php:309
-msgid "Instellingen"
+#: ai-translate.php:305
+msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: includes/admin-page.php:88 includes/admin-page.php:135
-#: includes/admin-page.php:248 includes/admin-page.php:682
-#: includes/admin-page.php:882 includes/admin-page.php:948
-msgid "Insufficient permissions to perform this action."
-msgstr "इस कार्रवाई को करने के लिए अपर्याप्त अनुमतियां।"
-
-#: includes/admin-page.php:95 includes/admin-page.php:142
-#: includes/admin-page.php:254 includes/admin-page.php:689
-#: includes/admin-page.php:889 includes/admin-page.php:955
-msgid "Security check failed (nonce). Refresh the page and try again."
-msgstr "सुरक्षा जाँच विफल रही (nonce)। पृष्ठ रीफ़्रेश करें और फिर कोशिश करें।"
-
-#: includes/admin-page.php:101 includes/admin-page.php:260
+#: includes/admin-page.php:93 includes/admin-page.php:242
 msgid "No language selected."
 msgstr "कोई भाषा नहीं चुनी गई।"
 
 #. translators: %1$s: string value, %2$s: number value
-#: includes/admin-page.php:113
+#: includes/admin-page.php:103
 msgid "Cache for language \"%1$s\" cleared. %2$d files removed."
 msgstr "भाषा \"%1$s\" के लिए कैश क्लियर कर दिया गया। %2$d फाइलें हटा दी गईं।"
 
-#: includes/admin-page.php:118
+#: includes/admin-page.php:108
 msgid "Error clearing cache:"
 msgstr "कैश क्लियर करने में त्रुटि:"
 
-#: includes/admin-page.php:149 includes/admin-page.php:696
+#: includes/admin-page.php:127
 msgid "No post ID provided."
 msgstr "कोई पोस्ट ID प्रदान नहीं किया गया।"
 
-#: includes/admin-page.php:156 includes/admin-page.php:703
+#: includes/admin-page.php:132
 msgid "Invalid post ID."
 msgstr "अमान्य पोस्ट ID."
 
-#: includes/admin-page.php:165 includes/admin-page.php:712
+#: includes/admin-page.php:136
 msgid "Post not found."
 msgstr "पोस्ट नहीं मिली।"
 
 #. translators: %s: string value
-#: includes/admin-page.php:194
+#: includes/admin-page.php:182
 msgid "Invalid file path: %s"
 msgstr "अमान्य फ़ाइल पथ: %s"
 
 #. translators: %s: string value
-#: includes/admin-page.php:205
+#: includes/admin-page.php:193
 msgid "Invalid file type: %s"
 msgstr "अमान्य फ़ाइल प्रकार: %s"
 
 #. translators: %s: string value
-#: includes/admin-page.php:213
+#: includes/admin-page.php:201
 msgid "Could not delete file: %s"
 msgstr "फ़ाइल नहीं हटा सका: %s"
 
 #. translators: %d: number value
-#: includes/admin-page.php:224
+#: includes/admin-page.php:212
 msgid "Cache deleted for %d languages"
 msgstr "%d भाषाओं के लिए कैश हटाया गया"
 
 #. translators: %1$s: number of languages warmed, %2$s: number skipped because already cached
-#: includes/admin-page.php:226 includes/admin-page.php:851
-#: includes/admin-page.php:1162
+#: includes/admin-page.php:214 includes/admin-page.php:855
+#: includes/admin-page.php:1085
 msgid "Warnings:"
 msgstr "चेतावनियाँ:"
 
-#: includes/admin-page.php:282
-msgid "Security check failed"
-msgstr "सुरक्षा जांच विफल हुई"
-
-#: includes/admin-page.php:288
-msgid "Insufficient permissions"
-msgstr "अपर्याप्त अनुमतियाँ"
-
-#: includes/admin-page.php:298
+#: includes/admin-page.php:271
 msgid "No cache file specified"
 msgstr "कोई कैश फ़ाइल निर्दिष्ट नहीं"
 
-#: includes/admin-page.php:311
+#: includes/admin-page.php:284
 msgid "Invalid cache file path"
 msgstr "अमान्य कैश फ़ाइल पथ"
 
-#: includes/admin-page.php:316
+#: includes/admin-page.php:289
 msgid "Cache file not found"
 msgstr "कैश फ़ाइल नहीं मिली"
 
-#: includes/admin-page.php:323 includes/admin-page.php:1156
+#: includes/admin-page.php:296 includes/admin-page.php:1079
 msgid "Failed to delete cache file"
 msgstr "कैश फ़ाइल हटाई नहीं जा सकी"
 
-#: includes/admin-page.php:332
+#: includes/admin-page.php:305
 msgid "Cache file deleted successfully"
 msgstr "कैश फ़ाइल सफलतापूर्वक हटाई गई"
 
-#: includes/admin-page.php:379 includes/admin-page.php:585
-#: includes/admin-page.php:753
+#: includes/admin-page.php:368 includes/admin-page.php:610
+#: includes/admin-page.php:754
 msgid "Could not generate post URL."
 msgstr "पोस्ट URL जनरेट नहीं किया जा सका।"
 
-#: includes/admin-page.php:500
+#: includes/admin-page.php:522
 msgid "Cache file not generated"
 msgstr "कैश फ़ाइल नहीं बनाई गई"
 
-#: includes/admin-page.php:509
+#: includes/admin-page.php:531
 msgid "lang directory missing"
 msgstr "भाषा डायरेक्टरी अनुपस्थित"
 
-#: includes/admin-page.php:514
+#: includes/admin-page.php:536
 msgid "no write occurred"
 msgstr "कोई लेखन नहीं हुआ"
 
-#: includes/admin-page.php:517
+#: includes/admin-page.php:539
 msgid "not writable"
 msgstr "लेखन योग्य नहीं"
 
-#: includes/admin-page.php:520
+#: includes/admin-page.php:542
 msgid "check logs"
 msgstr "लॉग जाँचें"
 
-#: includes/admin-page.php:546
+#: includes/admin-page.php:571
 msgid "Error page (404/500)"
 msgstr "त्रुटि पृष्ठ (404/500)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:558
+#: includes/admin-page.php:583
 msgid "HTTP %d (redirect)"
 msgstr "HTTP %d (रीडायरेक्ट)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:561 includes/admin-page.php:670
+#: includes/admin-page.php:586 includes/admin-page.php:695
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-#: includes/admin-page.php:656
+#: includes/admin-page.php:681
 msgid "Cache file not generated after successful request"
 msgstr "सफल अनुरोध के बाद कैश फ़ाइल उत्पन्न नहीं हुई"
 
-#: includes/admin-page.php:718
+#: includes/admin-page.php:719
 msgid "Only published posts can be cached."
 msgstr "केवल प्रकाशित पोस्ट ही कैश की जा सकती हैं।"
 
-#: includes/admin-page.php:726
+#: includes/admin-page.php:727
 msgid "This page is dynamic and is never cached."
 msgstr "यह पृष्ठ डायनामिक है और कभी कैश नहीं होता।"
 
-#: includes/admin-page.php:740
+#: includes/admin-page.php:741
 msgid "No languages configured."
 msgstr "कोई भाषा कॉन्फ़िगर नहीं है।"
 
-#: includes/admin-page.php:762
+#: includes/admin-page.php:763
 msgid "Invalid post URL."
 msgstr "अमान्य पोस्ट URL।"
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin-page.php:816 includes/admin-page.php:821
+#: includes/admin-page.php:820 includes/admin-page.php:825
 msgid "Error for %1$s: %2$s"
 msgstr "%1$s के लिए त्रुटि: %2$s"
 
 #. translators: %d: number value
-#: includes/admin-page.php:846
+#: includes/admin-page.php:850
 msgid "Cache warmed for %d languages"
 msgstr "%d भाषाओं के लिए कैश वार्म किया गया"
 
 #. translators: %d: number value
-#: includes/admin-page.php:848
+#: includes/admin-page.php:852
 msgid " (%d skipped)"
 msgstr " (%d छोड़ दिया गया)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:853
+#: includes/admin-page.php:857
 msgid " and %d more"
-msgstr " और %d अधिक"
+msgstr " और %d अन्य"
 
-#: includes/admin-page.php:933 includes/admin-page.php:1130
+#: includes/admin-page.php:911 includes/admin-page.php:1053
 msgid "Error generating context:"
 msgstr "संदर्भ उत्पन्न करने में त्रुटि:"
 
-#: includes/admin-page.php:996 includes/admin-page.php:1135
+#: includes/admin-page.php:922 includes/admin-page.php:1058
 msgid "Error generating meta description:"
 msgstr "मेटा विवरण उत्पन्न करने में त्रुटि:"
 
-#: includes/admin-page.php:1092
+#: includes/admin-page.php:1015
 msgid "Saving language settings..."
 msgstr "भाषा सेटिंग्स सहेजी जा रही हैं..."
 
-#: includes/admin-page.php:1093
+#: includes/admin-page.php:1016
 msgid "Languages saved"
 msgstr "भाषाएँ सहेजी गईं"
 
-#: includes/admin-page.php:1094
+#: includes/admin-page.php:1017
 msgid "Failed to save language settings"
 msgstr "भाषा सेटिंग्स सहेजी नहीं जा सकीं"
 
-#: includes/admin-page.php:1097
+#: includes/admin-page.php:1020
 msgid "Enter API Key first..."
 msgstr "पहले API कुंजी दर्ज करें..."
 
-#: includes/admin-page.php:1098
+#: includes/admin-page.php:1021
 msgid "Enter API Key first to load models."
 msgstr "मॉडल लोड करने के लिए पहले API कुंजी दर्ज करें।"
 
-#: includes/admin-page.php:1099
+#: includes/admin-page.php:1022
 msgid "Loading models..."
 msgstr "मॉडल लोड हो रहे हैं..."
 
-#: includes/admin-page.php:1100
+#: includes/admin-page.php:1023
 msgid "Models loaded successfully."
 msgstr "मॉडल सफलतापूर्वक लोड किए गए।"
 
-#: includes/admin-page.php:1101
+#: includes/admin-page.php:1024
 msgid "No models found"
 msgstr "कोई मॉडल नहीं मिला"
 
-#: includes/admin-page.php:1102 includes/admin-page.php:2584
+#: includes/admin-page.php:1025 includes/admin-page.php:2363
 msgid "Invalid key"
 msgstr "अमान्य कुंजी"
 
-#: includes/admin-page.php:1103
+#: includes/admin-page.php:1026
 msgid "Error loading models"
 msgstr "मॉडल लोड करने में त्रुटि"
 
-#: includes/admin-page.php:1104
+#: includes/admin-page.php:1027
 msgid "Select API Provider first..."
 msgstr "पहले API प्रदाता चुनें..."
 
-#: includes/admin-page.php:1105
+#: includes/admin-page.php:1028
 msgid "Select a model..."
 msgstr "मॉडल चुनें..."
 
-#: includes/admin-page.php:1106
+#: includes/admin-page.php:1029
 msgid ""
 "This model always thinks and that cannot be switched off. Thinking models "
 "have little benefit for translation and are usually slower and more "
@@ -282,135 +262,134 @@ msgstr ""
 "लाभ बहुत कम है और वे आमतौर पर धीमे और महँगे होते हैं।"
 
 #. translators: 1: input price, 2: output price, both in dollars per million tokens
-#: includes/admin-page.php:1108
+#: includes/admin-page.php:1031
 msgid "Price: $%1$s input / $%2$s output per million tokens."
 msgstr "मूल्य: इनपुट $%1$s / आउटपुट $%2$s प्रति दस लाख टोकन।"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1109 includes/admin-page.php:1166
-#: includes/admin-page.php:1899 includes/admin-page.php:2011
+#: includes/admin-page.php:1032 includes/admin-page.php:1089
+#: includes/admin-page.php:1691 includes/admin-page.php:1803
 msgid "Unknown error"
 msgstr "अज्ञात त्रुटि"
 
-#: includes/admin-page.php:1110
+#: includes/admin-page.php:1033
 msgid "Save your settings first before opening the menu editor."
 msgstr "मेनू संपादक खोलने से पहले अपनी सेटिंग्स सहेजें।"
 
-#: includes/admin-page.php:1111
+#: includes/admin-page.php:1034
 msgid "Request Key"
-msgstr "अनुरोध कुंजी"
+msgstr "कुंजी प्राप्त करें"
 
-#: includes/admin-page.php:1112
+#: includes/admin-page.php:1035
 msgid "Validating API settings..."
 msgstr "API सेटिंग्स सत्यापित की जा रही हैं..."
 
-#: includes/admin-page.php:1113
+#: includes/admin-page.php:1036
 msgid "Connection and model OK. API settings saved."
 msgstr "कनेक्शन और मॉडल ठीक हैं। API सेटिंग्स सहेजी गईं।"
 
-#: includes/admin-page.php:1114
+#: includes/admin-page.php:1037
 msgid "Validation failed"
 msgstr "सत्यापन विफल"
 
-#: includes/admin-page.php:1115
+#: includes/admin-page.php:1038
 msgid "Validation AJAX Error"
 msgstr "सत्यापन AJAX त्रुटि"
 
-#: includes/admin-page.php:1116
+#: includes/admin-page.php:1039
 msgid "Validate API settings"
 msgstr "API सेटिंग्स सत्यापित करें"
 
-#: includes/admin-page.php:1117 includes/admin-page.php:1272
+#: includes/admin-page.php:1040 includes/admin-page.php:1199
 msgid "Select..."
 msgstr "चुनें..."
 
-#: includes/admin-page.php:1118
+#: includes/admin-page.php:1041
 msgid "Enter model name manually"
 msgstr "मॉडल नाम मैन्युअल दर्ज करें"
 
-#: includes/admin-page.php:1119 includes/admin-page.php:2190
+#: includes/admin-page.php:1042 includes/admin-page.php:1953
 msgid "No cache files"
-msgstr "कोई कैश फाइल नहीं"
+msgstr "कोई कैश फ़ाइल नहीं"
 
-#: includes/admin-page.php:1120
+#: includes/admin-page.php:1043
 msgid "Security token not found. Refresh the page and try again."
 msgstr "सुरक्षा टोकन नहीं मिला। पृष्ठ रीफ़्रेश करें और फिर कोशिश करें।"
 
-#: includes/admin-page.php:1121
+#: includes/admin-page.php:1044
 msgid "Processing..."
 msgstr "प्रोसेस हो रहा है..."
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1122
+#: includes/admin-page.php:1045
 msgid "An error occurred while clearing the cache: %s"
 msgstr "कैश साफ़ करते समय त्रुटि हुई: %s"
 
 #. translators: %s: number of cache files
-#: includes/admin-page.php:1123
+#: includes/admin-page.php:1046
 msgid "%s files in cache"
 msgstr "कैश में %s फ़ाइलें"
 
 #. translators: %s: number of cache files
-#: includes/admin-page.php:1124
+#: includes/admin-page.php:1047
 msgid "Note: Enter API Key to use translation functionality."
 msgstr "नोट: अनुवाद सुविधा उपयोग करने के लिए API कुंजी दर्ज करें।"
 
-#: includes/admin-page.php:1125
+#: includes/admin-page.php:1048
 msgid "Please configure API key first"
 msgstr "पहले API कुंजी कॉन्फ़िगर करें"
 
-#: includes/admin-page.php:1126
+#: includes/admin-page.php:1049
 msgid ""
 "The context field already has content. Do you want to replace it with a "
 "generated suggestion?"
-msgstr ""
-"कॉन्टेक्स्ट फ़ील्ड में पहले से सामग्री है। क्या आप इसे जेनरेट किए गए सुझाव से बदलना चाहते हैं?"
+msgstr "संदर्भ फ़ील्ड में पहले से सामग्री है। क्या आप इसे जेनरेट किए गए सुझाव से बदलना चाहते हैं?"
 
-#: includes/admin-page.php:1127
+#: includes/admin-page.php:1050
 msgid "Generating context from homepage..."
-msgstr "होमपेज से कॉन्टेक्स्ट जेनरेट हो रहा है..."
+msgstr "होमपेज से संदर्भ जेनरेट हो रहा है..."
 
-#: includes/admin-page.php:1128
+#: includes/admin-page.php:1051
 msgid "Context generated successfully!"
-msgstr "कॉन्टेक्स्ट सफलतापूर्वक जेनरेट हुआ!"
+msgstr "संदर्भ सफलतापूर्वक जेनरेट हुआ!"
 
-#: includes/admin-page.php:1129
+#: includes/admin-page.php:1052
 msgid "Failed to generate context"
-msgstr "कॉन्टेक्स्ट जेनरेट नहीं हो सका"
+msgstr "संदर्भ जेनरेट नहीं हो सका"
 
-#: includes/admin-page.php:1131
+#: includes/admin-page.php:1054
 msgid ""
 "The meta description field already has content. Do you want to replace it "
 "with a generated suggestion?"
 msgstr ""
 "मेटा विवरण फ़ील्ड में पहले से सामग्री है। क्या आप इसे जेनरेट किए गए सुझाव से बदलना चाहते हैं?"
 
-#: includes/admin-page.php:1132
+#: includes/admin-page.php:1055
 msgid "Generating meta description from homepage..."
 msgstr "होमपेज से मेटा विवरण जेनरेट हो रहा है..."
 
-#: includes/admin-page.php:1133
+#: includes/admin-page.php:1056
 msgid "Meta description generated successfully!"
 msgstr "मेटा विवरण सफलतापूर्वक जेनरेट हुआ!"
 
-#: includes/admin-page.php:1134
+#: includes/admin-page.php:1057
 msgid "Failed to generate meta description"
 msgstr "मेटा विवरण जेनरेट नहीं हो सका"
 
 #. translators: %s: HTTP status code
-#: includes/admin-page.php:1136
+#: includes/admin-page.php:1059
 msgid "Server response was not ok: %s"
 msgstr "सर्वर प्रतिक्रिया ठीक नहीं थी: %s"
 
-#: includes/admin-page.php:1146
+#: includes/admin-page.php:1069
 msgid "Loading cached URLs..."
 msgstr "कैश किए गए URL लोड हो रहे हैं..."
 
-#: includes/admin-page.php:1147
+#: includes/admin-page.php:1070
 msgid "Could not load cached URLs. Please try again."
 msgstr "कैश किए गए URL लोड नहीं किए जा सके। कृपया पुनः प्रयास करें।"
 
-#: includes/admin-page.php:1148
+#: includes/admin-page.php:1071
 msgid ""
 "Request timed out. The site may have many cache files. Please try again or "
 "use the rescan function."
@@ -418,99 +397,99 @@ msgstr ""
 "अनुरोध का समय समाप्त हो गया। साइट में कई कैश फ़ाइलें हो सकती हैं। कृपया पुनः प्रयास करें या "
 "रीस्कैन फ़ंक्शन का उपयोग करें।"
 
-#: includes/admin-page.php:1149
+#: includes/admin-page.php:1072
 msgid "No cached pages for this language."
 msgstr "इस भाषा के लिए कोई कैश किया गया पृष्ठ नहीं है।"
 
-#: includes/admin-page.php:1150
+#: includes/admin-page.php:1073
 msgid "Show cached URLs"
 msgstr "कैश किए गए URL दिखाएँ"
 
-#: includes/admin-page.php:1151
+#: includes/admin-page.php:1074
 msgid "Hide cached URLs"
 msgstr "कैश किए गए URL छिपाएँ"
 
 #. translators: %1$s: number of shown entries, %2$s: total number of entries
-#: includes/admin-page.php:1152
+#: includes/admin-page.php:1075
 msgid "Showing first %1$s of %2$s entries"
-msgstr "पहले %1$s को %2$s प्रविष्टियों में से दिखा रहा है"
+msgstr "%2$s में से पहली %1$s प्रविष्टियाँ"
 
 #. translators: %1$s: number of shown entries, %2$s: total number of entries
-#: includes/admin-page.php:1153
+#: includes/admin-page.php:1076
 msgid "Delete file"
-msgstr "फ़ाइल मिटाएँ"
+msgstr "फ़ाइल हटाएँ"
 
-#: includes/admin-page.php:1154
+#: includes/admin-page.php:1077
 msgid "Deleting..."
-msgstr "मिटा रहा है..."
+msgstr "हटाया जा रहा है..."
 
-#: includes/admin-page.php:1155
+#: includes/admin-page.php:1078
 msgid "Are you sure you want to delete this cache file?"
 msgstr "क्या आप वाकई यह कैश फ़ाइल हटाना चाहते हैं?"
 
-#: includes/admin-page.php:1157
+#: includes/admin-page.php:1080
 msgid "Are you sure you want to delete the cache for this page?"
 msgstr "क्या आप वाकई इस पृष्ठ का कैश हटाना चाहते हैं?"
 
-#: includes/admin-page.php:1158
+#: includes/admin-page.php:1081
 msgid "Error: AJAX URL not found. Please refresh the page and try again."
 msgstr "त्रुटि: AJAX URL नहीं मिला। पृष्ठ रीफ़्रेश करें और फिर कोशिश करें।"
 
-#: includes/admin-page.php:1159
+#: includes/admin-page.php:1082
 msgid "Warming..."
 msgstr "वार्म हो रहा है..."
 
 #. translators: %1$s: languages processed so far, %2$s: total languages
-#: includes/admin-page.php:1160
+#: includes/admin-page.php:1083
 msgid "Warming... %1$s / %2$s"
 msgstr "वार्म हो रहा है... %1$s / %2$s"
 
 #. translators: %1$s: number of languages warmed, %2$s: number skipped because already cached
-#: includes/admin-page.php:1161
+#: includes/admin-page.php:1084
 msgid "Cache warmed for %1$s languages (%2$s skipped)"
 msgstr "%1$s भाषाओं के लिए कैश वार्म किया गया (%2$s छोड़ी गईं)"
 
 #. translators: %1$s: cached language count, %2$s: total languages
-#: includes/admin-page.php:1163 includes/admin-page.php:2366
+#: includes/admin-page.php:1086 includes/admin-page.php:2129
 msgid "%1$s of %2$s"
-msgstr "%1$s में से %2$s"
+msgstr "%2$s में से %1$s"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1164
+#: includes/admin-page.php:1087
 msgid "Error: %s"
 msgstr "त्रुटि: %s"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1165
+#: includes/admin-page.php:1088
 msgid "AJAX error: %s"
 msgstr "AJAX त्रुटि: %s"
 
-#: includes/admin-page.php:1179
+#: includes/admin-page.php:1102
 msgid "API Settings"
 msgstr "API सेटिंग्स"
 
-#: includes/admin-page.php:1185
+#: includes/admin-page.php:1108
 msgid "API Provider"
 msgstr "API प्रदाता"
 
-#: includes/admin-page.php:1192
+#: includes/admin-page.php:1115
 msgid "— Select provider —"
 msgstr "— प्रदाता चुनें —"
 
-#: includes/admin-page.php:1198 includes/admin-page.php:1541
-#: includes/admin-page.php:1886
+#: includes/admin-page.php:1121 includes/admin-page.php:1384
+#: includes/admin-page.php:1678
 msgid "Note:"
 msgstr "नोट:"
 
-#: includes/admin-page.php:1198
+#: includes/admin-page.php:1121
 msgid ""
 "Reasoning/thinking is turned off when the provider allows it (otherwise the "
 "lowest supported effort is used) to keep translations fast and cheap."
 msgstr ""
 "जब प्रदाता अनुमति देता है तो reasoning/thinking बंद रहता है (अन्यथा न्यूनतम समर्थित "
-"effort उपयोग होता है) ताकि अनुवाद तेज़ और सस्ते रहें।"
+"स्तर उपयोग होता है) ताकि अनुवाद तेज़ और सस्ते रहें।"
 
-#: includes/admin-page.php:1214
+#: includes/admin-page.php:1139
 msgid ""
 "Enter the base URL of your API provider, or pick a known one with the arrow. "
 "The plugin appends /chat/completions automatically."
@@ -518,27 +497,47 @@ msgstr ""
 "अपने API प्रदाता का बेस URL दर्ज करें या तीर से कोई ज्ञात URL चुनें। प्लगइन अपने आप /chat/"
 "completions जोड़ देता है।"
 
-#: includes/admin-page.php:1240
+#: includes/admin-page.php:1166
 msgid "API Key"
-msgstr "API की (Key)"
+msgstr "API कुंजी"
 
-#: includes/admin-page.php:1259
+#: includes/admin-page.php:1185
 msgid "Translation Model"
 msgstr "अनुवाद मॉडल"
 
-#: includes/admin-page.php:1268
+#: includes/admin-page.php:1195
 msgid "— Select model —"
 msgstr "— मॉडल चुनें —"
 
-#: includes/admin-page.php:1275
+#: includes/admin-page.php:1205
 msgid "E.g.: deepseek-chat, gpt-4o, ..."
 msgstr "जैसे: deepseek-chat, gpt-4o, ..."
 
-#: includes/admin-page.php:1295
+#: includes/admin-page.php:1217
+msgid "Zero Data Retention"
+msgstr "Zero Data Retention (डेटा संग्रहण नहीं)"
+
+#: includes/admin-page.php:1222
+msgid "Only use OpenRouter providers that do not store prompts or translations"
+msgstr ""
+"केवल ऐसे OpenRouter प्रदाताओं का उपयोग करें जो प्रॉम्प्ट या अनुवाद संग्रहीत नहीं करते"
+
+#: includes/admin-page.php:1225
+msgid ""
+"Applies to OpenRouter only, and is sent with every request of this plugin. "
+"Not every model has such a provider: when you switch this on, the chosen "
+"model is tested first. A model without one cannot be used while this is on."
+msgstr ""
+"यह केवल OpenRouter पर लागू होता है और इस प्लगइन के हर अनुरोध के साथ भेजा जाता है। हर "
+"मॉडल के लिए ऐसा प्रदाता नहीं होता: इसे चालू करने पर पहले चुने गए मॉडल का परीक्षण होता "
+"है। जिस मॉडल के लिए ऐसा प्रदाता नहीं है, उसका उपयोग इसके चालू रहने तक नहीं किया जा "
+"सकता।"
+
+#: includes/admin-page.php:1241
 msgid "Language Settings"
 msgstr "भाषा सेटिंग्स"
 
-#: includes/admin-page.php:1297
+#: includes/admin-page.php:1243
 msgid ""
 "Select the default language for your site and which languages should be "
 "available in the language switcher. Detectable languages will be used if a "
@@ -548,43 +547,31 @@ msgstr ""
 "चाहिए। यदि किसी विज़िटर की ब्राउज़र प्राथमिकता मेल खाती है, तो पहचान योग्य भाषाओं का "
 "उपयोग किया जाएगा, लेकिन वे स्विचर में नहीं दिखेंगी।"
 
-#: includes/admin-page.php:1304
+#: includes/admin-page.php:1250
 msgid "Default Language"
 msgstr "डिफ़ॉल्ट भाषा"
 
-#: includes/admin-page.php:1311
+#: includes/admin-page.php:1257
 msgid "— Select default language —"
 msgstr "— डिफ़ॉल्ट भाषा चुनें —"
 
-#: includes/admin-page.php:1314
+#: includes/admin-page.php:1260
 msgid "Current"
 msgstr "वर्तमान"
 
-#: includes/admin-page.php:1326
+#: includes/admin-page.php:1272
 msgid "Enabled Languages (in Switcher)"
 msgstr "सक्षम भाषाएं (स्विचर में)"
 
-#: includes/admin-page.php:1349 includes/admin-page.php:1413
-msgid "Instant save"
-msgstr "तुरंत सहेजें"
-
-#: includes/admin-page.php:1351 includes/admin-page.php:1415
-msgid "Enable all"
-msgstr "सभी सक्षम करें"
-
-#: includes/admin-page.php:1352 includes/admin-page.php:1416
-msgid "Disable all"
-msgstr "सभी अक्षम करें"
-
-#: includes/admin-page.php:1375
+#: includes/admin-page.php:1274
 msgid "Languages selected here will appear in the language switcher."
 msgstr "यहां चुनी गई भाषाएं भाषा स्विचर में दिखाई देंगी।"
 
-#: includes/admin-page.php:1383
+#: includes/admin-page.php:1281
 msgid "Detectable Languages (Auto-Translate)"
 msgstr "पहचान योग्य भाषाएं (ऑटो-अनुवाद)"
 
-#: includes/admin-page.php:1439
+#: includes/admin-page.php:1283
 msgid ""
 "If a visitor's browser language matches one of these, the site will be "
 "automatically translated (if enabled), but these languages won't show in the "
@@ -593,31 +580,31 @@ msgstr ""
 "यदि किसी विज़िटर की ब्राउज़र भाषा इनमें से किसी से मेल खाती है, तो साइट स्वचालित रूप से "
 "अनुवादित हो जाएगी (यदि सक्षम है), लेकिन ये भाषाएं स्विचर में नहीं दिखेंगी।"
 
-#: includes/admin-page.php:1448
+#: includes/admin-page.php:1291
 msgid "Language Switcher Position"
 msgstr "भाषा स्विचर की स्थिति"
 
-#: includes/admin-page.php:1453
+#: includes/admin-page.php:1296
 msgid "Bottom Left Corner"
 msgstr "नीचे बायाँ कोना"
 
-#: includes/admin-page.php:1454
+#: includes/admin-page.php:1297
 msgid "Bottom Right Corner"
 msgstr "नीचे दायाँ कोना"
 
-#: includes/admin-page.php:1455
+#: includes/admin-page.php:1298
 msgid "Top Left Corner"
 msgstr "ऊपर बायाँ कोना"
 
-#: includes/admin-page.php:1456
+#: includes/admin-page.php:1299
 msgid "Top Right Corner"
 msgstr "ऊपर दायाँ कोना"
 
-#: includes/admin-page.php:1457
+#: includes/admin-page.php:1300
 msgid "Hidden - Add manually via Appearance > Menus"
-msgstr "छिपा हुआ - मैन्युअल रूप से Appearance > Menus के माध्यम से जोड़ें"
+msgstr "छिपा हुआ - दिखावट > मेनू से मैन्युअल रूप से जोड़ें"
 
-#: includes/admin-page.php:1467
+#: includes/admin-page.php:1310
 msgid ""
 "Choose where the language switcher appears on your website. A corner "
 "position shows a floating switcher; the \"Hidden\" option disables the "
@@ -628,55 +615,56 @@ msgstr ""
 "है; \"छिपा हुआ\" फ़्लोटिंग स्विचर बंद कर देता है ताकि आप नेविगेशन मेनू में भाषा स्विचर जोड़ "
 "सकें। एक समय में केवल एक विधि सक्रिय रहती है।"
 
-#: includes/admin-page.php:1468
+#: includes/admin-page.php:1311
 msgid "Open Menu Editor"
 msgstr "मेनू एडिटर खोलें"
 
-#: includes/admin-page.php:1468
+#: includes/admin-page.php:1311
 msgid "Add language switcher to your navigation menus"
 msgstr "अपने नेविगेशन मेनू में भाषा स्विचर जोड़ें"
 
-#: includes/admin-page.php:1483
+#: includes/admin-page.php:1326
 msgid "Cache Settings"
 msgstr "कैश सेटिंग्स"
 
-#: includes/admin-page.php:1489
+#: includes/admin-page.php:1332
 msgid "Cache Duration (days)"
 msgstr "कैश अवधि (दिन)"
 
-#: includes/admin-page.php:1510
+#: includes/admin-page.php:1353
 msgid "days"
 msgstr "दिन"
 
-#: includes/admin-page.php:1511
+#: includes/admin-page.php:1354
 msgid "minimum 14 days"
 msgstr "न्यूनतम 14 दिन"
 
-#: includes/admin-page.php:1518
+#: includes/admin-page.php:1361
 msgid "Keep URL Slugs in English"
 msgstr "URL स्लग को अंग्रेज़ी में रखें"
 
-#: includes/admin-page.php:1523
+#: includes/admin-page.php:1366
 msgid ""
 "Keep URL slugs in English instead of translating them to target languages"
 msgstr "URL स्लग को लक्ष्य भाषाओं में अनुवाद करने के बजाय अंग्रेज़ी में रखें"
 
-#: includes/admin-page.php:1524
+#: includes/admin-page.php:1367
 msgid ""
 "When enabled, URLs will remain consistent across languages (e.g., /zh/cv-"
 "tips/ instead of /zh/简历技巧/)."
 msgstr ""
-"सक्षम होने पर, URL भाषाओं में सुसंगत बने रहेंगे (जैसे, /zh/cv-tips/ बजाय /zh/简历技巧/)।"
+"सक्षम होने पर, URL सभी भाषाओं में एक जैसे रहेंगे (जैसे, /zh/简历技巧/ के बजाय /zh/cv-"
+"tips/)।"
 
-#: includes/admin-page.php:1531
+#: includes/admin-page.php:1374
 msgid "Auto-Clear Pages on Menu Update"
 msgstr "मेनू अपडेट पर पेजों को ऑटो-क्लियर करें"
 
-#: includes/admin-page.php:1538
+#: includes/admin-page.php:1381
 msgid "Automatically clear all page caches when menu items are updated"
 msgstr "मेनू आइटम अपडेट होने पर सभी पेज कैश को स्वचालित रूप से क्लियर करें"
 
-#: includes/admin-page.php:1542
+#: includes/admin-page.php:1385
 msgid ""
 "Menu translation caches (transients) are ALWAYS cleared when you update "
 "menus, regardless of this setting."
@@ -684,11 +672,11 @@ msgstr ""
 "जब आप मेनू अपडेट करते हैं, तो मेनू अनुवाद कैश (transients) हमेशा क्लियर हो जाते हैं, चाहे यह "
 "सेटिंग कुछ भी हो।"
 
-#: includes/admin-page.php:1544
+#: includes/admin-page.php:1387
 msgid "When enabled:"
 msgstr "सक्षम होने पर:"
 
-#: includes/admin-page.php:1545
+#: includes/admin-page.php:1388
 msgid ""
 "All translated page HTML caches will also be cleared. Menu changes are "
 "visible immediately, but requires re-translating pages on next visit "
@@ -698,11 +686,11 @@ msgstr ""
 "अगली विज़िट पर पेजों को फिर से अनुवाद करने की आवश्यकता होती है (कई भाषाओं वाली बड़ी "
 "साइटों के लिए महंगा)।"
 
-#: includes/admin-page.php:1547
+#: includes/admin-page.php:1390
 msgid "When disabled:"
 msgstr "अक्षम होने पर:"
 
-#: includes/admin-page.php:1548
+#: includes/admin-page.php:1391
 msgid ""
 "Only menu caches are cleared. Page HTML caches remain. Menu changes in "
 "already-cached pages will only be visible after cache expires or manual "
@@ -712,28 +700,28 @@ msgstr ""
 "परिवर्तन केवल कैश समाप्त होने या कैश टैब के माध्यम से मैन्युअल रूप से क्लियर करने के बाद ही "
 "दिखाई देंगे।"
 
-#: includes/admin-page.php:1556
+#: includes/admin-page.php:1399
 msgid "Multi-Domain Caching"
 msgstr "मल्टी-डोमेन कैशिंग"
 
-#: includes/admin-page.php:1563
+#: includes/admin-page.php:1406
 msgid "Enable separate cache per domain"
 msgstr "प्रति डोमेन अलग कैश सक्षम करें"
 
-#: includes/admin-page.php:1566
+#: includes/admin-page.php:1409
 msgid ""
 "When enabled, each domain will have its own cache directory named after the "
 "site name. This prevents cache conflicts when multiple domains share the "
 "same WordPress installation."
 msgstr ""
-"सक्षम होने पर, प्रत्येक डोमेन की अपनी कैश निर्देशिका होगी जिसका नाम साइट के नाम पर "
-"होगा। यह तब कैश संघर्षों को रोकता है जब कई डोमेन एक ही वर्डप्रेस इंस्टॉलेशन साझा करते हैं।"
+"सक्षम होने पर, प्रत्येक डोमेन की साइट के नाम वाली अपनी कैश डायरेक्टरी होगी। इससे एक ही "
+"WordPress इंस्टॉलेशन साझा करने वाले कई डोमेन के बीच कैश का टकराव नहीं होता।"
 
-#: includes/admin-page.php:1574 includes/admin-page.php:1581
+#: includes/admin-page.php:1417 includes/admin-page.php:1424
 msgid "Stop translations (except cache invalidation)"
 msgstr "अनुवाद रोकें (कैश अमान्यकरण को छोड़कर)"
 
-#: includes/admin-page.php:1584
+#: includes/admin-page.php:1427
 msgid ""
 "When enabled, new translations via API will be blocked. Translations will "
 "only occur when cached pages expire and need to be refreshed."
@@ -741,16 +729,16 @@ msgstr ""
 "सक्षम होने पर, API के माध्यम से नए अनुवाद ब्लॉक कर दिए जाएंगे। अनुवाद केवल तभी होंगे जब "
 "कैश किए गए पेज समाप्त हो जाएंगे और उन्हें रीफ्रेश करने की आवश्यकता होगी।"
 
-#: includes/admin-page.php:1592
+#: includes/admin-page.php:1435
 msgid "Translate new pages in the background"
 msgstr "नए पेज पृष्ठभूमि में अनुवाद करें"
 
-#: includes/admin-page.php:1599
+#: includes/admin-page.php:1442
 msgid ""
 "Translate a page in all languages right after it is published or updated"
 msgstr "पेज को प्रकाशित या अपडेट करने के तुरंत बाद सभी भाषाओं में अनुवाद करें"
 
-#: includes/admin-page.php:1602
+#: includes/admin-page.php:1445
 msgid ""
 "Visitors then get the translated page straight away instead of waiting for "
 "the first translation. This uses your translation service for every enabled "
@@ -759,19 +747,19 @@ msgstr ""
 "आगंतुकों को पहले अनुवाद की प्रतीक्षा किए बिना तुरंत अनुवादित पेज मिलता है। इसमें हर बार "
 "सहेजने के बाद सभी सक्षम भाषाओं के लिए आपकी अनुवाद सेवा का उपयोग होता है।"
 
-#: includes/admin-page.php:1618
+#: includes/admin-page.php:1461
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/admin-page.php:1624
+#: includes/admin-page.php:1467
 msgid "Product Names"
 msgstr "उत्पाद नाम"
 
-#: includes/admin-page.php:1630
+#: includes/admin-page.php:1473
 msgid "Do not translate product names"
 msgstr "उत्पाद नामों का अनुवाद न करें"
 
-#: includes/admin-page.php:1633
+#: includes/admin-page.php:1476
 msgid ""
 "When enabled, product names stay in the original language on product pages, "
 "listings and cart tables — useful for brand names and SKUs. Clear the page "
@@ -780,57 +768,59 @@ msgstr ""
 "सक्षम होने पर उत्पाद पृष्ठों, सूचियों और कार्ट तालिकाओं में उत्पाद नाम मूल भाषा में रहते हैं — "
 "ब्रांड नामों और SKU के लिए उपयोगी। यह सेटिंग बदलने के बाद पेज कैश साफ़ करें।"
 
-#: includes/admin-page.php:1649
+#: includes/admin-page.php:1492
 msgid "Advanced Settings"
 msgstr "उन्नत सेटिंग्स"
 
-#: includes/admin-page.php:1657
+#: includes/admin-page.php:1500
 msgid "Names that are not translated"
 msgstr "नाम जिनका अनुवाद नहीं होता"
 
-#: includes/admin-page.php:1663
-msgid "One name per line, for example a brand or product name. It stays the same in every language and is written as you enter it here; upper and lower case in your texts do not matter. Clear the page cache after changing this list."
-msgstr "प्रति पंक्ति एक नाम, जैसे ब्रांड या उत्पाद का नाम। यह हर भाषा में वही रहता है और वैसे ही लिखा जाता है जैसा आप यहाँ दर्ज करते हैं; आपके पाठ में बड़े और छोटे अक्षरों से फर्क नहीं पड़ता। यह सूची बदलने के बाद पेज कैश साफ़ करें।"
+#: includes/admin-page.php:1506
+msgid ""
+"One name per line, for example a brand or product name. It stays the same in "
+"every language and is written as you enter it here; upper and lower case in "
+"your texts do not matter. Clear the page cache after changing this list."
+msgstr ""
+"प्रति पंक्ति एक नाम, जैसे ब्रांड या उत्पाद का नाम। यह हर भाषा में वही रहता है और वैसे ही "
+"लिखा जाता है जैसा आप यहाँ दर्ज करते हैं; आपके पाठ में बड़े और छोटे अक्षरों से फर्क नहीं पड़ता। "
+"यह सूची बदलने के बाद पेज कैश साफ़ करें।"
 
-#: includes/admin-page.php:1675
+#: includes/admin-page.php:1516
 msgid "Homepage Meta Description"
 msgstr "होमपेज मेटा विवरण"
 
-#: includes/admin-page.php:1704 includes/admin-page.php:1755
-msgid "Active domain:"
-msgstr "सक्रिय डोमेन:"
-
-#: includes/admin-page.php:1711
-msgid ""
-"Enter the specific meta description for the homepage for the current domain "
-"(in the default language). This will override the site tagline or generated "
-"excerpt on the homepage."
-msgstr ""
-"वर्तमान डोमेन (डिफ़ॉल्ट भाषा में) के लिए होमपेज के लिए विशिष्ट मेटा विवरण दर्ज करें। यह "
-"होमपेज पर साइट टैगलाइन या जेनरेट किए गए अंश को ओवरराइड कर देगा।"
-
-#: includes/admin-page.php:1713
+#: includes/admin-page.php:1522
 msgid ""
 "Enter the specific meta description for the homepage (in the default "
 "language). This will override the site tagline or generated excerpt on the "
 "homepage."
 msgstr ""
-"होमपेज (डिफ़ॉल्ट भाषा में) के लिए विशिष्ट मेटा विवरण दर्ज करें। यह होमपेज पर साइट टैगलाइन "
-"या जेनरेट किए गए अंश को ओवरराइड कर देगा।"
+"होमपेज के लिए विशिष्ट मेटा विवरण दर्ज करें (डिफ़ॉल्ट भाषा में)। होमपेज पर यह साइट टैगलाइन "
+"या जेनरेट किए गए अंश की जगह लेगा।"
 
-#: includes/admin-page.php:1715
+#: includes/admin-page.php:1523
+msgid ""
+"Enter the specific meta description for the homepage for the current domain "
+"(in the default language). This will override the site tagline or generated "
+"excerpt on the homepage."
+msgstr ""
+"वर्तमान डोमेन के होमपेज के लिए विशिष्ट मेटा विवरण दर्ज करें (डिफ़ॉल्ट भाषा में)। होमपेज पर "
+"यह साइट टैगलाइन या जेनरेट किए गए अंश की जगह लेगा।"
+
+#: includes/admin-page.php:1525
 msgid "Generate Meta Description"
 msgstr "मेटा विवरण जेनरेट करें"
 
-#: includes/admin-page.php:1726
+#: includes/admin-page.php:1535
 msgid "Website Context"
 msgstr "वेबसाइट संदर्भ"
 
-#: includes/admin-page.php:1760
+#: includes/admin-page.php:1540
 msgid "Describe your website, business, or organization. For example:"
 msgstr "अपनी वेबसाइट, व्यवसाय या संगठन का वर्णन करें। उदाहरण के लिए:"
 
-#: includes/admin-page.php:1761
+#: includes/admin-page.php:1541
 msgid ""
 "We are a healthcare technology company specializing in patient management "
 "systems. Our services include electronic health records, appointment "
@@ -841,11 +831,11 @@ msgstr ""
 "सेवाओं में इलेक्ट्रॉनिक स्वास्थ्य रिकॉर्ड, अपॉइंटमेंट शेड्यूलिंग और टेलीमेडिसिन समाधान शामिल हैं। "
 "हम पूरे यूरोप में अस्पतालों, क्लीनिकों और स्वास्थ्य सेवा प्रदाताओं को सेवा प्रदान करते हैं।"
 
-#: includes/admin-page.php:1762
+#: includes/admin-page.php:1542
 msgid "Or:"
 msgstr "या:"
 
-#: includes/admin-page.php:1763
+#: includes/admin-page.php:1543
 msgid ""
 "This is a personal blog about sustainable gardening and organic farming "
 "techniques. I share tips, tutorials, and experiences from my own garden."
@@ -853,15 +843,7 @@ msgstr ""
 "यह टिकाऊ बागवानी और जैविक खेती तकनीकों के बारे में एक व्यक्तिगत ब्लॉग है। मैं अपने बगीचे से "
 "सुझाव, ट्यूटोरियल और अनुभव साझा करता हूं।"
 
-#: includes/admin-page.php:1766
-msgid ""
-"Provide context about your website or business for the current domain to "
-"help the AI generate more accurate and contextually appropriate translations."
-msgstr ""
-"AI को अधिक सटीक और संदर्भ के अनुसार उपयुक्त अनुवाद उत्पन्न करने में मदद करने के लिए वर्तमान "
-"डोमेन के लिए अपनी वेबसाइट या व्यवसाय के बारे में संदर्भ प्रदान करें।"
-
-#: includes/admin-page.php:1768
+#: includes/admin-page.php:1544
 msgid ""
 "Provide context about your website or business to help the AI generate more "
 "accurate and contextually appropriate translations. "
@@ -869,94 +851,116 @@ msgstr ""
 "AI को अधिक सटीक और संदर्भ के अनुसार उपयुक्त अनुवाद उत्पन्न करने में मदद करने के लिए अपनी "
 "वेबसाइट या व्यवसाय के बारे में संदर्भ प्रदान करें।"
 
-#: includes/admin-page.php:1770
+#: includes/admin-page.php:1545
+msgid ""
+"Provide context about your website or business for the current domain to "
+"help the AI generate more accurate and contextually appropriate translations."
+msgstr ""
+"AI को अधिक सटीक और संदर्भ के अनुसार उपयुक्त अनुवाद उत्पन्न करने में मदद करने के लिए वर्तमान "
+"डोमेन के लिए अपनी वेबसाइट या व्यवसाय के बारे में संदर्भ प्रदान करें।"
+
+#: includes/admin-page.php:1547
 msgid "Generate Context from Homepage"
 msgstr "होमपेज से संदर्भ जेनरेट करें"
 
+#: includes/admin-page.php:1572
+msgid "Instant save"
+msgstr "तुरंत सहेजें"
+
+#: includes/admin-page.php:1574
+msgid "Enable all"
+msgstr "सभी सक्षम करें"
+
+#: includes/admin-page.php:1575
+msgid "Disable all"
+msgstr "सभी अक्षम करें"
+
+#: includes/admin-page.php:1612
+msgid "Active domain:"
+msgstr "सक्रिय डोमेन:"
+
 #. translators: %s: string value
-#: includes/admin-page.php:1879
+#: includes/admin-page.php:1671
 msgid "Cache for language %s cleared."
 msgstr "भाषा %s का कैश साफ़ किया गया।"
 
 #. translators: %d: number value
-#: includes/admin-page.php:1882
+#: includes/admin-page.php:1674
 msgid "Files removed: %d"
 msgstr "फ़ाइलें निकाली गईं: %d"
 
 #. translators: %d: number value
-#: includes/admin-page.php:1883
+#: includes/admin-page.php:1675
 msgid "Remaining files: %d"
 msgstr "शेष फ़ाइलें: %d"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1893
+#: includes/admin-page.php:1685
 msgid "No cache files found for language %s."
 msgstr "भाषा %s के लिए कोई कैश फ़ाइल नहीं मिली।"
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin-page.php:1902
+#: includes/admin-page.php:1694
 msgid "Error clearing cache for language %1$s: %2$s"
 msgstr "भाषा %1$s का कैश साफ़ करते समय त्रुटि: %2$s"
 
-#: includes/admin-page.php:1921 includes/admin-page.php:1941
+#: includes/admin-page.php:1713 includes/admin-page.php:1733
 msgid "Clear all language caches"
 msgstr "सभी भाषा कैश क्लियर करें"
 
-#: includes/admin-page.php:1922
+#: includes/admin-page.php:1714
 msgid "Clear all language caches."
 msgstr "सभी भाषा कैश क्लियर करें।"
 
-#: includes/admin-page.php:1922
+#: includes/admin-page.php:1714
 msgid "Menu and slug cache are preserved to maintain URL stability."
-msgstr "URL स्थिरता बनाए रखने के लिए मेनू और स्लग कैश सुरक्षित रहती है।"
+msgstr "URL स्थिर रखने के लिए मेनू और स्लग कैश सुरक्षित रहते हैं।"
 
-#: includes/admin-page.php:1936
+#: includes/admin-page.php:1728
 msgid ""
 "All language caches and translation transients cleared. Menu and slug cache "
 "preserved."
 msgstr "सभी भाषा कैश और अनुवाद ट्रांजिएंट्स क्लियर कर दिए गए। मेनू और स्लग कैश सुरक्षित हैं।"
 
-#: includes/admin-page.php:1955 includes/admin-page.php:1983
+#: includes/admin-page.php:1747 includes/admin-page.php:1775
 msgid "Clear menu cache"
 msgstr "मेनू कैश क्लियर करें"
 
-#: includes/admin-page.php:1956
+#: includes/admin-page.php:1748
 msgid ""
 "Clear menu caches including all menu-item translations. This will force "
 "fresh translations for all menu items. Languages and Slug map are not "
 "affected."
 msgstr ""
-"सभी मेनू-आइटम अनुवादों सहित मेनू कैश क्लियर करें। यह सभी मेनू आइटमों के लिए नए अनुवादों को "
-"बाध्य करेगा। भाषाएं और स्लग मैप प्रभावित नहीं होते हैं।"
+"सभी मेनू-आइटम अनुवादों सहित मेनू कैश क्लियर करें। इससे सभी मेनू आइटम का नया अनुवाद होगा। "
+"भाषाएं और स्लग तालिका प्रभावित नहीं होतीं।"
 
-#: includes/admin-page.php:1960 includes/admin-page.php:2002
-#: includes/admin-page.php:2483 includes/admin-page.php:2504
-#: includes/admin-page.php:2708 includes/admin-page.php:2721
-#: includes/admin-page.php:2735 includes/admin-page.php:2987
+#: includes/admin-page.php:1752 includes/admin-page.php:1794
+#: includes/zdr-admin.php:60
 msgid "Insufficient permissions."
 msgstr "अपर्याप्त अनुमतियाँ।"
 
-#: includes/admin-page.php:1969
+#: includes/admin-page.php:1761
 msgid "Menu cache cleared"
 msgstr "मेनू कैश क्लियर कर दिया गया"
 
 #. translators: %d: number of removed menu-item translations
-#: includes/admin-page.php:1971
+#: includes/admin-page.php:1763
 msgid "%d menu-item translation removed"
 msgid_plural "%d menu-item translations removed"
 msgstr[0] "%d मेनू-आइटम अनुवाद हटा दिया गया"
 msgstr[1] "%d मेनू-आइटम अनुवाद हटा दिए गए"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1975
+#: includes/admin-page.php:1767
 msgid "and tables truncated: %s"
-msgstr "और तालिकाएं काट दी गईं: %s"
+msgstr "और खाली की गई तालिकाएं: %s"
 
-#: includes/admin-page.php:1997 includes/admin-page.php:2019
+#: includes/admin-page.php:1789 includes/admin-page.php:1811
 msgid "Clear slug cache"
 msgstr "स्लग कैश क्लियर करें"
 
-#: includes/admin-page.php:1998
+#: includes/admin-page.php:1790
 msgid ""
 "Clear the slug table used for translated URLs. Language and menu caches are "
 "not affected."
@@ -965,292 +969,288 @@ msgstr ""
 "प्रभावित नहीं होते हैं।"
 
 #. translators: %d: number value
-#: includes/admin-page.php:2009
+#: includes/admin-page.php:1801
 msgid "Slug cache cleared. Rows removed: %d."
 msgstr "स्लग कैश क्लियर कर दिया गया। हटाई गई पंक्तियां: %d."
 
 #. translators: %s: string value
-#: includes/admin-page.php:2012
+#: includes/admin-page.php:1804
 msgid "Failed to clear slug cache: %s."
 msgstr "स्लग कैश क्लियर करने में विफल: %s."
 
-#: includes/admin-page.php:2032
+#: includes/admin-page.php:1824
 msgid "Clear cache per language"
 msgstr "प्रति भाषा कैश क्लियर करें"
 
-#: includes/admin-page.php:2060
+#: includes/admin-page.php:1852
 msgid "Cache overview per language"
 msgstr "प्रति भाषा कैश अवलोकन"
 
-#: includes/admin-page.php:2097
+#: includes/admin-page.php:1860
 msgid "Cache directory:"
-msgstr "कैश निर्देशिका:"
+msgstr "कैश डायरेक्टरी:"
 
-#: includes/admin-page.php:2111
+#: includes/admin-page.php:1874
 msgid "Unknown"
 msgstr "अज्ञात"
 
-#: includes/admin-page.php:2116
+#: includes/admin-page.php:1879
 msgid "Total number of files:"
-msgstr "फाइलों की कुल संख्या:"
+msgstr "फ़ाइलों की कुल संख्या:"
 
-#: includes/admin-page.php:2119
+#: includes/admin-page.php:1882
 msgid "Total size:"
 msgstr "कुल आकार:"
 
-#: includes/admin-page.php:2122
+#: includes/admin-page.php:1885
 msgid "Expired files:"
-msgstr "समाप्त फाइलें:"
+msgstr "समाप्त हो चुकी फ़ाइलें:"
 
-#: includes/admin-page.php:2125
+#: includes/admin-page.php:1888
 msgid "Last update:"
 msgstr "अंतिम अपडेट:"
 
-#: includes/admin-page.php:2133
+#: includes/admin-page.php:1896
 msgid "Language"
 msgstr "भाषा"
 
-#: includes/admin-page.php:2137
+#: includes/admin-page.php:1900
 msgid "Cache files"
-msgstr "कैश फाइलें"
+msgstr "कैश फ़ाइलें"
 
-#: includes/admin-page.php:2141
+#: includes/admin-page.php:1904
 msgid "Size"
 msgstr "आकार"
 
-#: includes/admin-page.php:2145
+#: includes/admin-page.php:1908
 msgid "Expired"
 msgstr "समाप्त"
 
-#: includes/admin-page.php:2149
+#: includes/admin-page.php:1912
 msgid "Last update"
 msgstr "अंतिम अपडेट"
 
-#: includes/admin-page.php:2152
+#: includes/admin-page.php:1915
 msgid "Action"
 msgstr "कार्रवाई"
 
-#: includes/admin-page.php:2167
+#: includes/admin-page.php:1930
 msgid "N/A"
 msgstr "लागू नहीं"
 
-#: includes/admin-page.php:2180 includes/admin-page.php:2204
+#: includes/admin-page.php:1943 includes/admin-page.php:1967
 msgid "file"
 msgstr "फ़ाइल"
 
-#: includes/admin-page.php:2180 includes/admin-page.php:2204
+#: includes/admin-page.php:1943 includes/admin-page.php:1967
 msgid "files"
-msgstr "फाइलें"
+msgstr "फ़ाइलें"
 
-#: includes/admin-page.php:2187
+#: includes/admin-page.php:1950
 msgid "Clear Cache"
-msgstr "कैश क्लियर"
+msgstr "कैश क्लियर करें"
 
-#: includes/admin-page.php:2203
+#: includes/admin-page.php:1966
 msgid "Total"
 msgstr "कुल"
 
-#: includes/admin-page.php:2225
+#: includes/admin-page.php:1988
 msgid "Translated Pages Overview"
 msgstr "अनुवादित पृष्ठों का अवलोकन"
 
-#: includes/admin-page.php:2226
+#: includes/admin-page.php:1989
 msgid ""
 "Manage cache per page or blog. Delete cache to retranslate, or warm cache to "
 "proactively generate translations."
 msgstr ""
-"प्रति पृष्ठ या ब्लॉग कैश प्रबंधित करें। पुनः अनुवाद के लिए कैश हटाएं, या अनुवाद सक्रिय रूप से "
-"उत्पन्न करने के लिए कैश वार्म करें।"
+"प्रति पृष्ठ या ब्लॉग कैश प्रबंधित करें। पुनः अनुवाद के लिए कैश हटाएं, या पहले से अनुवाद जेनरेट "
+"करने के लिए कैश वार्म करें।"
 
 #. translators: %d: number value
-#: includes/admin-page.php:2241
+#: includes/admin-page.php:2004
 msgid "Cache metadata rescanned: %d cache records added or updated."
 msgstr "कैश मेटाडेटा पुनः स्कैन किया गया: %d कैश रिकॉर्ड जोड़े या अपडेट किए गए।"
 
-#: includes/admin-page.php:2245
+#: includes/admin-page.php:2008
 msgid "No cache records added. There are currently no cache files available."
-msgstr "No cache records added. There are currently no cache files available."
+msgstr "कोई कैश रिकॉर्ड नहीं जोड़ा गया। फ़िलहाल कोई कैश फ़ाइल उपलब्ध नहीं है।"
 
 #. translators: %d: number value
-#: includes/admin-page.php:2257
+#: includes/admin-page.php:2020
 msgid "Cache metadata initialized: %d existing cache records added."
 msgstr "कैश मेटाडेटा प्रारंभ किया गया: %d मौजूदा कैश रिकॉर्ड जोड़े गए।"
 
-#: includes/admin-page.php:2297
+#: includes/admin-page.php:2060
 msgid ""
 "Cache directory found but no metadata. Click \"Scan Cache Files\" to "
 "generate metadata."
 msgstr ""
-"कैश निर्देशिका मिली लेकिन कोई मेटाडेटा नहीं। मेटाडेटा उत्पन्न करने के लिए \"कैश फ़ाइलें स्कैन "
+"कैश डायरेक्टरी मिली लेकिन कोई मेटाडेटा नहीं। मेटाडेटा जेनरेट करने के लिए \"कैश फ़ाइलें स्कैन "
 "करें\" पर क्लिक करें।"
 
-#: includes/admin-page.php:2308
+#: includes/admin-page.php:2071
 msgid "Scan cache files"
-msgstr "कैश फाइलें"
+msgstr "कैश फ़ाइलें स्कैन करें"
 
-#: includes/admin-page.php:2311
+#: includes/admin-page.php:2074
 msgid "Scan the filesystem for cache files and add metadata to the database."
 msgstr "कैश फ़ाइलों के लिए फ़ाइल सिस्टम को स्कैन करें और डेटाबेस में मेटाडेटा जोड़ें।"
 
-#: includes/admin-page.php:2319 assets/ai-translate-block.js:31
+#: includes/admin-page.php:2082 assets/ai-translate-block.js:31
 msgid "Type"
 msgstr "प्रकार"
 
-#: includes/admin-page.php:2320
+#: includes/admin-page.php:2083
 msgid "Title"
 msgstr "शीर्षक"
 
-#: includes/admin-page.php:2321
+#: includes/admin-page.php:2084
 msgid "URL"
 msgstr "URL"
 
-#: includes/admin-page.php:2322
+#: includes/admin-page.php:2085
 msgid "Status"
 msgstr "स्थिति"
 
-#: includes/admin-page.php:2323
+#: includes/admin-page.php:2086
 msgid "Actions"
 msgstr "क्रियाएँ"
 
-#: includes/admin-page.php:2330
+#: includes/admin-page.php:2093
 msgid "No published pages or posts found."
 msgstr "कोई प्रकाशित पृष्ठ या पोस्ट नहीं मिली।"
 
-#: includes/admin-page.php:2375
+#: includes/admin-page.php:2138
 msgid "Delete cache for this page in all languages"
 msgstr "इस पृष्ठ के लिए सभी भाषाओं में कैश हटाएं"
 
-#: includes/admin-page.php:2377
+#: includes/admin-page.php:2140
 msgid "Delete Cache"
 msgstr "कैश हटाएं"
 
-#: includes/admin-page.php:2385
+#: includes/admin-page.php:2148
 msgid "Generate translations for all enabled languages"
 msgstr "सभी सक्षम भाषाओं के लिए अनुवाद जनरेट करें"
 
-#: includes/admin-page.php:2387
+#: includes/admin-page.php:2150
 msgid "Warm Cache"
 msgstr "कैश वार्म करें"
 
-#: includes/admin-page.php:2403
+#: includes/admin-page.php:2166
 msgid "&laquo; Previous"
 msgstr "&laquo; पिछला"
 
-#: includes/admin-page.php:2404
+#: includes/admin-page.php:2167
 msgid "Next &raquo;"
 msgstr "अगला &raquo;"
 
-#: includes/admin-page.php:2435
+#: includes/admin-page.php:2198
 msgid "General"
 msgstr "सामान्य"
 
-#: includes/admin-page.php:2436
+#: includes/admin-page.php:2199
 msgid "Cache"
 msgstr "कैश"
 
-#: includes/admin-page.php:2454
+#: includes/admin-page.php:2217
 msgid "Cache Management"
 msgstr "कैश प्रबंधन"
 
-#: includes/admin-page.php:2487
-msgid "Security check failed."
-msgstr "सुरक्षा जाँच विफल रही।"
-
-#: includes/admin-page.php:2491
+#: includes/admin-page.php:2251
 msgid "Provider missing."
 msgstr "प्रदाता अनुपस्थित है।"
 
-#: includes/admin-page.php:2519 includes/admin-page.php:2757
+#: includes/admin-page.php:2265
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "पहले सेटिंग्स > कनेक्टर में कोई AI प्रदाता कनेक्ट करें।"
+
+#: includes/admin-page.php:2294 includes/admin-page.php:2494
 msgid "API provider is missing."
 msgstr "API प्रदाता अनुपलब्ध है।"
 
-#: includes/admin-page.php:2537
+#: includes/admin-page.php:2312
 msgid "API Provider, API Key or Custom API URL is missing or invalid."
 msgstr "API प्रदाता, API कुंजी या कस्टम API URL गायब है या अमान्य है।"
 
-#: includes/admin-page.php:2590
+#: includes/admin-page.php:2369
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
 msgstr "यह प्रदाता स्वचालित मॉडल सूची का समर्थन नहीं करता। मॉडल नाम मैन्युअल दर्ज करें।"
 
-#: includes/admin-page.php:2594
+#: includes/admin-page.php:2373
 msgid "API error:"
 msgstr "API त्रुटि:"
 
-#: includes/admin-page.php:2599
+#: includes/admin-page.php:2378
 msgid "Invalid response from API"
 msgstr "API से अमान्य प्रतिक्रिया"
 
-#: includes/admin-page.php:2761
+#: includes/admin-page.php:2498
 msgid "API key is missing."
 msgstr "API कुंजी अनुपलब्ध है।"
 
-#: includes/admin-page.php:2764
+#: includes/admin-page.php:2501
 msgid "Custom API URL is missing for the custom provider."
 msgstr "कस्टम प्रदाता के लिए कस्टम API URL अनुपलब्ध है।"
 
-#: includes/admin-page.php:2943
+#: includes/admin-page.php:2598
 msgid "API and model are working. API settings have been saved."
 msgstr "API और मॉडल काम कर रहे हैं। API सेटिंग्स सहेज ली गई हैं।"
 
-#: includes/admin-page.php:2949
+#: includes/admin-page.php:2604
 msgid "API validation failed:"
 msgstr "API सत्यापन विफल:"
 
-#: includes/admin-page.php:2982
-msgid "Security check failed. Please refresh the page."
-msgstr "सुरक्षा जाँच विफल रही। कृपया पृष्ठ रीफ़्रेश करें।"
-
-#: includes/admin-page.php:2993
+#: includes/admin-page.php:2641
 msgid "Section parameter missing."
 msgstr "सेक्शन पैरामीटर अनुपस्थित है।"
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2997
+#: includes/admin-page.php:2645
 msgid "Invalid section: %s"
 msgstr "अमान्य सेक्शन: %s"
 
-#: includes/admin-page.php:3009
+#: includes/admin-page.php:2656
 msgid "Language settings saved."
 msgstr "भाषा सेटिंग्स सहेजी गईं।"
 
-#: includes/class-ai-cache-meta.php:670 includes/class-ai-cache-meta.php:900
+#: includes/class-ai-cache-meta.php:661 includes/class-ai-cache-meta.php:891
 msgid "Homepage"
 msgstr "होमपेज"
 
-#: includes/class-ai-cache-meta.php:694 includes/class-ai-cache-meta.php:900
+#: includes/class-ai-cache-meta.php:685 includes/class-ai-cache-meta.php:891
 msgid "404 Page"
 msgstr "404 पृष्ठ"
 
 #. translators: %d: number value
-#: includes/class-ai-cache-meta.php:902
+#: includes/class-ai-cache-meta.php:893
 msgid "Post %d"
 msgstr "पोस्ट %d"
 
-#: includes/class-ai-cache-meta.php:968
+#: includes/class-ai-cache-meta.php:959
 msgid "Unknown (not in DB)"
 msgstr "अज्ञात (DB में नहीं)"
 
-#: includes/class-ai-cache-meta.php:973
+#: includes/class-ai-cache-meta.php:964
 msgid "Homepage (not in DB)"
 msgstr "होमपेज (DB में नहीं)"
 
-#: includes/class-ai-cache-meta.php:982
+#: includes/class-ai-cache-meta.php:973
 msgid "not in DB"
 msgstr "DB में नहीं"
 
 #. translators: %d: number value
-#: includes/class-ai-cache-meta.php:1005
+#: includes/class-ai-cache-meta.php:996
 msgid "... and %d more files not in database (use rescan to add them)"
 msgstr "... और %d और फ़ाइलें डेटाबेस में नहीं हैं (उन्हें जोड़ने के लिए पुनः स्कैन करें)"
 
-#: includes/class-ai-settings-sanitizer.php:132
+#: includes/class-ai-settings-sanitizer.php:114
 msgid "Invalid API provider selected."
 msgstr "अमान्य API प्रदाता चुना गया।"
 
 #. translators: %s: corrected base URL
-#: includes/class-ai-settings-sanitizer.php:147
+#: includes/class-ai-settings-sanitizer.php:129
 msgid ""
 "The custom API URL was automatically corrected to the base URL: %s (the "
 "plugin appends /chat/completions automatically)."
@@ -1258,19 +1258,19 @@ msgstr ""
 "कस्टम API URL को स्वचालित रूप से बेस URL में सही किया गया: %s (प्लगइन /chat/"
 "completions अपने आप जोड़ता है)।"
 
-#: includes/class-ai-settings-sanitizer.php:159
+#: includes/class-ai-settings-sanitizer.php:141
 msgid "Custom API URL is required for the custom provider."
 msgstr "कस्टम प्रदाता के लिए कस्टम API URL आवश्यक है।"
 
-#: includes/class-ai-settings-sanitizer.php:161
-#: includes/class-ai-translate-core.php:1394
+#: includes/class-ai-settings-sanitizer.php:143
+#: includes/class-ai-translate-core.php:1534
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
 "Google API OpenAI के अनुकूल नहीं है। Gemini के लिए Openrouter या Deepinfra का "
 "उपयोग करें।"
 
-#: includes/class-ai-settings-sanitizer.php:176
+#: includes/class-ai-settings-sanitizer.php:158
 msgid ""
 "Cache duration cannot be less than 14 days. It has been automatically set to "
 "14 days."
@@ -1278,15 +1278,40 @@ msgstr ""
 "कैश अवधि 14 दिनों से कम नहीं हो सकती। इसे स्वचालित रूप से 14 दिनों के लिए सेट कर दिया "
 "गया है।"
 
+#: includes/class-ai-settings-sanitizer.php:204
+msgid ""
+"Zero Data Retention was not switched on: OpenRouter has no provider without "
+"data retention for the chosen model. Choose another model and try again."
+msgstr ""
+"Zero Data Retention चालू नहीं किया गया: चुने गए मॉडल के लिए OpenRouter के पास डेटा "
+"संग्रहीत न करने वाला कोई प्रदाता नहीं है। कोई दूसरा मॉडल चुनें और फिर कोशिश करें।"
+
+#: includes/class-ai-settings-sanitizer.php:206
+msgid ""
+"Zero Data Retention is on, but it could not be tested with the chosen model "
+"right now. If translations fail, check the model or switch it off."
+msgstr ""
+"Zero Data Retention चालू है, लेकिन अभी चुने गए मॉडल के साथ इसका परीक्षण नहीं हो सका। "
+"यदि अनुवाद विफल हों, तो मॉडल जाँचें या इसे बंद करें।"
+
 #: includes/class-ai-settings-sanitizer.php:221
 msgid "Custom model name is required when selecting a custom model."
 msgstr "कस्टम मॉडल चुनते समय कस्टम मॉडल नाम आवश्यक है।"
 
 #: includes/class-ai-settings-sanitizer.php:255
 msgid "API key is required for the selected provider."
-msgstr "चुने गए प्रदाता के लिए API की (Key) आवश्यक है।"
+msgstr "चुने गए प्रदाता के लिए API कुंजी आवश्यक है।"
 
-#: includes/class-ai-translate-core.php:1346
+#. translators: 1: saved model ID, 2: model used instead
+#: includes/class-ai-translate-core.php:269
+msgid ""
+"The model \"%1$s\" is no longer offered by the provider. Translations now "
+"use \"%2$s\". Save the settings to keep this choice, or pick another model."
+msgstr ""
+"प्रदाता अब मॉडल \"%1$s\" उपलब्ध नहीं कराता। अनुवाद अब \"%2$s\" का उपयोग करते हैं। "
+"यह विकल्प बनाए रखने के लिए सेटिंग्स सहेजें, या कोई दूसरा मॉडल चुनें।"
+
+#: includes/class-ai-translate-core.php:1459
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1295,7 +1320,7 @@ msgstr ""
 "प्रदाता ने API कुंजी अस्वीकार कर दी। जाँचें कि कुंजी पूरी है (कोई अक्षर छूटा या अतिरिक्त न "
 "हो), चुने गए प्रदाता की है, और हटाई या रद्द नहीं की गई है।"
 
-#: includes/class-ai-translate-core.php:1349
+#: includes/class-ai-translate-core.php:1462
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1305,12 +1330,12 @@ msgstr ""
 "विधि जोड़ें (API क्रेडिट, ChatGPT Plus जैसी चैट सदस्यता से अलग होता है) और फिर कोशिश "
 "करें।"
 
-#: includes/class-ai-translate-core.php:1352
+#: includes/class-ai-translate-core.php:1465
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr "प्रदाता अनुरोधों को सीमित कर रहा है। थोड़ी देर प्रतीक्षा करें और फिर कोशिश करें।"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1445
+#: includes/class-ai-translate-core.php:1568
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1320,7 +1345,7 @@ msgstr ""
 "सकता। कोई टेक्स्ट चैट मॉडल चुनें (उदाहरण: gpt-4o-mini, gpt-4.1-mini, deepseek-chat)।"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1543
+#: includes/class-ai-translate-core.php:1654
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
@@ -1328,11 +1353,19 @@ msgstr ""
 "चयनित मॉडल \"%s\" चैट-आधारित अनुवाद के लिए समर्थित नहीं है। इसके बजाय chat/"
 "completions मॉडल चुनें।"
 
+#: includes/helpers.php:143
+msgid "Insufficient permissions to perform this action."
+msgstr "इस कार्रवाई को करने के लिए अपर्याप्त अनुमतियां।"
+
+#: includes/helpers.php:148
+msgid "Security check failed (nonce). Refresh the page and try again."
+msgstr "सुरक्षा जाँच विफल रही (nonce)। पृष्ठ रीफ़्रेश करें और फिर कोशिश करें।"
+
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"
 msgstr "🌐 भाषा स्विचर"
 
-#: includes/nav-menus.php:31 includes/nav-menus.php:274
+#: includes/nav-menus.php:31 includes/nav-menus.php:285
 msgid "Language Switcher"
 msgstr "भाषा स्विचर"
 
@@ -1375,11 +1408,64 @@ msgstr "भाषा कोड दिखाएँ"
 
 #: includes/query-filters.php:107
 msgid "This plugin requires a permalink structure other than \"Plain\". "
-msgstr "इस प्लगइन को \"Plain\" के अलावा अन्य पर्मालिंक संरचना की आवश्यकता है।"
+msgstr "इस प्लगइन को \"Plain\" के अलावा अन्य पर्मालिंक संरचना की आवश्यकता है। "
 
 #: includes/query-filters.php:110
 msgid "Configure Permalinks"
 msgstr "पर्मालिंक कॉन्फ़िगर करें"
+
+#: includes/wp-ai-client.php:119
+msgid "The WordPress AI Client needs WordPress 7.0 or later."
+msgstr "WordPress AI Client के लिए WordPress 7.0 या नया संस्करण आवश्यक है।"
+
+#: includes/wp-ai-client.php:320
+msgid ""
+"Uses the AI providers you connected in WordPress. WordPress keeps the API "
+"key, so you do not enter one here."
+msgstr ""
+"WordPress में आपके कनेक्ट किए गए AI प्रदाताओं का उपयोग करता है। API कुंजी WordPress "
+"रखता है, इसलिए आपको यहाँ कुंजी दर्ज करने की ज़रूरत नहीं है।"
+
+#: includes/wp-ai-client.php:322
+msgid "Open Settings > Connectors"
+msgstr "सेटिंग्स > कनेक्टर खोलें"
+
+#: includes/zdr-admin.php:32 includes/zdr-admin.php:52
+msgid "AI Translate:"
+msgstr "AI Translate:"
+
+#. translators: %s: comma-separated model IDs
+#: includes/zdr-admin.php:35
+msgid ""
+"Zero Data Retention is on, but OpenRouter has no endpoint without data "
+"retention for: %s. Translations with this model are failing."
+msgstr ""
+"Zero Data Retention चालू है, लेकिन OpenRouter के पास इसके लिए डेटा संग्रहीत न करने "
+"वाला कोई एंडपॉइंट नहीं है: %s। इस मॉडल से अनुवाद विफल हो रहे हैं।"
+
+#: includes/zdr-admin.php:38
+msgid "Choose another model or switch ZDR off"
+msgstr "कोई दूसरा मॉडल चुनें या ZDR बंद करें"
+
+#: includes/zdr-admin.php:53
+msgid ""
+"You can now require OpenRouter to use only providers that do not store your "
+"prompts or translations (Zero Data Retention). It is off for existing "
+"installs, so nothing changes until you switch it on. Recommended after the "
+"recent incidents at AI providers."
+msgstr ""
+"अब आप OpenRouter से केवल ऐसे प्रदाताओं का उपयोग करवा सकते हैं जो आपके प्रॉम्प्ट या अनुवाद "
+"संग्रहीत नहीं करते (Zero Data Retention)। मौजूदा इंस्टॉलेशन में यह बंद है, इसलिए जब तक "
+"आप इसे चालू नहीं करते, कुछ नहीं बदलता। AI प्रदाताओं की हाल की घटनाओं के बाद इसकी "
+"सिफ़ारिश की जाती है।"
+
+#: includes/zdr-admin.php:54
+msgid "Open settings"
+msgstr "सेटिंग्स खोलें"
+
+#: includes/zdr-admin.php:55
+msgid "Do not show again"
+msgstr "दोबारा न दिखाएँ"
 
 #: assets/ai-translate-block.js:10
 msgid "AI Language Switcher"
@@ -1400,7 +1486,3 @@ msgstr "झंडे दिखाएँ"
 #: assets/ai-translate-block.js:55
 msgid "AI Language Switcher (rendered on the frontend)"
 msgstr "AI भाषा स्विचर (फ्रंटएंड पर दिखाया जाता है)"
-
-#, php-format
-#~ msgid "Output price: $%s per million tokens."
-#~ msgstr "आउटपुट मूल्य: प्रति दस लाख टोकन $%s।"

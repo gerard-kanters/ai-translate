@@ -77,6 +77,6 @@ final class FakeWp
     /** An error answer in the format of the providers. */
     public static function error(int $status, string $message = 'error', array $headers = []): array
     {
-        return [$status, (string) json_encode(['error' => ['message' => $message]]), $headers];
+        return [$status, (string) json_encode(['error' => ['message' => $message]], JSON_UNESCAPED_SLASHES), $headers];
     }
 }

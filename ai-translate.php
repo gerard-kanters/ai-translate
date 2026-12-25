@@ -164,6 +164,7 @@ require_once __DIR__ . '/includes/zdr.php';
 require_once __DIR__ . '/includes/zdr-admin.php';
 require_once __DIR__ . '/includes/api-keys.php';
 require_once __DIR__ . '/includes/model-availability.php';
+require_once __DIR__ . '/includes/wp-ai-client.php';
 require_once __DIR__ . '/includes/language-redirect.php';
 require_once __DIR__ . '/includes/switcher-urls.php';
 require_once __DIR__ . '/includes/admin-page.php';
@@ -301,7 +302,7 @@ require_once __DIR__ . '/includes/fallback-routing.php';
  */
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
     $url = admin_url('admin.php?page=ai-translate');
-    $settings_link = '<a href="' . esc_url($url) . '">' . esc_html__('Instellingen', 'ai-translate') . '</a>';
+    $settings_link = '<a href="' . esc_url($url) . '">' . esc_html__('Settings', 'ai-translate') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
 });

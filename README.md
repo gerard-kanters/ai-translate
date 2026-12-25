@@ -121,7 +121,7 @@ All plugin settings can be found under 'AI Translate' in your WordPress admin me
 
 ### API Settings
 
-- **🔑 API Provider** - Select a provider of your AI translation API (e.g. OpenAI) 
+- **🔑 API Provider** - Select a provider of your AI translation API (e.g. OpenAI), or "WordPress AI (Connectors)" to use the AI providers you connected in WordPress 7.0 or later
 - **🔐 API Key** - Your API authentication key
 - **🤖 Translation Model** - Choose your preferred AI model
 
@@ -171,7 +171,7 @@ These defaults were chosen by benchmarking translation quality in 25 languages a
 
 ## External Services
 
-AI Translate requires an API key from one of the supported providers:
+AI Translate requires an API key from one of the supported providers, or an AI provider connected in WordPress 7.0 or later (Settings > Connectors). In that case the texts go to that provider through the WordPress AI Client:
 
 #### Data Handling
 
@@ -186,11 +186,13 @@ Once a week the plugin downloads a small public file with the preferred model pe
 
 - ✅ WordPress 6.2 or higher
 - ✅ PHP 8 or higher
-- 🔑 API key for OpenAI, Deepseek, or compatible service
+- 🔑 API key for OpenAI, Deepseek, or compatible service, or an AI provider connected under Settings > Connectors (WordPress 7.0 or later)
 
 ## Changelog
 
 ### 2.4.8
+- New: on WordPress 7.0 and later you can choose "WordPress AI (Connectors)" as provider. Translations then use the AI providers you connected under Settings > Connectors, without a separate API key in this plugin.
+- Better: the settings screen is translated completely again in all 11 languages, and many existing translations are corrected.
 - Better: the glossary is now a simple list of names that are not translated, one per line, for all languages at once. Upper and lower case do not matter. Lines that repeated a name for every language are shortened to that name; lines with a real translation per language keep working.
 - Better: a text that is only such a name, like a menu item, is no longer sent to the AI.
 - Better: sentences with bold, italic or linked words are sent to the AI in reading order, which gives better translations.

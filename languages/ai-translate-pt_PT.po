@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.3.12\n"
+"Project-Id-Version: AI Translate 2.4.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-11-07T10:59:49+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: ai-translate\n"
 
 #. Plugin Name of the plugin
-#: ai-translate.php includes/admin-page.php:1026 includes/admin-page.php:1027
+#: ai-translate.php includes/admin-page.php:950 includes/admin-page.php:951
 msgid "AI Translate"
 msgstr "AI Translate"
 
@@ -39,243 +39,221 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:228
+#: ai-translate.php:219
 msgid "Rate on WordPress.org"
 msgstr "Avaliar no WordPress.org"
 
-#: ai-translate.php:309
-msgid "Instellingen"
-msgstr "Configurações"
+#: ai-translate.php:305
+msgid "Settings"
+msgstr "Definições"
 
-#: includes/admin-page.php:88 includes/admin-page.php:135
-#: includes/admin-page.php:248 includes/admin-page.php:682
-#: includes/admin-page.php:882 includes/admin-page.php:948
-msgid "Insufficient permissions to perform this action."
-msgstr "Permissões insuficientes para realizar esta ação."
-
-#: includes/admin-page.php:95 includes/admin-page.php:142
-#: includes/admin-page.php:254 includes/admin-page.php:689
-#: includes/admin-page.php:889 includes/admin-page.php:955
-msgid "Security check failed (nonce). Refresh the page and try again."
-msgstr ""
-"A verificação de segurança falhou (nonce). Atualize a página e tente "
-"novamente."
-
-#: includes/admin-page.php:101 includes/admin-page.php:260
+#: includes/admin-page.php:93 includes/admin-page.php:242
 msgid "No language selected."
 msgstr "Nenhum idioma selecionado."
 
 #. translators: %1$s: string value, %2$s: number value
-#: includes/admin-page.php:113
+#: includes/admin-page.php:103
 msgid "Cache for language \"%1$s\" cleared. %2$d files removed."
 msgstr "Cache para o idioma \"%1$s\" limpa. %2$d ficheiros removidos."
 
-#: includes/admin-page.php:118
+#: includes/admin-page.php:108
 msgid "Error clearing cache:"
 msgstr "Erro ao limpar a cache:"
 
-#: includes/admin-page.php:149 includes/admin-page.php:696
+#: includes/admin-page.php:127
 msgid "No post ID provided."
-msgstr "ID do post não fornecido."
+msgstr "Nenhum ID de artigo fornecido."
 
-#: includes/admin-page.php:156 includes/admin-page.php:703
+#: includes/admin-page.php:132
 msgid "Invalid post ID."
 msgstr "ID de artigo inválido."
 
-#: includes/admin-page.php:165 includes/admin-page.php:712
+#: includes/admin-page.php:136
 msgid "Post not found."
-msgstr "Post não encontrado."
+msgstr "Artigo não encontrado."
 
 #. translators: %s: string value
-#: includes/admin-page.php:194
+#: includes/admin-page.php:182
 msgid "Invalid file path: %s"
-msgstr "Caminho de arquivo inválido: %s"
+msgstr "Caminho de ficheiro inválido: %s"
 
 #. translators: %s: string value
-#: includes/admin-page.php:205
+#: includes/admin-page.php:193
 msgid "Invalid file type: %s"
-msgstr "Tipo de arquivo inválido: %s"
+msgstr "Tipo de ficheiro inválido: %s"
 
 #. translators: %s: string value
-#: includes/admin-page.php:213
+#: includes/admin-page.php:201
 msgid "Could not delete file: %s"
-msgstr "Não foi possível excluir o arquivo: %s"
+msgstr "Não foi possível eliminar o ficheiro: %s"
 
 #. translators: %d: number value
-#: includes/admin-page.php:224
+#: includes/admin-page.php:212
 msgid "Cache deleted for %d languages"
 msgstr "Cache eliminada para %d idiomas"
 
 #. translators: %1$s: number of languages warmed, %2$s: number skipped because already cached
-#: includes/admin-page.php:226 includes/admin-page.php:851
-#: includes/admin-page.php:1162
+#: includes/admin-page.php:214 includes/admin-page.php:855
+#: includes/admin-page.php:1085
 msgid "Warnings:"
 msgstr "Avisos:"
 
-#: includes/admin-page.php:282
-msgid "Security check failed"
-msgstr "Verificação de segurança falhou"
-
-#: includes/admin-page.php:288
-msgid "Insufficient permissions"
-msgstr "Permissões insuficientes"
-
-#: includes/admin-page.php:298
+#: includes/admin-page.php:271
 msgid "No cache file specified"
-msgstr "Nenhum arquivo de cache especificado"
+msgstr "Nenhum ficheiro de cache especificado"
 
-#: includes/admin-page.php:311
+#: includes/admin-page.php:284
 msgid "Invalid cache file path"
-msgstr "Caminho de arquivo de cache inválido"
+msgstr "Caminho do ficheiro de cache inválido"
 
-#: includes/admin-page.php:316
+#: includes/admin-page.php:289
 msgid "Cache file not found"
 msgstr "Ficheiro de cache não encontrado"
 
-#: includes/admin-page.php:323 includes/admin-page.php:1156
+#: includes/admin-page.php:296 includes/admin-page.php:1079
 msgid "Failed to delete cache file"
 msgstr "Não foi possível eliminar o ficheiro de cache"
 
-#: includes/admin-page.php:332
+#: includes/admin-page.php:305
 msgid "Cache file deleted successfully"
 msgstr "Ficheiro de cache eliminado com sucesso"
 
-#: includes/admin-page.php:379 includes/admin-page.php:585
-#: includes/admin-page.php:753
+#: includes/admin-page.php:368 includes/admin-page.php:610
+#: includes/admin-page.php:754
 msgid "Could not generate post URL."
-msgstr "Não foi possível gerar URL do post."
+msgstr "Não foi possível gerar o URL do artigo."
 
-#: includes/admin-page.php:500
+#: includes/admin-page.php:522
 msgid "Cache file not generated"
-msgstr "Arquivo de cache não gerado"
+msgstr "Ficheiro de cache não gerado"
 
-#: includes/admin-page.php:509
+#: includes/admin-page.php:531
 msgid "lang directory missing"
 msgstr "diretório de idioma em falta"
 
-#: includes/admin-page.php:514
+#: includes/admin-page.php:536
 msgid "no write occurred"
 msgstr "não ocorreu escrita"
 
-#: includes/admin-page.php:517
+#: includes/admin-page.php:539
 msgid "not writable"
 msgstr "sem permissão de escrita"
 
-#: includes/admin-page.php:520
+#: includes/admin-page.php:542
 msgid "check logs"
 msgstr "verifique os registos"
 
-#: includes/admin-page.php:546
+#: includes/admin-page.php:571
 msgid "Error page (404/500)"
 msgstr "Página de erro (404/500)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:558
+#: includes/admin-page.php:583
 msgid "HTTP %d (redirect)"
 msgstr "HTTP %d (redirecionamento)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:561 includes/admin-page.php:670
+#: includes/admin-page.php:586 includes/admin-page.php:695
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-#: includes/admin-page.php:656
+#: includes/admin-page.php:681
 msgid "Cache file not generated after successful request"
 msgstr "Ficheiro de cache não gerado após pedido bem-sucedido"
 
-#: includes/admin-page.php:718
+#: includes/admin-page.php:719
 msgid "Only published posts can be cached."
-msgstr "Apenas posts publicados podem ser armazenados em cache."
+msgstr "Apenas artigos publicados podem ser armazenados em cache."
 
-#: includes/admin-page.php:726
+#: includes/admin-page.php:727
 msgid "This page is dynamic and is never cached."
 msgstr "Esta página é dinâmica e nunca é colocada em cache."
 
-#: includes/admin-page.php:740
+#: includes/admin-page.php:741
 msgid "No languages configured."
 msgstr "Nenhum idioma configurado."
 
-#: includes/admin-page.php:762
+#: includes/admin-page.php:763
 msgid "Invalid post URL."
-msgstr "URL do post inválida."
+msgstr "URL do artigo inválido."
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin-page.php:816 includes/admin-page.php:821
+#: includes/admin-page.php:820 includes/admin-page.php:825
 msgid "Error for %1$s: %2$s"
 msgstr "Erro para %1$s: %2$s"
 
 #. translators: %d: number value
-#: includes/admin-page.php:846
+#: includes/admin-page.php:850
 msgid "Cache warmed for %d languages"
 msgstr "Cache pré-aquecida para %d idiomas"
 
 #. translators: %d: number value
-#: includes/admin-page.php:848
+#: includes/admin-page.php:852
 msgid " (%d skipped)"
-msgstr " (%d ignorado)"
+msgstr " (%d ignorados)"
 
 #. translators: %d: number value
-#: includes/admin-page.php:853
+#: includes/admin-page.php:857
 msgid " and %d more"
 msgstr " e mais %d"
 
-#: includes/admin-page.php:933 includes/admin-page.php:1130
+#: includes/admin-page.php:911 includes/admin-page.php:1053
 msgid "Error generating context:"
 msgstr "Erro ao gerar contexto:"
 
-#: includes/admin-page.php:996 includes/admin-page.php:1135
+#: includes/admin-page.php:922 includes/admin-page.php:1058
 msgid "Error generating meta description:"
 msgstr "Erro ao gerar meta descrição:"
 
-#: includes/admin-page.php:1092
+#: includes/admin-page.php:1015
 msgid "Saving language settings..."
 msgstr "A guardar definições de idioma..."
 
-#: includes/admin-page.php:1093
+#: includes/admin-page.php:1016
 msgid "Languages saved"
 msgstr "Idiomas guardados"
 
-#: includes/admin-page.php:1094
+#: includes/admin-page.php:1017
 msgid "Failed to save language settings"
 msgstr "Falha ao guardar as definições de idioma"
 
-#: includes/admin-page.php:1097
+#: includes/admin-page.php:1020
 msgid "Enter API Key first..."
-msgstr "Digite primeiro a chave API..."
+msgstr "Introduza primeiro a chave de API..."
 
-#: includes/admin-page.php:1098
+#: includes/admin-page.php:1021
 msgid "Enter API Key first to load models."
-msgstr "Digite primeiro a chave API para carregar modelos."
+msgstr "Introduza primeiro a chave de API para carregar os modelos."
 
-#: includes/admin-page.php:1099
+#: includes/admin-page.php:1022
 msgid "Loading models..."
-msgstr "Carregando modelos..."
+msgstr "A carregar modelos..."
 
-#: includes/admin-page.php:1100
+#: includes/admin-page.php:1023
 msgid "Models loaded successfully."
 msgstr "Modelos carregados com sucesso."
 
-#: includes/admin-page.php:1101
+#: includes/admin-page.php:1024
 msgid "No models found"
 msgstr "Nenhum modelo encontrado"
 
-#: includes/admin-page.php:1102 includes/admin-page.php:2584
+#: includes/admin-page.php:1025 includes/admin-page.php:2363
 msgid "Invalid key"
 msgstr "Chave inválida"
 
-#: includes/admin-page.php:1103
+#: includes/admin-page.php:1026
 msgid "Error loading models"
 msgstr "Erro ao carregar modelos"
 
-#: includes/admin-page.php:1104
+#: includes/admin-page.php:1027
 msgid "Select API Provider first..."
-msgstr "Selecione primeiro um provedor de API..."
+msgstr "Selecione primeiro um fornecedor de API..."
 
-#: includes/admin-page.php:1105
+#: includes/admin-page.php:1028
 msgid "Select a model..."
 msgstr "Selecione um modelo..."
 
-#: includes/admin-page.php:1106
+#: includes/admin-page.php:1029
 msgid ""
 "This model always thinks and that cannot be switched off. Thinking models "
 "have little benefit for translation and are usually slower and more "
@@ -286,86 +264,86 @@ msgstr ""
 "mais caros."
 
 #. translators: 1: input price, 2: output price, both in dollars per million tokens
-#: includes/admin-page.php:1108
+#: includes/admin-page.php:1031
 msgid "Price: $%1$s input / $%2$s output per million tokens."
 msgstr "Preço: $%1$s de entrada / $%2$s de saída por milhão de tokens."
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1109 includes/admin-page.php:1166
-#: includes/admin-page.php:1899 includes/admin-page.php:2011
+#: includes/admin-page.php:1032 includes/admin-page.php:1089
+#: includes/admin-page.php:1691 includes/admin-page.php:1803
 msgid "Unknown error"
 msgstr "Erro desconhecido"
 
-#: includes/admin-page.php:1110
+#: includes/admin-page.php:1033
 msgid "Save your settings first before opening the menu editor."
-msgstr "Salve suas configurações primeiro antes de abrir o editor de menu."
+msgstr "Guarde primeiro as suas definições antes de abrir o editor de menus."
 
-#: includes/admin-page.php:1111
+#: includes/admin-page.php:1034
 msgid "Request Key"
-msgstr "Chave de solicitação"
+msgstr "Pedir uma chave"
 
-#: includes/admin-page.php:1112
+#: includes/admin-page.php:1035
 msgid "Validating API settings..."
 msgstr "A validar definições da API..."
 
-#: includes/admin-page.php:1113
+#: includes/admin-page.php:1036
 msgid "Connection and model OK. API settings saved."
 msgstr "Ligação e modelo OK. Definições da API guardadas."
 
-#: includes/admin-page.php:1114
+#: includes/admin-page.php:1037
 msgid "Validation failed"
-msgstr "Validação falhou"
+msgstr "A validação falhou"
 
-#: includes/admin-page.php:1115
+#: includes/admin-page.php:1038
 msgid "Validation AJAX Error"
 msgstr "Erro AJAX de validação"
 
-#: includes/admin-page.php:1116
+#: includes/admin-page.php:1039
 msgid "Validate API settings"
-msgstr "Validar configurações de API"
+msgstr "Validar definições da API"
 
-#: includes/admin-page.php:1117 includes/admin-page.php:1272
+#: includes/admin-page.php:1040 includes/admin-page.php:1199
 msgid "Select..."
 msgstr "Selecionar..."
 
-#: includes/admin-page.php:1118
+#: includes/admin-page.php:1041
 msgid "Enter model name manually"
 msgstr "Introduza o nome do modelo manualmente"
 
-#: includes/admin-page.php:1119 includes/admin-page.php:2190
+#: includes/admin-page.php:1042 includes/admin-page.php:1953
 msgid "No cache files"
 msgstr "Nenhum ficheiro de cache"
 
-#: includes/admin-page.php:1120
+#: includes/admin-page.php:1043
 msgid "Security token not found. Refresh the page and try again."
 msgstr ""
 "Token de segurança não encontrado. Atualize a página e tente novamente."
 
-#: includes/admin-page.php:1121
+#: includes/admin-page.php:1044
 msgid "Processing..."
 msgstr "A processar..."
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1122
+#: includes/admin-page.php:1045
 msgid "An error occurred while clearing the cache: %s"
 msgstr "Ocorreu um erro ao limpar a cache: %s"
 
 #. translators: %s: number of cache files
-#: includes/admin-page.php:1123
+#: includes/admin-page.php:1046
 msgid "%s files in cache"
 msgstr "%s ficheiros em cache"
 
 #. translators: %s: number of cache files
-#: includes/admin-page.php:1124
+#: includes/admin-page.php:1047
 msgid "Note: Enter API Key to use translation functionality."
 msgstr ""
 "Nota: introduza uma chave de API para usar a funcionalidade de tradução."
 
-#: includes/admin-page.php:1125
+#: includes/admin-page.php:1048
 msgid "Please configure API key first"
 msgstr "Configure primeiro a chave de API"
 
-#: includes/admin-page.php:1126
+#: includes/admin-page.php:1049
 msgid ""
 "The context field already has content. Do you want to replace it with a "
 "generated suggestion?"
@@ -373,19 +351,19 @@ msgstr ""
 "O campo de contexto já tem conteúdo. Pretende substituí-lo por uma sugestão "
 "gerada?"
 
-#: includes/admin-page.php:1127
+#: includes/admin-page.php:1050
 msgid "Generating context from homepage..."
 msgstr "A gerar contexto a partir da página inicial..."
 
-#: includes/admin-page.php:1128
+#: includes/admin-page.php:1051
 msgid "Context generated successfully!"
 msgstr "Contexto gerado com sucesso!"
 
-#: includes/admin-page.php:1129
+#: includes/admin-page.php:1052
 msgid "Failed to generate context"
 msgstr "Falha ao gerar o contexto"
 
-#: includes/admin-page.php:1131
+#: includes/admin-page.php:1054
 msgid ""
 "The meta description field already has content. Do you want to replace it "
 "with a generated suggestion?"
@@ -393,124 +371,124 @@ msgstr ""
 "O campo de meta descrição já tem conteúdo. Pretende substituí-lo por uma "
 "sugestão gerada?"
 
-#: includes/admin-page.php:1132
+#: includes/admin-page.php:1055
 msgid "Generating meta description from homepage..."
 msgstr "A gerar a meta descrição a partir da página inicial..."
 
-#: includes/admin-page.php:1133
+#: includes/admin-page.php:1056
 msgid "Meta description generated successfully!"
 msgstr "Meta descrição gerada com sucesso!"
 
-#: includes/admin-page.php:1134
+#: includes/admin-page.php:1057
 msgid "Failed to generate meta description"
 msgstr "Falha ao gerar a meta descrição"
 
 #. translators: %s: HTTP status code
-#: includes/admin-page.php:1136
+#: includes/admin-page.php:1059
 msgid "Server response was not ok: %s"
 msgstr "A resposta do servidor não estava correta: %s"
 
-#: includes/admin-page.php:1146
+#: includes/admin-page.php:1069
 msgid "Loading cached URLs..."
-msgstr "Carregando URLs em cache..."
+msgstr "A carregar URLs em cache..."
 
-#: includes/admin-page.php:1147
+#: includes/admin-page.php:1070
 msgid "Could not load cached URLs. Please try again."
-msgstr "Não foi possível carregar URLs em cache. Tente novamente."
+msgstr "Não foi possível carregar os URLs em cache. Tente novamente."
 
-#: includes/admin-page.php:1148
+#: includes/admin-page.php:1071
 msgid ""
 "Request timed out. The site may have many cache files. Please try again or "
 "use the rescan function."
 msgstr ""
-"A solicitação expirou. O site pode ter muitos arquivos de cache. Tente "
-"novamente ou use a função de reescaneamento."
+"O pedido expirou. O site pode ter muitos ficheiros de cache. Tente novamente "
+"ou volte a analisar os ficheiros de cache."
 
-#: includes/admin-page.php:1149
+#: includes/admin-page.php:1072
 msgid "No cached pages for this language."
 msgstr "Não há páginas em cache para este idioma."
 
-#: includes/admin-page.php:1150
+#: includes/admin-page.php:1073
 msgid "Show cached URLs"
 msgstr "Mostrar URLs em cache"
 
-#: includes/admin-page.php:1151
+#: includes/admin-page.php:1074
 msgid "Hide cached URLs"
 msgstr "Ocultar URLs em cache"
 
 #. translators: %1$s: number of shown entries, %2$s: total number of entries
-#: includes/admin-page.php:1152
+#: includes/admin-page.php:1075
 msgid "Showing first %1$s of %2$s entries"
-msgstr "Mostrando primeiros %1$s de %2$s entradas"
+msgstr "Primeiras %1$s de %2$s entradas"
 
 #. translators: %1$s: number of shown entries, %2$s: total number of entries
-#: includes/admin-page.php:1153
+#: includes/admin-page.php:1076
 msgid "Delete file"
-msgstr "Excluir arquivo"
+msgstr "Eliminar ficheiro"
 
-#: includes/admin-page.php:1154
+#: includes/admin-page.php:1077
 msgid "Deleting..."
-msgstr "Excluindo..."
+msgstr "A eliminar..."
 
-#: includes/admin-page.php:1155
+#: includes/admin-page.php:1078
 msgid "Are you sure you want to delete this cache file?"
 msgstr "Tem a certeza de que pretende eliminar este ficheiro de cache?"
 
-#: includes/admin-page.php:1157
+#: includes/admin-page.php:1080
 msgid "Are you sure you want to delete the cache for this page?"
 msgstr "Tem a certeza de que pretende eliminar a cache desta página?"
 
-#: includes/admin-page.php:1158
+#: includes/admin-page.php:1081
 msgid "Error: AJAX URL not found. Please refresh the page and try again."
 msgstr "Erro: URL AJAX não encontrado. Atualize a página e tente novamente."
 
-#: includes/admin-page.php:1159
+#: includes/admin-page.php:1082
 msgid "Warming..."
 msgstr "A pré-aquecer..."
 
 #. translators: %1$s: languages processed so far, %2$s: total languages
-#: includes/admin-page.php:1160
+#: includes/admin-page.php:1083
 msgid "Warming... %1$s / %2$s"
 msgstr "A pré-aquecer... %1$s / %2$s"
 
 #. translators: %1$s: number of languages warmed, %2$s: number skipped because already cached
-#: includes/admin-page.php:1161
+#: includes/admin-page.php:1084
 msgid "Cache warmed for %1$s languages (%2$s skipped)"
 msgstr "Cache pré-aquecida para %1$s idiomas (%2$s ignorados)"
 
 #. translators: %1$s: cached language count, %2$s: total languages
-#: includes/admin-page.php:1163 includes/admin-page.php:2366
+#: includes/admin-page.php:1086 includes/admin-page.php:2129
 msgid "%1$s of %2$s"
 msgstr "%1$s de %2$s"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1164
+#: includes/admin-page.php:1087
 msgid "Error: %s"
 msgstr "Erro: %s"
 
 #. translators: %s: error detail
-#: includes/admin-page.php:1165
+#: includes/admin-page.php:1088
 msgid "AJAX error: %s"
 msgstr "Erro AJAX: %s"
 
-#: includes/admin-page.php:1179
+#: includes/admin-page.php:1102
 msgid "API Settings"
-msgstr "Configurações de API"
+msgstr "Definições da API"
 
-#: includes/admin-page.php:1185
+#: includes/admin-page.php:1108
 msgid "API Provider"
 msgstr "Fornecedor de API"
 
-#: includes/admin-page.php:1192
+#: includes/admin-page.php:1115
 msgid "— Select provider —"
 msgstr "— Selecionar fornecedor —"
 
-#: includes/admin-page.php:1198 includes/admin-page.php:1541
-#: includes/admin-page.php:1886
+#: includes/admin-page.php:1121 includes/admin-page.php:1384
+#: includes/admin-page.php:1678
 msgid "Note:"
 msgstr "Nota:"
 
-#: includes/admin-page.php:1198
+#: includes/admin-page.php:1121
 msgid ""
 "Reasoning/thinking is turned off when the provider allows it (otherwise the "
 "lowest supported effort is used) to keep translations fast and cheap."
@@ -519,7 +497,7 @@ msgstr ""
 "contrário é usado o esforço mínimo suportado) para manter as traduções "
 "rápidas e económicas."
 
-#: includes/admin-page.php:1214
+#: includes/admin-page.php:1139
 msgid ""
 "Enter the base URL of your API provider, or pick a known one with the arrow. "
 "The plugin appends /chat/completions automatically."
@@ -527,27 +505,47 @@ msgstr ""
 "Introduza o URL base do seu fornecedor de API ou escolha um conhecido com a "
 "seta. O plugin acrescenta /chat/completions automaticamente."
 
-#: includes/admin-page.php:1240
+#: includes/admin-page.php:1166
 msgid "API Key"
 msgstr "Chave de API"
 
-#: includes/admin-page.php:1259
+#: includes/admin-page.php:1185
 msgid "Translation Model"
-msgstr "Modelo de Tradução"
+msgstr "Modelo de tradução"
 
-#: includes/admin-page.php:1268
+#: includes/admin-page.php:1195
 msgid "— Select model —"
 msgstr "— Selecionar modelo —"
 
-#: includes/admin-page.php:1275
+#: includes/admin-page.php:1205
 msgid "E.g.: deepseek-chat, gpt-4o, ..."
 msgstr "Ex.: deepseek-chat, gpt-4o, ..."
 
-#: includes/admin-page.php:1295
-msgid "Language Settings"
-msgstr "Configurações de Idioma"
+#: includes/admin-page.php:1217
+msgid "Zero Data Retention"
+msgstr "Zero Data Retention (sem retenção de dados)"
 
-#: includes/admin-page.php:1297
+#: includes/admin-page.php:1222
+msgid "Only use OpenRouter providers that do not store prompts or translations"
+msgstr ""
+"Usar apenas fornecedores do OpenRouter que não guardam prompts nem traduções"
+
+#: includes/admin-page.php:1225
+msgid ""
+"Applies to OpenRouter only, and is sent with every request of this plugin. "
+"Not every model has such a provider: when you switch this on, the chosen "
+"model is tested first. A model without one cannot be used while this is on."
+msgstr ""
+"Aplica-se apenas ao OpenRouter e é enviado com cada pedido deste plugin. Nem "
+"todos os modelos têm um fornecedor assim: quando ativa esta opção, o modelo "
+"escolhido é testado primeiro. Um modelo sem esse tipo de fornecedor não pode "
+"ser usado enquanto a opção estiver ativa."
+
+#: includes/admin-page.php:1241
+msgid "Language Settings"
+msgstr "Definições de idioma"
+
+#: includes/admin-page.php:1243
 msgid ""
 "Select the default language for your site and which languages should be "
 "available in the language switcher. Detectable languages will be used if a "
@@ -558,43 +556,31 @@ msgstr ""
 "utilizados se a preferência do navegador do visitante coincidir, mas não "
 "aparecerão no seletor."
 
-#: includes/admin-page.php:1304
+#: includes/admin-page.php:1250
 msgid "Default Language"
-msgstr "Idioma Predefinido"
+msgstr "Idioma predefinido"
 
-#: includes/admin-page.php:1311
+#: includes/admin-page.php:1257
 msgid "— Select default language —"
 msgstr "— Selecionar idioma predefinido —"
 
-#: includes/admin-page.php:1314
+#: includes/admin-page.php:1260
 msgid "Current"
 msgstr "Atual"
 
-#: includes/admin-page.php:1326
+#: includes/admin-page.php:1272
 msgid "Enabled Languages (in Switcher)"
-msgstr "Idiomas Ativados (no Seletor)"
+msgstr "Idiomas ativados (no seletor)"
 
-#: includes/admin-page.php:1349 includes/admin-page.php:1413
-msgid "Instant save"
-msgstr "Guardar imediatamente"
-
-#: includes/admin-page.php:1351 includes/admin-page.php:1415
-msgid "Enable all"
-msgstr "Ativar tudo"
-
-#: includes/admin-page.php:1352 includes/admin-page.php:1416
-msgid "Disable all"
-msgstr "Desativar tudo"
-
-#: includes/admin-page.php:1375
+#: includes/admin-page.php:1274
 msgid "Languages selected here will appear in the language switcher."
 msgstr "Os idiomas selecionados aqui aparecerão no seletor de idiomas."
 
-#: includes/admin-page.php:1383
+#: includes/admin-page.php:1281
 msgid "Detectable Languages (Auto-Translate)"
-msgstr "Idiomas Detetáveis (Tradução Automática)"
+msgstr "Idiomas detetáveis (tradução automática)"
 
-#: includes/admin-page.php:1439
+#: includes/admin-page.php:1283
 msgid ""
 "If a visitor's browser language matches one of these, the site will be "
 "automatically translated (if enabled), but these languages won't show in the "
@@ -604,78 +590,78 @@ msgstr ""
 "será automaticamente traduzido (se ativado), mas estes idiomas não "
 "aparecerão no seletor."
 
-#: includes/admin-page.php:1448
+#: includes/admin-page.php:1291
 msgid "Language Switcher Position"
-msgstr "Posição do Seletor de Idiomas"
+msgstr "Posição do seletor de idioma"
 
-#: includes/admin-page.php:1453
+#: includes/admin-page.php:1296
 msgid "Bottom Left Corner"
 msgstr "Canto inferior esquerdo"
 
-#: includes/admin-page.php:1454
+#: includes/admin-page.php:1297
 msgid "Bottom Right Corner"
 msgstr "Canto inferior direito"
 
-#: includes/admin-page.php:1455
+#: includes/admin-page.php:1298
 msgid "Top Left Corner"
 msgstr "Canto superior esquerdo"
 
-#: includes/admin-page.php:1456
+#: includes/admin-page.php:1299
 msgid "Top Right Corner"
 msgstr "Canto superior direito"
 
-#: includes/admin-page.php:1457
+#: includes/admin-page.php:1300
 msgid "Hidden - Add manually via Appearance > Menus"
-msgstr "Oculto - Adicionar manualmente através de Aparência > Menus"
+msgstr "Oculto - Adicionar manualmente em Apresentação > Menus"
 
-#: includes/admin-page.php:1467
+#: includes/admin-page.php:1310
 msgid ""
 "Choose where the language switcher appears on your website. A corner "
 "position shows a floating switcher; the \"Hidden\" option disables the "
 "floating switcher so you can add a language switcher to your navigation menu "
 "instead. Only one method is active at a time."
 msgstr ""
-"Escolha onde o seletor de idioma aparece no seu sítio. Uma posição de canto "
+"Escolha onde o seletor de idioma aparece no seu site. Uma posição de canto "
 "mostra um seletor flutuante; a opção \"Oculto\" desativa o seletor flutuante "
 "para que possa adicionar um seletor de idioma ao menu de navegação. Apenas "
 "um método está ativo de cada vez."
 
-#: includes/admin-page.php:1468
+#: includes/admin-page.php:1311
 msgid "Open Menu Editor"
-msgstr "Abrir editor de menu"
+msgstr "Abrir editor de menus"
 
-#: includes/admin-page.php:1468
+#: includes/admin-page.php:1311
 msgid "Add language switcher to your navigation menus"
-msgstr "Adicionar seletor de idioma aos seus menus de navegação"
+msgstr "Adicionar um seletor de idioma aos seus menus de navegação"
 
-#: includes/admin-page.php:1483
+#: includes/admin-page.php:1326
 msgid "Cache Settings"
-msgstr "Configurações de Cache"
+msgstr "Definições de cache"
 
-#: includes/admin-page.php:1489
+#: includes/admin-page.php:1332
 msgid "Cache Duration (days)"
-msgstr "Duração da Cache (dias)"
+msgstr "Duração da cache (dias)"
 
-#: includes/admin-page.php:1510
+#: includes/admin-page.php:1353
 msgid "days"
 msgstr "dias"
 
-#: includes/admin-page.php:1511
+#: includes/admin-page.php:1354
 msgid "minimum 14 days"
 msgstr "mínimo 14 dias"
 
-#: includes/admin-page.php:1518
+#: includes/admin-page.php:1361
 msgid "Keep URL Slugs in English"
 msgstr "Manter slugs de URL em inglês"
 
-#: includes/admin-page.php:1523
+#: includes/admin-page.php:1366
 msgid ""
 "Keep URL slugs in English instead of translating them to target languages"
 msgstr ""
 "Manter os slugs de URL em inglês em vez de os traduzir para os idiomas de "
 "destino"
 
-#: includes/admin-page.php:1524
+#: includes/admin-page.php:1367
 msgid ""
 "When enabled, URLs will remain consistent across languages (e.g., /zh/cv-"
 "tips/ instead of /zh/简历技巧/)."
@@ -683,62 +669,62 @@ msgstr ""
 "Quando ativado, os URLs permanecerão consistentes entre idiomas (por "
 "exemplo, /zh/cv-tips/ em vez de /zh/简历技巧/)."
 
-#: includes/admin-page.php:1531
+#: includes/admin-page.php:1374
 msgid "Auto-Clear Pages on Menu Update"
-msgstr "Limpeza Automática de Páginas na Atualização do Menu"
+msgstr "Limpar páginas automaticamente ao atualizar o menu"
 
-#: includes/admin-page.php:1538
+#: includes/admin-page.php:1381
 msgid "Automatically clear all page caches when menu items are updated"
 msgstr ""
-"Limpar automaticamente todos os caches de página quando os itens do menu são "
-"atualizados"
+"Limpar automaticamente todas as caches de páginas quando os itens do menu "
+"são atualizados"
 
-#: includes/admin-page.php:1542
+#: includes/admin-page.php:1385
 msgid ""
 "Menu translation caches (transients) are ALWAYS cleared when you update "
 "menus, regardless of this setting."
 msgstr ""
-"Os caches de tradução de menus (transients) são SEMPRE limpos quando "
-"atualiza os menus, independentemente desta configuração."
+"As caches de tradução de menus (transients) são SEMPRE limpas quando "
+"atualiza os menus, independentemente desta definição."
 
-#: includes/admin-page.php:1544
+#: includes/admin-page.php:1387
 msgid "When enabled:"
 msgstr "Quando ativado:"
 
-#: includes/admin-page.php:1545
+#: includes/admin-page.php:1388
 msgid ""
 "All translated page HTML caches will also be cleared. Menu changes are "
 "visible immediately, but requires re-translating pages on next visit "
 "(expensive for large sites with many languages)."
 msgstr ""
-"Todos os caches HTML das páginas traduzidas também serão limpos. As "
-"alterações no menu ficam visíveis imediatamente, mas requerem a retradução "
-"das páginas na próxima visita (dispendioso para sites grandes com muitos "
-"idiomas)."
+"Todas as caches HTML das páginas traduzidas também serão limpas. As "
+"alterações no menu ficam visíveis imediatamente, mas as páginas têm de ser "
+"traduzidas de novo na próxima visita (dispendioso para sites grandes com "
+"muitos idiomas)."
 
-#: includes/admin-page.php:1547
+#: includes/admin-page.php:1390
 msgid "When disabled:"
 msgstr "Quando desativado:"
 
-#: includes/admin-page.php:1548
+#: includes/admin-page.php:1391
 msgid ""
 "Only menu caches are cleared. Page HTML caches remain. Menu changes in "
 "already-cached pages will only be visible after cache expires or manual "
 "clearing via Cache tab."
 msgstr ""
-"Apenas os caches de menu são limpos. Os caches HTML das páginas permanecem. "
+"Apenas as caches de menu são limpas. As caches HTML das páginas permanecem. "
 "As alterações no menu em páginas já em cache só serão visíveis após a "
 "expiração da cache ou limpeza manual através do separador Cache."
 
-#: includes/admin-page.php:1556
+#: includes/admin-page.php:1399
 msgid "Multi-Domain Caching"
-msgstr "Cache Multi-Domínio"
+msgstr "Cache multidomínio"
 
-#: includes/admin-page.php:1563
+#: includes/admin-page.php:1406
 msgid "Enable separate cache per domain"
 msgstr "Ativar cache separada por domínio"
 
-#: includes/admin-page.php:1566
+#: includes/admin-page.php:1409
 msgid ""
 "When enabled, each domain will have its own cache directory named after the "
 "site name. This prevents cache conflicts when multiple domains share the "
@@ -748,11 +734,11 @@ msgstr ""
 "nome do site. Isto evita conflitos de cache quando vários domínios partilham "
 "a mesma instalação do WordPress."
 
-#: includes/admin-page.php:1574 includes/admin-page.php:1581
+#: includes/admin-page.php:1417 includes/admin-page.php:1424
 msgid "Stop translations (except cache invalidation)"
 msgstr "Parar traduções (exceto invalidação de cache)"
 
-#: includes/admin-page.php:1584
+#: includes/admin-page.php:1427
 msgid ""
 "When enabled, new translations via API will be blocked. Translations will "
 "only occur when cached pages expire and need to be refreshed."
@@ -761,17 +747,17 @@ msgstr ""
 "ocorrerão quando as páginas em cache expirarem e precisarem de ser "
 "atualizadas."
 
-#: includes/admin-page.php:1592
+#: includes/admin-page.php:1435
 msgid "Translate new pages in the background"
 msgstr "Traduzir páginas novas em segundo plano"
 
-#: includes/admin-page.php:1599
+#: includes/admin-page.php:1442
 msgid ""
 "Translate a page in all languages right after it is published or updated"
 msgstr ""
 "Traduzir uma página para todos os idiomas logo após a publicar ou atualizar"
 
-#: includes/admin-page.php:1602
+#: includes/admin-page.php:1445
 msgid ""
 "Visitors then get the translated page straight away instead of waiting for "
 "the first translation. This uses your translation service for every enabled "
@@ -781,19 +767,19 @@ msgstr ""
 "primeira tradução. Isto usa o seu serviço de tradução para cada idioma "
 "ativado após cada gravação."
 
-#: includes/admin-page.php:1618
+#: includes/admin-page.php:1461
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/admin-page.php:1624
+#: includes/admin-page.php:1467
 msgid "Product Names"
 msgstr "Nomes de produtos"
 
-#: includes/admin-page.php:1630
+#: includes/admin-page.php:1473
 msgid "Do not translate product names"
 msgstr "Não traduzir os nomes dos produtos"
 
-#: includes/admin-page.php:1633
+#: includes/admin-page.php:1476
 msgid ""
 "When enabled, product names stay in the original language on product pages, "
 "listings and cart tables — useful for brand names and SKUs. Clear the page "
@@ -803,37 +789,30 @@ msgstr ""
 "de produto, listagens e tabelas do carrinho — útil para marcas e SKUs. Limpe "
 "a cache de páginas depois de alterar esta definição."
 
-#: includes/admin-page.php:1649
+#: includes/admin-page.php:1492
 msgid "Advanced Settings"
-msgstr "Configurações Avançadas"
+msgstr "Definições avançadas"
 
-#: includes/admin-page.php:1657
+#: includes/admin-page.php:1500
 msgid "Names that are not translated"
 msgstr "Nomes que não são traduzidos"
 
-#: includes/admin-page.php:1663
-msgid "One name per line, for example a brand or product name. It stays the same in every language and is written as you enter it here; upper and lower case in your texts do not matter. Clear the page cache after changing this list."
-msgstr "Um nome por linha, por exemplo uma marca ou um produto. Mantém-se igual em todos os idiomas e é escrito tal como o introduz aqui; as maiúsculas e minúsculas nos seus textos não importam. Limpe a cache de páginas depois de alterar esta lista."
-
-#: includes/admin-page.php:1675
-msgid "Homepage Meta Description"
-msgstr "Meta Descrição da Página Inicial"
-
-#: includes/admin-page.php:1704 includes/admin-page.php:1755
-msgid "Active domain:"
-msgstr "Domínio ativo:"
-
-#: includes/admin-page.php:1711
+#: includes/admin-page.php:1506
 msgid ""
-"Enter the specific meta description for the homepage for the current domain "
-"(in the default language). This will override the site tagline or generated "
-"excerpt on the homepage."
+"One name per line, for example a brand or product name. It stays the same in "
+"every language and is written as you enter it here; upper and lower case in "
+"your texts do not matter. Clear the page cache after changing this list."
 msgstr ""
-"Introduza a meta descrição específica para a página inicial para o domínio "
-"atual (no idioma predefinido). Isto substituirá o slogan do site ou o "
-"excerto gerado na página inicial."
+"Um nome por linha, por exemplo uma marca ou um produto. Mantém-se igual em "
+"todos os idiomas e é escrito tal como o introduz aqui; as maiúsculas e "
+"minúsculas nos seus textos não importam. Limpe a cache de páginas depois de "
+"alterar esta lista."
 
-#: includes/admin-page.php:1713
+#: includes/admin-page.php:1516
+msgid "Homepage Meta Description"
+msgstr "Meta descrição da página inicial"
+
+#: includes/admin-page.php:1522
 msgid ""
 "Enter the specific meta description for the homepage (in the default "
 "language). This will override the site tagline or generated excerpt on the "
@@ -843,19 +822,29 @@ msgstr ""
 "predefinido). Isto substituirá o slogan do site ou o excerto gerado na "
 "página inicial."
 
-#: includes/admin-page.php:1715
+#: includes/admin-page.php:1523
+msgid ""
+"Enter the specific meta description for the homepage for the current domain "
+"(in the default language). This will override the site tagline or generated "
+"excerpt on the homepage."
+msgstr ""
+"Introduza a meta descrição específica para a página inicial para o domínio "
+"atual (no idioma predefinido). Isto substituirá o slogan do site ou o "
+"excerto gerado na página inicial."
+
+#: includes/admin-page.php:1525
 msgid "Generate Meta Description"
-msgstr "Gerar Meta Descrição"
+msgstr "Gerar meta descrição"
 
-#: includes/admin-page.php:1726
+#: includes/admin-page.php:1535
 msgid "Website Context"
-msgstr "Contexto do Website"
+msgstr "Contexto do site"
 
-#: includes/admin-page.php:1760
+#: includes/admin-page.php:1540
 msgid "Describe your website, business, or organization. For example:"
-msgstr "Descreva o seu website, negócio ou organização. Por exemplo:"
+msgstr "Descreva o seu site, negócio ou organização. Por exemplo:"
 
-#: includes/admin-page.php:1761
+#: includes/admin-page.php:1541
 msgid ""
 "We are a healthcare technology company specializing in patient management "
 "systems. Our services include electronic health records, appointment "
@@ -863,351 +852,368 @@ msgid ""
 "healthcare providers across Europe."
 msgstr ""
 "Somos uma empresa de tecnologia de saúde especializada em sistemas de gestão "
-"de pacientes. Os nossos serviços incluem registos de saúde eletrónicos, "
-"agendamento de consultas e soluções de telemedicina. Atendemos hospitais, "
+"de doentes. Os nossos serviços incluem registos de saúde eletrónicos, "
+"agendamento de consultas e soluções de telemedicina. Servimos hospitais, "
 "clínicas e prestadores de cuidados de saúde em toda a Europa."
 
-#: includes/admin-page.php:1762
+#: includes/admin-page.php:1542
 msgid "Or:"
 msgstr "Ou:"
 
-#: includes/admin-page.php:1763
+#: includes/admin-page.php:1543
 msgid ""
 "This is a personal blog about sustainable gardening and organic farming "
 "techniques. I share tips, tutorials, and experiences from my own garden."
 msgstr ""
-"Este é um blog pessoal sobre jardinagem sustentável e técnicas de "
+"Este é um blogue pessoal sobre jardinagem sustentável e técnicas de "
 "agricultura biológica. Partilho dicas, tutoriais e experiências do meu "
 "próprio jardim."
 
-#: includes/admin-page.php:1766
-msgid ""
-"Provide context about your website or business for the current domain to "
-"help the AI generate more accurate and contextually appropriate translations."
-msgstr ""
-"Forneça contexto sobre o seu website ou negócio para o domínio atual para "
-"ajudar a IA a gerar traduções mais precisas e contextualmente apropriadas."
-
-#: includes/admin-page.php:1768
+#: includes/admin-page.php:1544
 msgid ""
 "Provide context about your website or business to help the AI generate more "
 "accurate and contextually appropriate translations. "
 msgstr ""
-"Forneça contexto sobre o seu website ou negócio para ajudar a IA a gerar "
-"traduções mais precisas e contextualmente apropriadas."
+"Forneça contexto sobre o seu site ou negócio, para ajudar a IA a gerar "
+"traduções mais precisas e adequadas ao contexto. "
 
-#: includes/admin-page.php:1770
+#: includes/admin-page.php:1545
+msgid ""
+"Provide context about your website or business for the current domain to "
+"help the AI generate more accurate and contextually appropriate translations."
+msgstr ""
+"Forneça contexto sobre o seu site ou negócio para o domínio atual, para "
+"ajudar a IA a gerar traduções mais precisas e adequadas ao contexto."
+
+#: includes/admin-page.php:1547
 msgid "Generate Context from Homepage"
-msgstr "Gerar Contexto a partir da Página Inicial"
+msgstr "Gerar contexto a partir da página inicial"
+
+#: includes/admin-page.php:1572
+msgid "Instant save"
+msgstr "Guardar imediatamente"
+
+#: includes/admin-page.php:1574
+msgid "Enable all"
+msgstr "Ativar tudo"
+
+#: includes/admin-page.php:1575
+msgid "Disable all"
+msgstr "Desativar tudo"
+
+#: includes/admin-page.php:1612
+msgid "Active domain:"
+msgstr "Domínio ativo:"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1879
+#: includes/admin-page.php:1671
 msgid "Cache for language %s cleared."
 msgstr "Cache do idioma %s limpa."
 
 #. translators: %d: number value
-#: includes/admin-page.php:1882
+#: includes/admin-page.php:1674
 msgid "Files removed: %d"
-msgstr "Arquivos removidos: %d"
+msgstr "Ficheiros removidos: %d"
 
 #. translators: %d: number value
-#: includes/admin-page.php:1883
+#: includes/admin-page.php:1675
 msgid "Remaining files: %d"
-msgstr "Arquivos restantes: %d"
+msgstr "Ficheiros restantes: %d"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1893
+#: includes/admin-page.php:1685
 msgid "No cache files found for language %s."
 msgstr "Nenhum ficheiro de cache encontrado para o idioma %s."
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin-page.php:1902
+#: includes/admin-page.php:1694
 msgid "Error clearing cache for language %1$s: %2$s"
 msgstr "Erro ao limpar a cache do idioma %1$s: %2$s"
 
-#: includes/admin-page.php:1921 includes/admin-page.php:1941
+#: includes/admin-page.php:1713 includes/admin-page.php:1733
 msgid "Clear all language caches"
-msgstr "Limpar todos os caches de idiomas"
+msgstr "Limpar todas as caches de idiomas"
 
-#: includes/admin-page.php:1922
+#: includes/admin-page.php:1714
 msgid "Clear all language caches."
-msgstr "Limpar todos os caches de idiomas."
+msgstr "Limpar todas as caches de idiomas."
 
-#: includes/admin-page.php:1922
+#: includes/admin-page.php:1714
 msgid "Menu and slug cache are preserved to maintain URL stability."
 msgstr ""
-"A cache de menus e slugs é preservada para manter a estabilidade dos URL."
+"As caches de menus e slugs são preservadas para manter a estabilidade dos "
+"URLs."
 
-#: includes/admin-page.php:1936
+#: includes/admin-page.php:1728
 msgid ""
 "All language caches and translation transients cleared. Menu and slug cache "
 "preserved."
 msgstr ""
-"Todos os caches de idiomas e transients de tradução foram limpos. Cache de "
-"menu e slug preservados."
+"Todas as caches de idiomas e transients de tradução foram limpas. As caches "
+"de menus e slugs foram preservadas."
 
-#: includes/admin-page.php:1955 includes/admin-page.php:1983
+#: includes/admin-page.php:1747 includes/admin-page.php:1775
 msgid "Clear menu cache"
 msgstr "Limpar cache de menu"
 
-#: includes/admin-page.php:1956
+#: includes/admin-page.php:1748
 msgid ""
 "Clear menu caches including all menu-item translations. This will force "
 "fresh translations for all menu items. Languages and Slug map are not "
 "affected."
 msgstr ""
-"Limpar caches de menu, incluindo todas as traduções de itens de menu. Isto "
-"forçará novas traduções para todos os itens de menu. Idiomas e mapa de slugs "
-"não são afetados."
+"Limpar as caches de menu, incluindo todas as traduções de itens de menu. "
+"Isto forçará novas traduções para todos os itens de menu. Os idiomas e a "
+"tabela de slugs não são afetados."
 
-#: includes/admin-page.php:1960 includes/admin-page.php:2002
-#: includes/admin-page.php:2483 includes/admin-page.php:2504
-#: includes/admin-page.php:2708 includes/admin-page.php:2721
-#: includes/admin-page.php:2735 includes/admin-page.php:2987
+#: includes/admin-page.php:1752 includes/admin-page.php:1794
+#: includes/zdr-admin.php:60
 msgid "Insufficient permissions."
 msgstr "Permissões insuficientes."
 
-#: includes/admin-page.php:1969
+#: includes/admin-page.php:1761
 msgid "Menu cache cleared"
 msgstr "Cache de menu limpa"
 
 #. translators: %d: number of removed menu-item translations
-#: includes/admin-page.php:1971
+#: includes/admin-page.php:1763
 msgid "%d menu-item translation removed"
 msgid_plural "%d menu-item translations removed"
 msgstr[0] "%d tradução de item de menu removida"
 msgstr[1] "%d traduções de itens de menu removidas"
 
 #. translators: %s: string value
-#: includes/admin-page.php:1975
+#: includes/admin-page.php:1767
 msgid "and tables truncated: %s"
-msgstr "e tabelas truncadas: %s"
+msgstr "e tabelas esvaziadas: %s"
 
-#: includes/admin-page.php:1997 includes/admin-page.php:2019
+#: includes/admin-page.php:1789 includes/admin-page.php:1811
 msgid "Clear slug cache"
 msgstr "Limpar cache de slugs"
 
-#: includes/admin-page.php:1998
+#: includes/admin-page.php:1790
 msgid ""
 "Clear the slug table used for translated URLs. Language and menu caches are "
 "not affected."
 msgstr ""
-"Limpar a tabela de slugs utilizada para URLs traduzidos. Os caches de idioma "
-"e menu não são afetados."
+"Limpar a tabela de slugs utilizada para os URLs traduzidos. As caches de "
+"idioma e de menu não são afetadas."
 
 #. translators: %d: number value
-#: includes/admin-page.php:2009
+#: includes/admin-page.php:1801
 msgid "Slug cache cleared. Rows removed: %d."
 msgstr "Cache de slugs limpa. Linhas removidas: %d."
 
 #. translators: %s: string value
-#: includes/admin-page.php:2012
+#: includes/admin-page.php:1804
 msgid "Failed to clear slug cache: %s."
-msgstr "Falha ao limpar cache de slugs: %s."
+msgstr "Falha ao limpar a cache de slugs: %s."
 
-#: includes/admin-page.php:2032
+#: includes/admin-page.php:1824
 msgid "Clear cache per language"
 msgstr "Limpar cache por idioma"
 
-#: includes/admin-page.php:2060
+#: includes/admin-page.php:1852
 msgid "Cache overview per language"
 msgstr "Visão geral da cache por idioma"
 
-#: includes/admin-page.php:2097
+#: includes/admin-page.php:1860
 msgid "Cache directory:"
 msgstr "Diretório de cache:"
 
-#: includes/admin-page.php:2111
+#: includes/admin-page.php:1874
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: includes/admin-page.php:2116
+#: includes/admin-page.php:1879
 msgid "Total number of files:"
 msgstr "Número total de ficheiros:"
 
-#: includes/admin-page.php:2119
+#: includes/admin-page.php:1882
 msgid "Total size:"
 msgstr "Tamanho total:"
 
-#: includes/admin-page.php:2122
+#: includes/admin-page.php:1885
 msgid "Expired files:"
 msgstr "Ficheiros expirados:"
 
-#: includes/admin-page.php:2125
+#: includes/admin-page.php:1888
 msgid "Last update:"
 msgstr "Última atualização:"
 
-#: includes/admin-page.php:2133
+#: includes/admin-page.php:1896
 msgid "Language"
 msgstr "Idioma"
 
-#: includes/admin-page.php:2137
+#: includes/admin-page.php:1900
 msgid "Cache files"
 msgstr "Ficheiros de cache"
 
-#: includes/admin-page.php:2141
+#: includes/admin-page.php:1904
 msgid "Size"
 msgstr "Tamanho"
 
-#: includes/admin-page.php:2145
+#: includes/admin-page.php:1908
 msgid "Expired"
 msgstr "Expirado"
 
-#: includes/admin-page.php:2149
+#: includes/admin-page.php:1912
 msgid "Last update"
 msgstr "Última atualização"
 
-#: includes/admin-page.php:2152
+#: includes/admin-page.php:1915
 msgid "Action"
 msgstr "Ação"
 
-#: includes/admin-page.php:2167
+#: includes/admin-page.php:1930
 msgid "N/A"
 msgstr "N/D"
 
-#: includes/admin-page.php:2180 includes/admin-page.php:2204
+#: includes/admin-page.php:1943 includes/admin-page.php:1967
 msgid "file"
 msgstr "ficheiro"
 
-#: includes/admin-page.php:2180 includes/admin-page.php:2204
+#: includes/admin-page.php:1943 includes/admin-page.php:1967
 msgid "files"
 msgstr "ficheiros"
 
-#: includes/admin-page.php:2187
+#: includes/admin-page.php:1950
 msgid "Clear Cache"
 msgstr "Limpar cache"
 
-#: includes/admin-page.php:2203
+#: includes/admin-page.php:1966
 msgid "Total"
 msgstr "Total"
 
-#: includes/admin-page.php:2225
+#: includes/admin-page.php:1988
 msgid "Translated Pages Overview"
-msgstr "Visão Geral das Páginas Traduzidas"
+msgstr "Visão geral das páginas traduzidas"
 
-#: includes/admin-page.php:2226
+#: includes/admin-page.php:1989
 msgid ""
 "Manage cache per page or blog. Delete cache to retranslate, or warm cache to "
 "proactively generate translations."
 msgstr ""
-"Gerir cache por página ou blog. Eliminar cache para retraduzir ou aquecer "
-"cache para gerar traduções proativamente."
+"Gerir a cache por página ou blogue. Elimine a cache para voltar a traduzir "
+"ou pré-aqueça-a para gerar traduções antecipadamente."
 
 #. translators: %d: number value
-#: includes/admin-page.php:2241
+#: includes/admin-page.php:2004
 msgid "Cache metadata rescanned: %d cache records added or updated."
 msgstr ""
-"Metadados de cache rescaneados: %d registros de cache adicionados ou "
+"Metadados da cache analisados novamente: %d registos de cache adicionados ou "
 "atualizados."
 
-#: includes/admin-page.php:2245
+#: includes/admin-page.php:2008
 msgid "No cache records added. There are currently no cache files available."
-msgstr "No cache records added. There are currently no cache files available."
+msgstr ""
+"Nenhum registo de cache adicionado. De momento não há ficheiros de cache "
+"disponíveis."
 
 #. translators: %d: number value
-#: includes/admin-page.php:2257
+#: includes/admin-page.php:2020
 msgid "Cache metadata initialized: %d existing cache records added."
 msgstr ""
-"Metadados de cache inicializados: %d registros de cache existentes "
+"Metadados da cache inicializados: %d registos de cache existentes "
 "adicionados."
 
-#: includes/admin-page.php:2297
+#: includes/admin-page.php:2060
 msgid ""
 "Cache directory found but no metadata. Click \"Scan Cache Files\" to "
 "generate metadata."
 msgstr ""
-"Diretório de cache encontrado, mas sem metadados. Clique em \"Digitalizar "
-"ficheiros de cache\" para gerar metadados."
+"Diretório de cache encontrado, mas sem metadados. Clique em \"Analisar "
+"ficheiros de cache\" para gerar os metadados."
 
-#: includes/admin-page.php:2308
+#: includes/admin-page.php:2071
 msgid "Scan cache files"
-msgstr "Ficheiros de cache"
+msgstr "Analisar ficheiros de cache"
 
-#: includes/admin-page.php:2311
+#: includes/admin-page.php:2074
 msgid "Scan the filesystem for cache files and add metadata to the database."
 msgstr ""
-"Verificar o sistema de arquivos em busca de arquivos de cache e adicionar "
-"metadados ao banco de dados."
+"Procurar ficheiros de cache no sistema de ficheiros e adicionar os metadados "
+"à base de dados."
 
-#: includes/admin-page.php:2319 assets/ai-translate-block.js:31
+#: includes/admin-page.php:2082 assets/ai-translate-block.js:31
 msgid "Type"
 msgstr "Tipo"
 
-#: includes/admin-page.php:2320
+#: includes/admin-page.php:2083
 msgid "Title"
 msgstr "Título"
 
-#: includes/admin-page.php:2321
+#: includes/admin-page.php:2084
 msgid "URL"
 msgstr "URL"
 
-#: includes/admin-page.php:2322
+#: includes/admin-page.php:2085
 msgid "Status"
-msgstr "Status"
+msgstr "Estado"
 
-#: includes/admin-page.php:2323
+#: includes/admin-page.php:2086
 msgid "Actions"
 msgstr "Ações"
 
-#: includes/admin-page.php:2330
+#: includes/admin-page.php:2093
 msgid "No published pages or posts found."
-msgstr "Nenhuma página ou post publicado encontrado."
+msgstr "Nenhuma página ou artigo publicado encontrado."
 
-#: includes/admin-page.php:2375
+#: includes/admin-page.php:2138
 msgid "Delete cache for this page in all languages"
-msgstr "Excluir cache para esta página em todos os idiomas"
+msgstr "Eliminar a cache desta página em todos os idiomas"
 
-#: includes/admin-page.php:2377
+#: includes/admin-page.php:2140
 msgid "Delete Cache"
-msgstr "Excluir Cache"
+msgstr "Eliminar cache"
 
-#: includes/admin-page.php:2385
+#: includes/admin-page.php:2148
 msgid "Generate translations for all enabled languages"
-msgstr "Gerar traduções para todos os idiomas habilitados"
+msgstr "Gerar traduções para todos os idiomas ativados"
 
-#: includes/admin-page.php:2387
+#: includes/admin-page.php:2150
 msgid "Warm Cache"
 msgstr "Pré-aquecer cache"
 
-#: includes/admin-page.php:2403
+#: includes/admin-page.php:2166
 msgid "&laquo; Previous"
 msgstr "&laquo; Anterior"
 
-#: includes/admin-page.php:2404
+#: includes/admin-page.php:2167
 msgid "Next &raquo;"
 msgstr "Seguinte &raquo;"
 
-#: includes/admin-page.php:2435
+#: includes/admin-page.php:2198
 msgid "General"
 msgstr "Geral"
 
-#: includes/admin-page.php:2436
+#: includes/admin-page.php:2199
 msgid "Cache"
 msgstr "Cache"
 
-#: includes/admin-page.php:2454
+#: includes/admin-page.php:2217
 msgid "Cache Management"
-msgstr "Gestão de Cache"
+msgstr "Gestão de cache"
 
-#: includes/admin-page.php:2487
-msgid "Security check failed."
-msgstr "A verificação de segurança falhou."
-
-#: includes/admin-page.php:2491
+#: includes/admin-page.php:2251
 msgid "Provider missing."
 msgstr "Fornecedor em falta."
 
-#: includes/admin-page.php:2519 includes/admin-page.php:2757
+#: includes/admin-page.php:2265
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "Ligue primeiro um fornecedor de IA em Definições > Conectores."
+
+#: includes/admin-page.php:2294 includes/admin-page.php:2494
 msgid "API provider is missing."
 msgstr "O fornecedor de API está em falta."
 
-#: includes/admin-page.php:2537
+#: includes/admin-page.php:2312
 msgid "API Provider, API Key or Custom API URL is missing or invalid."
 msgstr ""
 "O fornecedor de API, a chave de API ou o URL da API personalizada estão em "
 "falta ou são inválidos."
 
-#: includes/admin-page.php:2590
+#: includes/admin-page.php:2369
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
@@ -1215,87 +1221,83 @@ msgstr ""
 "Este fornecedor não suporta a listagem automática de modelos. Introduza o "
 "nome do modelo manualmente."
 
-#: includes/admin-page.php:2594
+#: includes/admin-page.php:2373
 msgid "API error:"
 msgstr "Erro de API:"
 
-#: includes/admin-page.php:2599
+#: includes/admin-page.php:2378
 msgid "Invalid response from API"
 msgstr "Resposta inválida da API"
 
-#: includes/admin-page.php:2761
+#: includes/admin-page.php:2498
 msgid "API key is missing."
 msgstr "A chave de API está em falta."
 
-#: includes/admin-page.php:2764
+#: includes/admin-page.php:2501
 msgid "Custom API URL is missing for the custom provider."
-msgstr "O URL de API personalizado está em falta para o fornecedor personalizado."
+msgstr ""
+"O URL de API personalizado está em falta para o fornecedor personalizado."
 
-#: includes/admin-page.php:2943
+#: includes/admin-page.php:2598
 msgid "API and model are working. API settings have been saved."
 msgstr ""
-"API e modelo estão funcionando. As configurações da API foram salvas.A API e "
-"o modelo estão a funcionar. As configurações de API foram guardadas."
+"A API e o modelo estão a funcionar. As definições da API foram guardadas."
 
-#: includes/admin-page.php:2949
+#: includes/admin-page.php:2604
 msgid "API validation failed:"
 msgstr "Falha na validação da API:"
 
-#: includes/admin-page.php:2982
-msgid "Security check failed. Please refresh the page."
-msgstr "A verificação de segurança falhou. Atualize a página."
-
-#: includes/admin-page.php:2993
+#: includes/admin-page.php:2641
 msgid "Section parameter missing."
 msgstr "Parâmetro de secção em falta."
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2997
+#: includes/admin-page.php:2645
 msgid "Invalid section: %s"
 msgstr "Secção inválida: %s"
 
-#: includes/admin-page.php:3009
+#: includes/admin-page.php:2656
 msgid "Language settings saved."
 msgstr "Definições de idioma guardadas."
 
-#: includes/class-ai-cache-meta.php:670 includes/class-ai-cache-meta.php:900
+#: includes/class-ai-cache-meta.php:661 includes/class-ai-cache-meta.php:891
 msgid "Homepage"
 msgstr "Página inicial"
 
-#: includes/class-ai-cache-meta.php:694 includes/class-ai-cache-meta.php:900
+#: includes/class-ai-cache-meta.php:685 includes/class-ai-cache-meta.php:891
 msgid "404 Page"
 msgstr "Página 404"
 
 #. translators: %d: number value
-#: includes/class-ai-cache-meta.php:902
+#: includes/class-ai-cache-meta.php:893
 msgid "Post %d"
-msgstr "Post %d"
+msgstr "Artigo %d"
 
-#: includes/class-ai-cache-meta.php:968
+#: includes/class-ai-cache-meta.php:959
 msgid "Unknown (not in DB)"
-msgstr "Desconhecido (não está no BD)"
+msgstr "Desconhecido (não está na BD)"
+
+#: includes/class-ai-cache-meta.php:964
+msgid "Homepage (not in DB)"
+msgstr "Página inicial (não está na BD)"
 
 #: includes/class-ai-cache-meta.php:973
-msgid "Homepage (not in DB)"
-msgstr "Página inicial (não está no BD)"
-
-#: includes/class-ai-cache-meta.php:982
 msgid "not in DB"
-msgstr "não está no BD"
+msgstr "não está na BD"
 
 #. translators: %d: number value
-#: includes/class-ai-cache-meta.php:1005
+#: includes/class-ai-cache-meta.php:996
 msgid "... and %d more files not in database (use rescan to add them)"
 msgstr ""
-"... e mais %d ficheiros não estão na base de dados (use uma nova análise "
+"... e mais %d ficheiros que não estão na base de dados (volte a analisar "
 "para os adicionar)"
 
-#: includes/class-ai-settings-sanitizer.php:132
+#: includes/class-ai-settings-sanitizer.php:114
 msgid "Invalid API provider selected."
 msgstr "Fornecedor de API selecionado inválido."
 
 #. translators: %s: corrected base URL
-#: includes/class-ai-settings-sanitizer.php:147
+#: includes/class-ai-settings-sanitizer.php:129
 msgid ""
 "The custom API URL was automatically corrected to the base URL: %s (the "
 "plugin appends /chat/completions automatically)."
@@ -1303,21 +1305,20 @@ msgstr ""
 "O URL da API personalizada foi automaticamente corrigido para o URL base: %s "
 "(o plugin acrescenta /chat/completions automaticamente)."
 
-#: includes/class-ai-settings-sanitizer.php:159
+#: includes/class-ai-settings-sanitizer.php:141
 msgid "Custom API URL is required for the custom provider."
 msgstr ""
-"URL da API personalizada é necessária para o provedor personalizado.O URL da "
-"API personalizada é obrigatório para o fornecedor personalizado."
+"O URL da API personalizada é obrigatório para o fornecedor personalizado."
 
-#: includes/class-ai-settings-sanitizer.php:161
-#: includes/class-ai-translate-core.php:1394
+#: includes/class-ai-settings-sanitizer.php:143
+#: includes/class-ai-translate-core.php:1534
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
 "A API do Google não é compatível com OpenAI. Use Openrouter ou Deepinfra "
 "para Gemini."
 
-#: includes/class-ai-settings-sanitizer.php:176
+#: includes/class-ai-settings-sanitizer.php:158
 msgid ""
 "Cache duration cannot be less than 14 days. It has been automatically set to "
 "14 days."
@@ -1325,18 +1326,45 @@ msgstr ""
 "A duração da cache não pode ser inferior a 14 dias. Foi definida "
 "automaticamente para 14 dias."
 
+#: includes/class-ai-settings-sanitizer.php:204
+msgid ""
+"Zero Data Retention was not switched on: OpenRouter has no provider without "
+"data retention for the chosen model. Choose another model and try again."
+msgstr ""
+"Zero Data Retention não foi ativado: o OpenRouter não tem nenhum fornecedor "
+"sem retenção de dados para o modelo escolhido. Escolha outro modelo e tente "
+"novamente."
+
+#: includes/class-ai-settings-sanitizer.php:206
+msgid ""
+"Zero Data Retention is on, but it could not be tested with the chosen model "
+"right now. If translations fail, check the model or switch it off."
+msgstr ""
+"Zero Data Retention está ativado, mas de momento não foi possível testá-lo "
+"com o modelo escolhido. Se as traduções falharem, verifique o modelo ou "
+"desative a opção."
+
 #: includes/class-ai-settings-sanitizer.php:221
 msgid "Custom model name is required when selecting a custom model."
 msgstr ""
-"Nome do modelo personalizado é necessário ao selecionar um modelo "
-"personalizado.O nome do modelo personalizado é obrigatório ao selecionar um "
-"modelo personalizado."
+"O nome do modelo personalizado é obrigatório ao selecionar um modelo "
+"personalizado."
 
 #: includes/class-ai-settings-sanitizer.php:255
 msgid "API key is required for the selected provider."
 msgstr "A chave de API é obrigatória para o fornecedor selecionado."
 
-#: includes/class-ai-translate-core.php:1346
+#. translators: 1: saved model ID, 2: model used instead
+#: includes/class-ai-translate-core.php:269
+msgid ""
+"The model \"%1$s\" is no longer offered by the provider. Translations now "
+"use \"%2$s\". Save the settings to keep this choice, or pick another model."
+msgstr ""
+"O modelo \"%1$s\" já não é disponibilizado pelo fornecedor. As traduções "
+"usam agora \"%2$s\". Guarde as definições para manter esta escolha ou "
+"escolha outro modelo."
+
+#: includes/class-ai-translate-core.php:1459
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1346,7 +1374,7 @@ msgstr ""
 "(sem caracteres em falta ou a mais), se pertence ao fornecedor selecionado e "
 "se não foi eliminada ou revogada."
 
-#: includes/class-ai-translate-core.php:1349
+#: includes/class-ai-translate-core.php:1462
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1356,13 +1384,13 @@ msgstr ""
 "um método de pagamento no seu fornecedor (o crédito de API é independente de "
 "uma subscrição de chat como o ChatGPT Plus) e tente novamente."
 
-#: includes/class-ai-translate-core.php:1352
+#: includes/class-ai-translate-core.php:1465
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr ""
 "O fornecedor está a limitar os pedidos. Aguarde um momento e tente novamente."
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1445
+#: includes/class-ai-translate-core.php:1568
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1373,7 +1401,7 @@ msgstr ""
 "gpt-4o-mini, gpt-4.1-mini, deepseek-chat)."
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1543
+#: includes/class-ai-translate-core.php:1654
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
@@ -1381,11 +1409,21 @@ msgstr ""
 "O modelo selecionado \"%s\" não é suportado para traduções baseadas em chat. "
 "Escolha em vez disso um modelo chat/completions."
 
+#: includes/helpers.php:143
+msgid "Insufficient permissions to perform this action."
+msgstr "Permissões insuficientes para realizar esta ação."
+
+#: includes/helpers.php:148
+msgid "Security check failed (nonce). Refresh the page and try again."
+msgstr ""
+"A verificação de segurança falhou (nonce). Atualize a página e tente "
+"novamente."
+
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"
 msgstr "🌐 Seletor de idioma"
 
-#: includes/nav-menus.php:31 includes/nav-menus.php:274
+#: includes/nav-menus.php:31 includes/nav-menus.php:285
 msgid "Language Switcher"
 msgstr "Seletor de idioma"
 
@@ -1405,7 +1443,7 @@ msgstr ""
 
 #: includes/nav-menus.php:138
 msgid "Make this a language switcher"
-msgstr "Tornar isso um seletor de idioma"
+msgstr "Fazer deste um seletor de idioma"
 
 #: includes/nav-menus.php:145
 msgid "Switcher Type:"
@@ -1413,7 +1451,7 @@ msgstr "Tipo de seletor:"
 
 #: includes/nav-menus.php:148 assets/ai-translate-block.js:34
 msgid "Dropdown"
-msgstr "Menu suspenso"
+msgstr "Lista pendente"
 
 #: includes/nav-menus.php:149 assets/ai-translate-block.js:35
 msgid "Inline"
@@ -1434,7 +1472,60 @@ msgstr ""
 
 #: includes/query-filters.php:110
 msgid "Configure Permalinks"
-msgstr "Configurar Permalinks"
+msgstr "Configurar permalinks"
+
+#: includes/wp-ai-client.php:119
+msgid "The WordPress AI Client needs WordPress 7.0 or later."
+msgstr "O WordPress AI Client requer o WordPress 7.0 ou posterior."
+
+#: includes/wp-ai-client.php:320
+msgid ""
+"Uses the AI providers you connected in WordPress. WordPress keeps the API "
+"key, so you do not enter one here."
+msgstr ""
+"Usa os fornecedores de IA que ligou no WordPress. O WordPress guarda a chave "
+"de API, por isso não precisa de a introduzir aqui."
+
+#: includes/wp-ai-client.php:322
+msgid "Open Settings > Connectors"
+msgstr "Abrir Definições > Conectores"
+
+#: includes/zdr-admin.php:32 includes/zdr-admin.php:52
+msgid "AI Translate:"
+msgstr "AI Translate:"
+
+#. translators: %s: comma-separated model IDs
+#: includes/zdr-admin.php:35
+msgid ""
+"Zero Data Retention is on, but OpenRouter has no endpoint without data "
+"retention for: %s. Translations with this model are failing."
+msgstr ""
+"Zero Data Retention está ativado, mas o OpenRouter não tem nenhum endpoint "
+"sem retenção de dados para: %s. As traduções com este modelo estão a falhar."
+
+#: includes/zdr-admin.php:38
+msgid "Choose another model or switch ZDR off"
+msgstr "Escolha outro modelo ou desative o ZDR"
+
+#: includes/zdr-admin.php:53
+msgid ""
+"You can now require OpenRouter to use only providers that do not store your "
+"prompts or translations (Zero Data Retention). It is off for existing "
+"installs, so nothing changes until you switch it on. Recommended after the "
+"recent incidents at AI providers."
+msgstr ""
+"Agora pode exigir que o OpenRouter use apenas fornecedores que não guardam "
+"os seus prompts nem as suas traduções (Zero Data Retention). Nas instalações "
+"existentes está desativado, por isso nada muda até o ativar. Recomendado "
+"após os recentes incidentes em fornecedores de IA."
+
+#: includes/zdr-admin.php:54
+msgid "Open settings"
+msgstr "Abrir definições"
+
+#: includes/zdr-admin.php:55
+msgid "Do not show again"
+msgstr "Não voltar a mostrar"
 
 #: assets/ai-translate-block.js:10
 msgid "AI Language Switcher"
@@ -1454,8 +1545,4 @@ msgstr "Mostrar bandeiras"
 
 #: assets/ai-translate-block.js:55
 msgid "AI Language Switcher (rendered on the frontend)"
-msgstr "Seletor de idioma IA (apresentado no frontend)"
-
-#, php-format
-#~ msgid "Output price: $%s per million tokens."
-#~ msgstr "Preço de saída: $%s por milhão de tokens."
+msgstr "Seletor de idioma IA (apresentado no site)"

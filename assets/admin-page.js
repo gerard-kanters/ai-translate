@@ -97,6 +97,11 @@ document.addEventListener('DOMContentLoaded', function () {
             url: 'https://api.deepinfra.com/v1/openai',
             key_link: 'https://deepinfra.com/dashboard/api_keys'
         },
+        'wordpress': {
+            name: 'WordPress AI (Connectors)',
+            url: 'wp-ai-client://connectors',
+            key_link: ''
+        },
         'custom': {
             name: 'Custom URL',
             url: '',
@@ -173,6 +178,22 @@ document.addEventListener('DOMContentLoaded', function () {
         var host = provider === 'custom' && customApiUrlInput ? apiHostOf(customApiUrlInput.value) : '';
         var isOpenRouter = provider === 'openrouter' || host === 'openrouter.ai' || /\.openrouter\.ai$/.test(host);
         row.style.display = isOpenRouter ? '' : 'none';
+    }
+
+    // WordPress keeps the key of its own AI connectors: no key field, but a link to its settings.
+    function toggleWpAiFields() {
+        if (!apiProviderSelect) {
+            return;
+        }
+        var isWpAi = apiProviderSelect.value === 'wordpress';
+        var note = document.getElementById('wp_ai_note');
+        var keyRow = apiKeyInput ? apiKeyInput.closest('tr') : null;
+        if (note) {
+            note.style.display = isWpAi ? 'block' : 'none';
+        }
+        if (keyRow) {
+            keyRow.style.display = isWpAi ? 'none' : '';
+        }
     }
 
     // Models the provider says always think (id => null)
@@ -295,8 +316,8 @@ document.addEventListener('DOMContentLoaded', function () {
         // Clear dropdown first
         selectedModel.innerHTML = '';
         
-        // For OpenAI, Deepseek, OpenRouter, Groq, and DeepInfra: load models via AJAX
-        if (selectedProvider === 'openai' || selectedProvider === 'deepseek' || selectedProvider === 'openrouter' || selectedProvider === 'groq' || selectedProvider === 'deepinfra') {
+        // Every provider with a model list of its own: load the models via AJAX
+        if (selectedProvider !== 'custom' && apiProvidersData[selectedProvider]) {
             loadModelsForProvider(selectedProvider, model);
         } else if (selectedProvider === 'custom') {
             // For custom provider: show only the stored model
@@ -535,6 +556,7 @@ document.addEventListener('DOMContentLoaded', function () {
         apiProviderSelect.addEventListener('change', updateApiKeyRequestLink);
         apiProviderSelect.addEventListener('change', toggleCustomApiUrlField);
         apiProviderSelect.addEventListener('change', toggleZdrField);
+        apiProviderSelect.addEventListener('change', toggleWpAiFields);
         if (customApiUrlInput) {
             customApiUrlInput.addEventListener('input', toggleZdrField);
         }
@@ -552,6 +574,7 @@ document.addEventListener('DOMContentLoaded', function () {
         updateApiKeyRequestLink();
         toggleCustomApiUrlField();
         toggleZdrField();
+        toggleWpAiFields();
         toggleGpt5Warning();
         // Don't call updateApiKeyField() on initial load - let PHP value stay
         // Only update when user actively changes provider
@@ -730,7 +753,7 @@ document.addEventListener('DOMContentLoaded', function () {
             clearTimeout(apiKeyTimeout);
             apiKeyTimeout = setTimeout(function() {
                 var selectedProvider = apiProviderSelect ? apiProviderSelect.value : '';
-                if (selectedProvider && (selectedProvider === 'openai' || selectedProvider === 'deepseek' || selectedProvider === 'openrouter' || selectedProvider === 'groq' || selectedProvider === 'deepinfra' || (selectedProvider === 'custom' && customApiUrlInput && customApiUrlInput.value.trim() !== ''))) {
+                if (selectedProvider && (selectedProvider !== 'custom' || (customApiUrlInput && customApiUrlInput.value.trim() !== ''))) {
                     var model = modelsPerProvider[selectedProvider] || '';
                     loadModelsForProvider(selectedProvider, model);
                 }

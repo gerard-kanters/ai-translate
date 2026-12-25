@@ -30,28 +30,11 @@ final class AI_Batch
         }
 
         $settings = AI_Translate_Core::settings();
-        $provider = isset($settings['api_provider']) ? (string)$settings['api_provider'] : '';
-        $models = isset($settings['models']) && is_array($settings['models']) ? $settings['models'] : [];
-        $model = $provider !== '' ? AI_Translate_Core::effective_model($provider, (string) ($models[$provider] ?? '')) : '';
-        $apiKeys = isset($settings['api_keys']) && is_array($settings['api_keys']) ? $settings['api_keys'] : [];
-        $apiKey = $provider !== '' ? AI_Translate_Core::api_key_for($settings, $provider) : '';
-
-        if (empty($segments)) {
+        $connection = self::connection($settings);
+        if (empty($segments) || $connection === null) {
             return ['segments' => [], 'map' => []];
         }
-
-        if ($provider === '' || $model === '' || $apiKey === '') {
-            return ['segments' => [], 'map' => []];
-        }
-
-        $baseUrl = \AITranslate\AI_Translate_Core::api_base_url($provider, $settings);
-        if ($baseUrl === '') {
-            return ['segments' => [], 'map' => []];
-        }
-
-        $endpointPath = AI_Translate_Core::get_model_endpoint_path($model);
-        $endpoint = rtrim($baseUrl, '/') . $endpointPath;
-        $isResponses = ($endpointPath === '/responses');
+        ['provider' => $provider, 'model' => $model, 'api_key' => $apiKey, 'base_url' => $baseUrl, 'endpoint' => $endpoint, 'responses' => $isResponses] = $connection;
 
         // Build primary-id set by de-duplicating equal texts per type; cache per string to reduce calls
         $targetLang = (string) $target;
@@ -189,17 +172,7 @@ final class AI_Batch
 
         // Skip API calls entirely when everything is already cached
         if (empty($workSegments)) {
-            $final = [];
-            foreach ($idsByPrimary as $pid => $ids) {
-                $tr = isset($cachedPrimary[$pid]) ? (string) $cachedPrimary[$pid] : null;
-                if ($tr === null) {
-                    continue;
-                }
-                foreach ($ids as $oid) {
-                    $final[$oid] = $tr;
-                }
-            }
-            return ['segments' => $final, 'map' => [], 'provisional' => $provisionalUsed];
+            return ['segments' => self::spreadToDuplicates($idsByPrimary, $cachedPrimary), 'map' => [], 'provisional' => $provisionalUsed];
         }
 
         // Build prompt with minimal deterministic context; glossary rules only for terms in these texts
@@ -253,7 +226,7 @@ final class AI_Batch
                         }
                     }
                     if ($detectedResponses) {
-                        AI_Translate_Core::mark_model_responses_api($model);
+                        AI_Translate_Core::mark_model_responses_api($model, $provider);
                         $isResponses = true;
                         $endpoint = rtrim($baseUrl, '/') . '/responses';
                         // Rebuild and retry this group with the correct endpoint
@@ -269,31 +242,12 @@ final class AI_Batch
                 }
                 if ($responses instanceof \Throwable) {
                     // Fallback to sequential handling for this group
-                    foreach ($group as $idx => $batchSegs) {
-                        // Reuse sequential path below by emulating one-batch run
-                        $batchesSingle = [$batchSegs];
-                        foreach ($batchesSingle as $i => $batchSegs2) {
-                            $userPayload = self::buildUserPayload($batchSegs2);
-                            $body = self::buildApiBody($model, $system, $userPayload, $provider, $isResponses);
-                            $fallbackHeaders = self::buildApiHeaders($apiKey, $provider, $settings);
-                            $resp = self::postTranslation($endpoint, $fallbackHeaders, $body, $timeoutSeconds, $provider, $model);
-                            if (is_wp_error($resp)) { continue; }
-                            $code = (int) wp_remote_retrieve_response_code($resp);
-                            if ($code === 429) {
-                                $wait = self::get_retry_after_seconds($resp);
-                                if ($wait > 0) { sleep(min($wait, 90)); }
-                                $resp = AI_Translate_Core::remote_api_post($endpoint, $fallbackHeaders, $body, $timeoutSeconds);
-                                if (!is_wp_error($resp)) { $code = (int) wp_remote_retrieve_response_code($resp); }
-                            }
-                            if ($code !== 200) { continue; }
-                            $respBody = (string) wp_remote_retrieve_body($resp);
-                            $data = json_decode($respBody, true);
-                            $content = AI_Translate_Core::extract_message_content($data);
-                            if ($content === null) { continue; }
-                            $translations = self::parseTranslationResponse($content);
-                            if (is_array($translations)) {
-                                foreach ($translations as $k => $v) { $translationsPrimary[(string)$k] = (string)$v; }
-                            }
+                    foreach ($group as $batchSegs) {
+                        $body = self::buildApiBody($model, $system, self::buildUserPayload($batchSegs), $provider, $isResponses);
+                        $headers = self::buildApiHeaders($apiKey, $provider, $settings);
+                        $resp = self::postWithRateLimitWait($endpoint, $headers, $body, $timeoutSeconds, $provider, $model);
+                        if (!is_wp_error($resp) && (int) wp_remote_retrieve_response_code($resp) === 200) {
+                            $translationsPrimary = array_replace($translationsPrimary, self::readTranslations((string) wp_remote_retrieve_body($resp)) ?? []);
                         }
                     }
                     continue;
@@ -308,28 +262,13 @@ final class AI_Batch
                     }
                     $content = '';
                     if (is_object($resp) && property_exists($resp, 'body')) { $content = (string) $resp->body; }
-                    $data = json_decode($content, true);
-                    $msg = AI_Translate_Core::extract_message_content($data);
-                    if ($msg === null) { 
-                        $failedIndexes[] = (int)$idx; 
-                        continue; 
-                    }
-                    if (trim($msg) === '') {
+                    $translations = self::readTranslations($content);
+                    if ($translations === null) {
                         $failedIndexes[] = (int)$idx;
                         continue;
                     }
-                    $translations = self::parseTranslationResponse($msg);
-                    if (is_array($translations) && !empty($translations)) {
-                        foreach ($translations as $k => $v) { 
-                            $translated = trim((string)$v);
-                            if ($translated !== '') {
-                                $translationsPrimary[(string)$k] = $translated;
-                            }
-                        }
-                        self::cacheTranslations($translations, $primarySegById, $targetLang);
-                    } else {
-                        $failedIndexes[] = (int)$idx;
-                    }
+                    $translationsPrimary = array_replace($translationsPrimary, $translations);
+                    self::cacheTranslations($translations, $primarySegById, $targetLang);
                 }
                 // Refused for good (no key, no credit): the same request again, or the next group, will not work either
                 if (self::anyRefused($responses, false)) {
@@ -374,20 +313,9 @@ final class AI_Batch
                             $ok = is_object($resp) && property_exists($resp, 'status_code') ? ((int)$resp->status_code === 200) : false;
                             if ($ok) {
                                 $content = is_object($resp) && property_exists($resp, 'body') ? (string)$resp->body : '';
-                                $data = json_decode($content, true);
-                                $msg = AI_Translate_Core::extract_message_content($data);
-                                if ($msg !== null) {
-                                    $translations = self::parseTranslationResponse($msg);
-                                    if (is_array($translations)) {
-                                        foreach ($translations as $k => $v) {
-                                            $translated = trim((string) $v);
-                                            if ($translated !== '') {
-                                                $translationsPrimary[(string)$k] = $translated;
-                                            }
-                                        }
-                                        self::cacheTranslations($translations, $primarySegById, $targetLang);
-                                    }
-                                }
+                                $translations = self::readTranslations($content) ?? [];
+                                $translationsPrimary = array_replace($translationsPrimary, $translations);
+                                self::cacheTranslations($translations, $primarySegById, $targetLang);
                             } else {
                                 $stillFailed[] = ['idx' => $rIdx, 'resp' => $resp, 'origIdx' => $failedIndexes[$rIdx]];
                             }
@@ -439,56 +367,28 @@ final class AI_Batch
             $timeRemaining = $timeLimit > 0 ? ($timeLimit - (microtime(true) - $requestTime)) : 60;
             $safeTimeout = min($timeoutSeconds, max(10, (int)($timeRemaining - 10)));
 
-            $response = self::postTranslation($endpoint, $headers, $body, $safeTimeout, $provider, $model);
-            if (is_wp_error($response)) {
-                break;
-            }
-            $code = (int) wp_remote_retrieve_response_code($response);
+            // Only wait for a rate limit while enough of PHP's time limit is left; never when there is no limit to check
+            $waitUntil = $timeLimit > 0 ? (float) $requestTime + $timeLimit - 15 : 0.0;
+            $response = self::postWithRateLimitWait($endpoint, $headers, $body, $safeTimeout, $provider, $model, $waitUntil);
             // Auto-detect /responses API on first sequential batch
-            if ($code === 404 && !$isResponses && $i === 0) {
-                $errBody = (string) wp_remote_retrieve_body($response);
-                if (AI_Translate_Core::is_responses_api_error($errBody)) {
-                    AI_Translate_Core::mark_model_responses_api($model);
-                    $isResponses = true;
-                    $endpoint = rtrim($baseUrl, '/') . '/responses';
-                    $body = self::buildApiBody($model, $system, $userPayload, $provider, true);
-                    $response = self::postTranslation($endpoint, $headers, $body, $safeTimeout, $provider, $model);
-                    if (is_wp_error($response)) {
-                        break;
-                    }
-                    $code = (int) wp_remote_retrieve_response_code($response);
-                }
+            if (!$isResponses && $i === 0 && (int) wp_remote_retrieve_response_code($response) === 404
+                && AI_Translate_Core::is_responses_api_error((string) wp_remote_retrieve_body($response))
+            ) {
+                AI_Translate_Core::mark_model_responses_api($model, $provider);
+                $isResponses = true;
+                $endpoint = rtrim($baseUrl, '/') . '/responses';
+                $body = self::buildApiBody($model, $system, $userPayload, $provider, true);
+                $response = self::postWithRateLimitWait($endpoint, $headers, $body, $safeTimeout, $provider, $model, $waitUntil);
             }
-            if ($code !== 200) {
-                if ($code === 429) {
-                    $wait = self::get_retry_after_seconds($response);
-                    $elapsed = microtime(true) - $requestTime;
-                    if ($timeLimit > 0 && $elapsed < $timeLimit - 15 && $wait > 0) {
-                        sleep(min($wait, 90));
-                        $response = AI_Translate_Core::remote_api_post($endpoint, $headers, $body, $safeTimeout);
-                        if (!is_wp_error($response)) {
-                            $code = (int) wp_remote_retrieve_response_code($response);
-                        }
-                    }
-                }
-                if ($code !== 200) {
-                    break;
-                }
+            if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) {
+                break;
             }
 
-            $respBody = (string) wp_remote_retrieve_body($response);
-            $data = json_decode($respBody, true);
-            $content = AI_Translate_Core::extract_message_content($data);
-            if ($content === null) {
+            $translations = self::readTranslations((string) wp_remote_retrieve_body($response));
+            if ($translations === null) {
                 break;
             }
-            $translations = self::parseTranslationResponse($content);
-            if (!is_array($translations)) {
-                break;
-            }
-            foreach ($translations as $k => $v) {
-                $translationsPrimary[(string) $k] = (string) $v;
-            }
+            $translationsPrimary = array_replace($translationsPrimary, $translations);
             self::cacheTranslations($translations, $primarySegById, $targetLang);
         }
         
@@ -539,17 +439,33 @@ final class AI_Batch
         foreach ($cachedPrimary as $pid => $tr) {
             $translationsPrimary[$pid] = $tr;
         }
+        return ['segments' => self::spreadToDuplicates($idsByPrimary, $translationsPrimary), 'map' => [], 'provisional' => $provisionalUsed];
+    }
+
+    /** The active connection with the endpoint for its model and whether that is /responses; null when not set up. */
+    private static function connection(array $settings): ?array
+    {
+        $connection = AI_Translate_Core::active_connection($settings);
+        if ($connection === null) {
+            return null;
+        }
+        $path = AI_Translate_Core::get_model_endpoint_path($connection['model'], $connection['provider']);
+        return $connection + ['endpoint' => rtrim($connection['base_url'], '/') . $path, 'responses' => $path === '/responses'];
+    }
+
+    /** Give every segment the translation of the first segment with the same text. */
+    private static function spreadToDuplicates(array $idsByPrimary, array $translations): array
+    {
         $final = [];
         foreach ($idsByPrimary as $pid => $ids) {
-            $tr = isset($translationsPrimary[$pid]) ? (string) $translationsPrimary[$pid] : null;
-            if ($tr === null) {
+            if (!isset($translations[$pid])) {
                 continue;
             }
-            foreach ($ids as $oid) {
-                $final[$oid] = $tr;
+            foreach ($ids as $id) {
+                $final[$id] = (string) $translations[$pid];
             }
         }
-        return ['segments' => $final, 'map' => [], 'provisional' => $provisionalUsed];
+        return $final;
     }
 
     /**
@@ -570,21 +486,11 @@ final class AI_Batch
     public static function prefetch_for_languages(array $segments, array $langs, $source, array $context): int
     {
         $settings = AI_Translate_Core::settings();
-        $provider = isset($settings['api_provider']) ? (string) $settings['api_provider'] : '';
-        $models = isset($settings['models']) && is_array($settings['models']) ? $settings['models'] : [];
-        $model = $provider !== '' ? AI_Translate_Core::effective_model($provider, (string) ($models[$provider] ?? '')) : '';
-        $apiKeys = isset($settings['api_keys']) && is_array($settings['api_keys']) ? $settings['api_keys'] : [];
-        $apiKey = $provider !== '' ? AI_Translate_Core::api_key_for($settings, $provider) : '';
-        if ($provider === '' || $model === '' || $apiKey === '' || !class_exists('\\WpOrg\\Requests\\Requests')) {
+        $connection = self::connection($settings);
+        if ($connection === null || !class_exists('\\WpOrg\\Requests\\Requests')) {
             return 0;
         }
-        $baseUrl = AI_Translate_Core::api_base_url($provider, $settings);
-        if ($baseUrl === '') {
-            return 0;
-        }
-        $endpointPath = AI_Translate_Core::get_model_endpoint_path($model);
-        $endpoint = rtrim($baseUrl, '/') . $endpointPath;
-        $isResponses = ($endpointPath === '/responses');
+        ['provider' => $provider, 'model' => $model, 'api_key' => $apiKey, 'endpoint' => $endpoint, 'responses' => $isResponses] = $connection;
         $expiry = (isset($settings['cache_expiration']) ? (int) $settings['cache_expiration'] : (14 * 24)) * HOUR_IN_SECONDS;
 
         // Texts that are nothing but untranslated names never go to the API (see translate_plan())
@@ -641,9 +547,8 @@ final class AI_Batch
                 if (!is_object($resp) || !property_exists($resp, 'status_code') || (int) $resp->status_code !== 200) {
                     continue;
                 }
-                $content = AI_Translate_Core::extract_message_content(json_decode((string) $resp->body, true));
-                $translations = $content === null ? null : self::parseTranslationResponse($content);
-                if (!is_array($translations)) {
+                $translations = self::readTranslations((string) $resp->body);
+                if ($translations === null) {
                     continue;
                 }
                 $primary = [];
@@ -653,7 +558,7 @@ final class AI_Batch
                 $clean = [];
                 foreach ($translations as $id => $value) {
                     $id = (string) $id;
-                    if (!isset($primary[$id]) || !is_string($value) || trim($value) === '') {
+                    if (!isset($primary[$id])) {
                         continue;
                     }
                     $src = $primary[$id]['text'];
@@ -719,6 +624,21 @@ final class AI_Batch
             return $parsed['translations'];
         }
         return null;
+    }
+
+    /**
+     * The translations in the body of a 200 answer, trimmed and without empty ones.
+     *
+     * @return array<string,string>|null Segment id => translation, or null when the answer holds no translations.
+     */
+    private static function readTranslations(string $body): ?array
+    {
+        $message = AI_Translate_Core::extract_message_content(json_decode($body, true));
+        $translations = $message === null ? null : self::parseTranslationResponse($message);
+        if (empty($translations)) {
+            return null;
+        }
+        return array_filter(array_map(static fn($text): string => trim((string) $text), $translations), static fn(string $text): bool => $text !== '');
     }
 
     /**
@@ -793,6 +713,25 @@ final class AI_Batch
     }
 
     /**
+     * Post a translation body like postTranslation(). When the provider answers 429, wait as long as it asks and try once more.
+     *
+     * @param float $waitUntil Do not start waiting after this time (default: always wait).
+     * @return array|\WP_Error The 429 answer itself when the second attempt could not be sent.
+     */
+    private static function postWithRateLimitWait(string $endpoint, array $headers, array $body, int $timeout, string $provider, string $model, float $waitUntil = INF)
+    {
+        $resp = self::postTranslation($endpoint, $headers, $body, $timeout, $provider, $model);
+        if (is_wp_error($resp) || (int) wp_remote_retrieve_response_code($resp) !== 429
+            || microtime(true) >= $waitUntil
+        ) {
+            return $resp;
+        }
+        sleep(min(self::get_retry_after_seconds($resp), 90));
+        $second = self::postTranslation($endpoint, $headers, $body, $timeout, $provider, $model);
+        return is_wp_error($second) ? $resp : $second;
+    }
+
+    /**
      * One request for Requests::request_multiple(). Like remote_api_post(), it carries the ZDR flag.
      */
     private static function parallelRequest(string $endpoint, array $headers, array $body, int $timeout): array
@@ -814,7 +753,10 @@ final class AI_Batch
     private static function sendParallel(array $requests, string $reqClass = '\\WpOrg\\Requests\\Requests')
     {
         try {
-            $responses = $reqClass::request_multiple($requests);
+            $first = reset($requests);
+            $responses = $first !== false && is_wp_ai_endpoint($first['url'])
+                ? wp_ai_post_multiple($requests)
+                : $reqClass::request_multiple($requests);
         } catch (\Throwable $e) {
             return $e;
         }
@@ -966,22 +908,12 @@ final class AI_Batch
         foreach ($retryChunks as $rc) {
             $userPayload = self::buildUserPayload($rc);
             $body = self::buildApiBody($model, $strictSystem, $userPayload, $provider, $retryIsResponses);
-            $resp = self::postTranslation($endpoint, $headers, $body, $timeoutSeconds, $provider, $model);
+            $resp = self::postWithRateLimitWait($endpoint, $headers, $body, $timeoutSeconds, $provider, $model);
             if (is_wp_error($resp)) {
                 continue;
             }
             $code = (int) wp_remote_retrieve_response_code($resp);
-            if ($code === 429) {
-                $wait = self::get_retry_after_seconds($resp);
-                if ($wait > 0) {
-                    sleep(min($wait, 90));
-                    $resp = AI_Translate_Core::remote_api_post($endpoint, $headers, $body, $timeoutSeconds);
-                    if (!is_wp_error($resp)) {
-                        $code = (int) wp_remote_retrieve_response_code($resp);
-                    }
-                }
-            }
-            $rb = is_wp_error($resp) ? '' : (string) wp_remote_retrieve_body($resp);
+            $rb = (string) wp_remote_retrieve_body($resp);
             // The other segments would be refused as well
             if (self::isRefusal($code, $rb)) {
                 break;
@@ -989,20 +921,7 @@ final class AI_Batch
             if ($code !== 200) {
                 continue;
             }
-            $d = json_decode($rb, true);
-            $msg = AI_Translate_Core::extract_message_content($d);
-            if ($msg === null) {
-                continue;
-            }
-            $translations = self::parseTranslationResponse($msg);
-            if (is_array($translations)) {
-                foreach ($translations as $k => $v) {
-                    $translated = trim((string) $v);
-                    if ($translated !== '') {
-                        $result[(string) $k] = $translated;
-                    }
-                }
-            }
+            $result = array_replace($result, self::readTranslations($rb) ?? []);
         }
         return $result;
     }

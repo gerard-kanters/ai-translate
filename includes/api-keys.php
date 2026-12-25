@@ -37,6 +37,9 @@ function api_key_slot(string $provider, string $customUrl = ''): string
  */
 function api_key_for(array $settings, string $provider, ?string $customUrl = null): string
 {
+    if ($provider === WP_AI_PROVIDER) {
+        return wp_ai_available() ? WP_AI_KEY : '';
+    }
     $keys = isset($settings['api_keys']) && is_array($settings['api_keys']) ? $settings['api_keys'] : [];
     if ($provider !== 'custom') {
         return (string) ($keys[$provider] ?? '');
@@ -67,6 +70,9 @@ function store_api_key(array &$settings, string $provider, string $key, string $
 {
     if (!isset($settings['api_keys']) || !is_array($settings['api_keys'])) {
         $settings['api_keys'] = [];
+    }
+    if ($provider === WP_AI_PROVIDER) {
+        return; // WordPress keeps the key of its connectors
     }
     if ($provider !== 'custom' || api_host($customUrl) === '') {
         $settings['api_keys'][$provider] = $key;

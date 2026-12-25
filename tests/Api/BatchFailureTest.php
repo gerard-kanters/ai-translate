@@ -168,4 +168,38 @@ final class BatchFailureTest extends ApiTestCase
         $learned = FakeWp::$options['ai_translate_settings']['reasoning_params']['openrouter']['google/gemini-3.1-flash-lite'];
         $this->assertSame(['reasoning' => ['effort' => 'low']], $learned['params']);
     }
+
+    public function test_one_request_at_a_time_also_waits_for_a_rate_limit(): void
+    {
+        FakeWp::$parallelFailure = new \RuntimeException('curl_multi unavailable');
+        FakeWp::respondWith(static fn(array $request, int $n) => $n === 1 ? FakeWp::error(429, 'slow down', ['retry-after' => '7']) : FakeWp::translated($request));
+
+        $this->assertSame(self::TRANSLATED, $this->translate(self::TEXT)['segments']);
+        $this->assertSame([7], FakeWp::$sleeps);
+    }
+
+    public function test_a_lost_connection_after_a_rate_limit_still_counts_as_refused(): void
+    {
+        FakeWp::$parallelFailure = new \RuntimeException('curl_multi unavailable');
+        // Two parts of the page fail; then the strict retry (parts of 5) is limited and loses its connection
+        FakeWp::respondWith(static fn(array $request, int $n) => match (true) {
+            $n <= 2 => FakeWp::error(500),
+            $n === 3 => FakeWp::error(429, 'slow down', ['retry-after' => '7']),
+            default => new \RuntimeException('cURL error 28'),
+        });
+
+        $this->assertSame([], $this->translate($this->sentences(20))['segments']);
+        $this->assertCount(4, FakeWp::$requests);
+        $this->assertSame([7], FakeWp::$sleeps);
+    }
+
+    public function test_spaces_are_trimmed_and_an_empty_translation_is_asked_again(): void
+    {
+        FakeWp::respondWith(static fn(array $request, int $n) => FakeWp::translated($request, $n === 1 ? ['a' => ' Erster Satz ', 'b' => ' '] : []));
+
+        $result = $this->translate(['a' => 'Eerste zin hier', 'b' => 'Tweede zin hier']);
+
+        $this->assertSame(['a' => 'Erster Satz', 'b' => 'vertaald: Tweede zin hier'], $result['segments']);
+        $this->assertSame([['a', 'b'], ['b']], $this->sentIds());
+    }
 }

@@ -239,7 +239,7 @@ final class AI_Settings_Sanitizer
             return;
         }
         $provider = $s['api_provider'] ?? ($input['api_provider'] ?? ($current['api_provider'] ?? null));
-        if (!$provider) {
+        if (!$provider || $provider === WP_AI_PROVIDER) {
             return;
         }
         $key = trim(sanitize_text_field($input['api_key']));
