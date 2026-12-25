@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.4.8\n"
+"Project-Id-Version: AI Translate 2.4.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:39:52+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -39,11 +39,11 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:219
+#: ai-translate.php:220
 msgid "Rate on WordPress.org"
 msgstr "Noter sur WordPress.org"
 
-#: ai-translate.php:305
+#: ai-translate.php:306
 msgid "Settings"
 msgstr "Paramètres"
 
@@ -237,7 +237,7 @@ msgstr "Modèles chargés avec succès."
 msgid "No models found"
 msgstr "Aucun modèle trouvé"
 
-#: includes/admin-page.php:1025 includes/admin-page.php:2363
+#: includes/admin-page.php:1025 includes/admin-page.php:2274
 msgid "Invalid key"
 msgstr "Clé invalide"
 
@@ -1206,21 +1206,7 @@ msgstr "Gestion du cache"
 msgid "Provider missing."
 msgstr "Fournisseur manquant."
 
-#: includes/admin-page.php:2265
-msgid "Connect an AI provider under Settings > Connectors first."
-msgstr "Connectez d’abord un fournisseur d’IA dans Réglages > Connecteurs."
-
-#: includes/admin-page.php:2294 includes/admin-page.php:2494
-msgid "API provider is missing."
-msgstr "Le fournisseur d'API est manquant."
-
-#: includes/admin-page.php:2312
-msgid "API Provider, API Key or Custom API URL is missing or invalid."
-msgstr ""
-"Le fournisseur d’API, la clé API ou l’URL d’API personnalisée est manquant "
-"ou invalide."
-
-#: includes/admin-page.php:2369
+#: includes/admin-page.php:2286
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
@@ -1228,42 +1214,48 @@ msgstr ""
 "Ce fournisseur ne prend pas en charge la liste automatique des modèles. "
 "Saisissez le nom du modèle manuellement."
 
-#: includes/admin-page.php:2373
+#: includes/admin-page.php:2290
 msgid "API error:"
 msgstr "Erreur API :"
 
-#: includes/admin-page.php:2378
-msgid "Invalid response from API"
-msgstr "Réponse non valide de l'API"
+#: includes/admin-page.php:2312 includes/admin-page.php:2455
+msgid "API provider is missing."
+msgstr "Le fournisseur d'API est manquant."
 
-#: includes/admin-page.php:2498
+#: includes/admin-page.php:2330
+msgid "API Provider, API Key or Custom API URL is missing or invalid."
+msgstr ""
+"Le fournisseur d’API, la clé API ou l’URL d’API personnalisée est manquant "
+"ou invalide."
+
+#: includes/admin-page.php:2459
 msgid "API key is missing."
 msgstr "La clé API est manquante."
 
-#: includes/admin-page.php:2501
+#: includes/admin-page.php:2462
 msgid "Custom API URL is missing for the custom provider."
 msgstr ""
 "L'URL d'API personnalisée est manquante pour le fournisseur personnalisé."
 
-#: includes/admin-page.php:2598
+#: includes/admin-page.php:2559
 msgid "API and model are working. API settings have been saved."
 msgstr ""
 "L'API et le modèle fonctionnent. Les paramètres d'API ont été enregistrés."
 
-#: includes/admin-page.php:2604
+#: includes/admin-page.php:2565
 msgid "API validation failed:"
 msgstr "Échec de la validation de l'API :"
 
-#: includes/admin-page.php:2641
+#: includes/admin-page.php:2602
 msgid "Section parameter missing."
 msgstr "Paramètre de section manquant."
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2645
+#: includes/admin-page.php:2606
 msgid "Invalid section: %s"
 msgstr "Section invalide : %s"
 
-#: includes/admin-page.php:2656
+#: includes/admin-page.php:2617
 msgid "Language settings saved."
 msgstr "Paramètres de langue enregistrés."
 
@@ -1318,7 +1310,7 @@ msgstr ""
 "L'URL de l'API personnalisée est requise pour le fournisseur personnalisé."
 
 #: includes/class-ai-settings-sanitizer.php:143
-#: includes/class-ai-translate-core.php:1534
+#: includes/class-ai-translate-core.php:1505
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
@@ -1361,8 +1353,16 @@ msgstr ""
 msgid "API key is required for the selected provider."
 msgstr "La clé API est requise pour le fournisseur sélectionné."
 
+#. translators: %s: saved model ID
+#: includes/class-ai-translate-core.php:257
+msgid ""
+"The model \"%s\" is no longer offered by the provider. Pick another model."
+msgstr ""
+"Le modèle « %s » n’est plus proposé par le fournisseur. Choisissez un autre "
+"modèle."
+
 #. translators: 1: saved model ID, 2: model used instead
-#: includes/class-ai-translate-core.php:269
+#: includes/class-ai-translate-core.php:262
 msgid ""
 "The model \"%1$s\" is no longer offered by the provider. Translations now "
 "use \"%2$s\". Save the settings to keep this choice, or pick another model."
@@ -1371,7 +1371,7 @@ msgstr ""
 "utilisent maintenant « %2$s ». Enregistrez les paramètres pour conserver ce "
 "choix, ou choisissez un autre modèle."
 
-#: includes/class-ai-translate-core.php:1459
+#: includes/class-ai-translate-core.php:1457
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1381,7 +1381,7 @@ msgstr ""
 "caractère manquant ou en trop), qu'elle appartient au fournisseur choisi et "
 "qu'elle n'a pas été supprimée ou révoquée."
 
-#: includes/class-ai-translate-core.php:1462
+#: includes/class-ai-translate-core.php:1460
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1391,14 +1391,14 @@ msgstr ""
 "ou un moyen de paiement chez votre fournisseur (le crédit API est distinct "
 "d'un abonnement de chat comme ChatGPT Plus), puis réessayez."
 
-#: includes/class-ai-translate-core.php:1465
+#: includes/class-ai-translate-core.php:1463
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr ""
 "Le fournisseur limite le nombre de requêtes. Patientez un instant et "
 "réessayez."
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1568
+#: includes/class-ai-translate-core.php:1536
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1409,7 +1409,7 @@ msgstr ""
 "exemple : gpt-4o-mini, gpt-4.1-mini, deepseek-chat)."
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1654
+#: includes/class-ai-translate-core.php:1621
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
@@ -1425,6 +1425,14 @@ msgstr "Autorisations insuffisantes pour effectuer cette action."
 msgid "Security check failed (nonce). Refresh the page and try again."
 msgstr ""
 "Échec du contrôle de sécurité (nonce). Actualisez la page et réessayez."
+
+#: includes/model-list.php:37
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "Connectez d’abord un fournisseur d’IA dans Réglages > Connecteurs."
+
+#: includes/model-list.php:55
+msgid "Invalid response from API"
+msgstr "Réponse non valide de l'API"
 
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"

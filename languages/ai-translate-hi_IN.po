@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.4.8\n"
+"Project-Id-Version: AI Translate 2.4.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:39:52+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -38,11 +38,11 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:219
+#: ai-translate.php:220
 msgid "Rate on WordPress.org"
 msgstr "WordPress.org पर रेट करें"
 
-#: ai-translate.php:305
+#: ai-translate.php:306
 msgid "Settings"
 msgstr "सेटिंग्स"
 
@@ -236,7 +236,7 @@ msgstr "मॉडल सफलतापूर्वक लोड किए ग�
 msgid "No models found"
 msgstr "कोई मॉडल नहीं मिला"
 
-#: includes/admin-page.php:1025 includes/admin-page.php:2363
+#: includes/admin-page.php:1025 includes/admin-page.php:2274
 msgid "Invalid key"
 msgstr "अमान्य कुंजी"
 
@@ -1160,58 +1160,50 @@ msgstr "कैश प्रबंधन"
 msgid "Provider missing."
 msgstr "प्रदाता अनुपस्थित है।"
 
-#: includes/admin-page.php:2265
-msgid "Connect an AI provider under Settings > Connectors first."
-msgstr "पहले सेटिंग्स > कनेक्टर में कोई AI प्रदाता कनेक्ट करें।"
-
-#: includes/admin-page.php:2294 includes/admin-page.php:2494
-msgid "API provider is missing."
-msgstr "API प्रदाता अनुपलब्ध है।"
-
-#: includes/admin-page.php:2312
-msgid "API Provider, API Key or Custom API URL is missing or invalid."
-msgstr "API प्रदाता, API कुंजी या कस्टम API URL गायब है या अमान्य है।"
-
-#: includes/admin-page.php:2369
+#: includes/admin-page.php:2286
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
 msgstr "यह प्रदाता स्वचालित मॉडल सूची का समर्थन नहीं करता। मॉडल नाम मैन्युअल दर्ज करें।"
 
-#: includes/admin-page.php:2373
+#: includes/admin-page.php:2290
 msgid "API error:"
 msgstr "API त्रुटि:"
 
-#: includes/admin-page.php:2378
-msgid "Invalid response from API"
-msgstr "API से अमान्य प्रतिक्रिया"
+#: includes/admin-page.php:2312 includes/admin-page.php:2455
+msgid "API provider is missing."
+msgstr "API प्रदाता अनुपलब्ध है।"
 
-#: includes/admin-page.php:2498
+#: includes/admin-page.php:2330
+msgid "API Provider, API Key or Custom API URL is missing or invalid."
+msgstr "API प्रदाता, API कुंजी या कस्टम API URL गायब है या अमान्य है।"
+
+#: includes/admin-page.php:2459
 msgid "API key is missing."
 msgstr "API कुंजी अनुपलब्ध है।"
 
-#: includes/admin-page.php:2501
+#: includes/admin-page.php:2462
 msgid "Custom API URL is missing for the custom provider."
 msgstr "कस्टम प्रदाता के लिए कस्टम API URL अनुपलब्ध है।"
 
-#: includes/admin-page.php:2598
+#: includes/admin-page.php:2559
 msgid "API and model are working. API settings have been saved."
 msgstr "API और मॉडल काम कर रहे हैं। API सेटिंग्स सहेज ली गई हैं।"
 
-#: includes/admin-page.php:2604
+#: includes/admin-page.php:2565
 msgid "API validation failed:"
 msgstr "API सत्यापन विफल:"
 
-#: includes/admin-page.php:2641
+#: includes/admin-page.php:2602
 msgid "Section parameter missing."
 msgstr "सेक्शन पैरामीटर अनुपस्थित है।"
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2645
+#: includes/admin-page.php:2606
 msgid "Invalid section: %s"
 msgstr "अमान्य सेक्शन: %s"
 
-#: includes/admin-page.php:2656
+#: includes/admin-page.php:2617
 msgid "Language settings saved."
 msgstr "भाषा सेटिंग्स सहेजी गईं।"
 
@@ -1263,7 +1255,7 @@ msgid "Custom API URL is required for the custom provider."
 msgstr "कस्टम प्रदाता के लिए कस्टम API URL आवश्यक है।"
 
 #: includes/class-ai-settings-sanitizer.php:143
-#: includes/class-ai-translate-core.php:1534
+#: includes/class-ai-translate-core.php:1505
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
@@ -1302,8 +1294,14 @@ msgstr "कस्टम मॉडल चुनते समय कस्टम �
 msgid "API key is required for the selected provider."
 msgstr "चुने गए प्रदाता के लिए API कुंजी आवश्यक है।"
 
+#. translators: %s: saved model ID
+#: includes/class-ai-translate-core.php:257
+msgid ""
+"The model \"%s\" is no longer offered by the provider. Pick another model."
+msgstr "प्रदाता अब मॉडल \"%s\" उपलब्ध नहीं कराता। कोई दूसरा मॉडल चुनें।"
+
 #. translators: 1: saved model ID, 2: model used instead
-#: includes/class-ai-translate-core.php:269
+#: includes/class-ai-translate-core.php:262
 msgid ""
 "The model \"%1$s\" is no longer offered by the provider. Translations now "
 "use \"%2$s\". Save the settings to keep this choice, or pick another model."
@@ -1311,7 +1309,7 @@ msgstr ""
 "प्रदाता अब मॉडल \"%1$s\" उपलब्ध नहीं कराता। अनुवाद अब \"%2$s\" का उपयोग करते हैं। "
 "यह विकल्प बनाए रखने के लिए सेटिंग्स सहेजें, या कोई दूसरा मॉडल चुनें।"
 
-#: includes/class-ai-translate-core.php:1459
+#: includes/class-ai-translate-core.php:1457
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1320,7 +1318,7 @@ msgstr ""
 "प्रदाता ने API कुंजी अस्वीकार कर दी। जाँचें कि कुंजी पूरी है (कोई अक्षर छूटा या अतिरिक्त न "
 "हो), चुने गए प्रदाता की है, और हटाई या रद्द नहीं की गई है।"
 
-#: includes/class-ai-translate-core.php:1462
+#: includes/class-ai-translate-core.php:1460
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1330,12 +1328,12 @@ msgstr ""
 "विधि जोड़ें (API क्रेडिट, ChatGPT Plus जैसी चैट सदस्यता से अलग होता है) और फिर कोशिश "
 "करें।"
 
-#: includes/class-ai-translate-core.php:1465
+#: includes/class-ai-translate-core.php:1463
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr "प्रदाता अनुरोधों को सीमित कर रहा है। थोड़ी देर प्रतीक्षा करें और फिर कोशिश करें।"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1568
+#: includes/class-ai-translate-core.php:1536
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1345,7 +1343,7 @@ msgstr ""
 "सकता। कोई टेक्स्ट चैट मॉडल चुनें (उदाहरण: gpt-4o-mini, gpt-4.1-mini, deepseek-chat)।"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1654
+#: includes/class-ai-translate-core.php:1621
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
@@ -1360,6 +1358,14 @@ msgstr "इस कार्रवाई को करने के लिए अ
 #: includes/helpers.php:148
 msgid "Security check failed (nonce). Refresh the page and try again."
 msgstr "सुरक्षा जाँच विफल रही (nonce)। पृष्ठ रीफ़्रेश करें और फिर कोशिश करें।"
+
+#: includes/model-list.php:37
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "पहले सेटिंग्स > कनेक्टर में कोई AI प्रदाता कनेक्ट करें।"
+
+#: includes/model-list.php:55
+msgid "Invalid response from API"
+msgstr "API से अमान्य प्रतिक्रिया"
 
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"

@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.4.8\n"
+"Project-Id-Version: AI Translate 2.4.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:39:52+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -40,11 +40,11 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:219
+#: ai-translate.php:220
 msgid "Rate on WordPress.org"
 msgstr "قيم على WordPress.org"
 
-#: ai-translate.php:305
+#: ai-translate.php:306
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -238,7 +238,7 @@ msgstr "تم تحميل النماذج بنجاح."
 msgid "No models found"
 msgstr "لم يتم العثور على نماذج"
 
-#: includes/admin-page.php:1025 includes/admin-page.php:2363
+#: includes/admin-page.php:1025 includes/admin-page.php:2274
 msgid "Invalid key"
 msgstr "مفتاح غير صالح"
 
@@ -1178,58 +1178,50 @@ msgstr "إدارة التخزين المؤقت"
 msgid "Provider missing."
 msgstr "المزوّد مفقود."
 
-#: includes/admin-page.php:2265
-msgid "Connect an AI provider under Settings > Connectors first."
-msgstr "اربط أولًا مزوّد ذكاء اصطناعي من الإعدادات > الموصلات."
-
-#: includes/admin-page.php:2294 includes/admin-page.php:2494
-msgid "API provider is missing."
-msgstr "مزوّد API مفقود."
-
-#: includes/admin-page.php:2312
-msgid "API Provider, API Key or Custom API URL is missing or invalid."
-msgstr "مزود API أو مفتاح API أو عنوان URL لـ API المخصص مفقود أو غير صالح."
-
-#: includes/admin-page.php:2369
+#: includes/admin-page.php:2286
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
 msgstr "هذا المزوّد لا يدعم سرد النماذج تلقائيًا. أدخل اسم النموذج يدويًا."
 
-#: includes/admin-page.php:2373
+#: includes/admin-page.php:2290
 msgid "API error:"
 msgstr "خطأ في API:"
 
-#: includes/admin-page.php:2378
-msgid "Invalid response from API"
-msgstr "استجابة غير صالحة من API"
+#: includes/admin-page.php:2312 includes/admin-page.php:2455
+msgid "API provider is missing."
+msgstr "مزوّد API مفقود."
 
-#: includes/admin-page.php:2498
+#: includes/admin-page.php:2330
+msgid "API Provider, API Key or Custom API URL is missing or invalid."
+msgstr "مزود API أو مفتاح API أو عنوان URL لـ API المخصص مفقود أو غير صالح."
+
+#: includes/admin-page.php:2459
 msgid "API key is missing."
 msgstr "مفتاح API مفقود."
 
-#: includes/admin-page.php:2501
+#: includes/admin-page.php:2462
 msgid "Custom API URL is missing for the custom provider."
 msgstr "عنوان URL لواجهة API المخصصة مفقود للمزوّد المخصص."
 
-#: includes/admin-page.php:2598
+#: includes/admin-page.php:2559
 msgid "API and model are working. API settings have been saved."
 msgstr "API والنموذج يعملان. تم حفظ إعدادات API."
 
-#: includes/admin-page.php:2604
+#: includes/admin-page.php:2565
 msgid "API validation failed:"
 msgstr "فشل التحقق من API:"
 
-#: includes/admin-page.php:2641
+#: includes/admin-page.php:2602
 msgid "Section parameter missing."
 msgstr "معلمة القسم مفقودة."
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2645
+#: includes/admin-page.php:2606
 msgid "Invalid section: %s"
 msgstr "قسم غير صالح: %s"
 
-#: includes/admin-page.php:2656
+#: includes/admin-page.php:2617
 msgid "Language settings saved."
 msgstr "تم حفظ إعدادات اللغة."
 
@@ -1282,7 +1274,7 @@ msgid "Custom API URL is required for the custom provider."
 msgstr "عنوان URL لـ API مخصص مطلوب لمزود API المخصص."
 
 #: includes/class-ai-settings-sanitizer.php:143
-#: includes/class-ai-translate-core.php:1534
+#: includes/class-ai-translate-core.php:1505
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
@@ -1321,8 +1313,14 @@ msgstr "اسم النموذج المخصص مطلوب عند اختيار نمو
 msgid "API key is required for the selected provider."
 msgstr "مفتاح API مطلوب للمزود المحدد."
 
+#. translators: %s: saved model ID
+#: includes/class-ai-translate-core.php:257
+msgid ""
+"The model \"%s\" is no longer offered by the provider. Pick another model."
+msgstr "لم يعد المزوّد يوفّر النموذج \"%s\". اختر نموذجًا آخر."
+
 #. translators: 1: saved model ID, 2: model used instead
-#: includes/class-ai-translate-core.php:269
+#: includes/class-ai-translate-core.php:262
 msgid ""
 "The model \"%1$s\" is no longer offered by the provider. Translations now "
 "use \"%2$s\". Save the settings to keep this choice, or pick another model."
@@ -1330,7 +1328,7 @@ msgstr ""
 "لم يعد المزوّد يوفّر النموذج \"%1$s\". تستخدم الترجمات الآن \"%2$s\". احفظ "
 "الإعدادات للإبقاء على هذا الاختيار، أو اختر نموذجًا آخر."
 
-#: includes/class-ai-translate-core.php:1459
+#: includes/class-ai-translate-core.php:1457
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1339,7 +1337,7 @@ msgstr ""
 "رفض المزوّد مفتاح API. تحقق من أن المفتاح كامل (دون أحرف ناقصة أو زائدة) وأنه "
 "يخص المزوّد المحدد وأنه لم يُحذف أو يُلغَ."
 
-#: includes/class-ai-translate-core.php:1462
+#: includes/class-ai-translate-core.php:1460
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1348,12 +1346,12 @@ msgstr ""
 "مفتاح API صالح، لكن الحساب لا يملك رصيدًا. أضف رصيدًا أو وسيلة دفع لدى مزوّدك "
 "(رصيد API منفصل عن اشتراك المحادثة مثل ChatGPT Plus) ثم حاول مرة أخرى."
 
-#: includes/class-ai-translate-core.php:1465
+#: includes/class-ai-translate-core.php:1463
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr "يقوم المزوّد بتحديد عدد الطلبات. انتظر قليلًا ثم حاول مرة أخرى."
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1568
+#: includes/class-ai-translate-core.php:1536
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1363,7 +1361,7 @@ msgstr ""
 "اختر نموذج دردشة نصية (مثل: gpt-4o-mini وgpt-4.1-mini وdeepseek-chat)."
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1654
+#: includes/class-ai-translate-core.php:1621
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
@@ -1378,6 +1376,14 @@ msgstr "أذونات غير كافية لتنفيذ هذا الإجراء."
 #: includes/helpers.php:148
 msgid "Security check failed (nonce). Refresh the page and try again."
 msgstr "فشل التحقق الأمني (nonce). حدّث الصفحة وحاول مرة أخرى."
+
+#: includes/model-list.php:37
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "اربط أولًا مزوّد ذكاء اصطناعي من الإعدادات > الموصلات."
+
+#: includes/model-list.php:55
+msgid "Invalid response from API"
+msgstr "استجابة غير صالحة من API"
 
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"

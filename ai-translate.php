@@ -5,7 +5,7 @@
  * Description: AI based translation plugin. Adding 35 languages in a few clicks. Fast caching, SEO-friendly, and cost-effective.
  * Author: NetCare
  * Author URI: https://netcare.nl/
- * Version: 2.4.8
+ * Version: 2.4.9
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * License: GPLv2 or later
@@ -164,6 +164,7 @@ require_once __DIR__ . '/includes/zdr.php';
 require_once __DIR__ . '/includes/zdr-admin.php';
 require_once __DIR__ . '/includes/api-keys.php';
 require_once __DIR__ . '/includes/model-availability.php';
+require_once __DIR__ . '/includes/model-list.php';
 require_once __DIR__ . '/includes/wp-ai-client.php';
 require_once __DIR__ . '/includes/language-redirect.php';
 require_once __DIR__ . '/includes/switcher-urls.php';

@@ -40,21 +40,15 @@ foreach ($wanted as $provider) {
     }
 
     $headers = AITranslate\AI_Translate_Core::build_api_headers($key, $provider, $settings);
-    $resp = wp_remote_get(rtrim($base, '/') . '/models', ['headers' => $headers, 'timeout' => 20]);
-    if (is_wp_error($resp)) {
-        echo "{$provider}\tlist-fail\t" . $resp->get_error_message() . "\n";
-        $fail++;
-        continue;
-    }
-    $code = (int) wp_remote_retrieve_response_code($resp);
-    $data = json_decode((string) wp_remote_retrieve_body($resp), true);
-    if ($code !== 200 || !is_array($data) || !isset($data['data']) || !is_array($data['data'])) {
-        echo "{$provider}\tlist-fail\tHTTP {$code}\n";
+    try {
+        $rows = AITranslate\fetch_model_rows($provider, $base, $headers);
+    } catch (AITranslate\Model_List_Exception $e) {
+        echo "{$provider}\tlist-fail\t" . $e->getMessage() . "\n";
         $fail++;
         continue;
     }
 
-    $models = AITranslate\AI_Translate_Core::filter_admin_models($data['data'], $provider);
+    $models = AITranslate\AI_Translate_Core::filter_admin_models($rows, $provider);
     echo "{$provider}\t" . count($models) . " models\n";
     if ($mode === 'list') {
         foreach ($models as $model) {

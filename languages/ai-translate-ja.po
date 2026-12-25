@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.4.8\n"
+"Project-Id-Version: AI Translate 2.4.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:39:52+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -39,11 +39,11 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:219
+#: ai-translate.php:220
 msgid "Rate on WordPress.org"
 msgstr "WordPress.org で評価"
 
-#: ai-translate.php:305
+#: ai-translate.php:306
 msgid "Settings"
 msgstr "設定"
 
@@ -239,7 +239,7 @@ msgstr "モデルの読み込みに成功しました。"
 msgid "No models found"
 msgstr "モデルが見つかりません"
 
-#: includes/admin-page.php:1025 includes/admin-page.php:2363
+#: includes/admin-page.php:1025 includes/admin-page.php:2274
 msgid "Invalid key"
 msgstr "無効なキー"
 
@@ -1180,20 +1180,7 @@ msgstr "キャッシュ管理"
 msgid "Provider missing."
 msgstr "プロバイダーがありません。"
 
-#: includes/admin-page.php:2265
-msgid "Connect an AI provider under Settings > Connectors first."
-msgstr "まず「設定 > コネクタ」で AI プロバイダーを接続してください。"
-
-#: includes/admin-page.php:2294 includes/admin-page.php:2494
-msgid "API provider is missing."
-msgstr "APIプロバイダーが指定されていません。"
-
-#: includes/admin-page.php:2312
-msgid "API Provider, API Key or Custom API URL is missing or invalid."
-msgstr ""
-"APIプロバイダー、APIキー、またはカスタムAPI URLが欠落しているか無効です。"
-
-#: includes/admin-page.php:2369
+#: includes/admin-page.php:2286
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
@@ -1201,40 +1188,45 @@ msgstr ""
 "このプロバイダーはモデルの自動一覧に対応していません。モデル名を手動で入力し"
 "てください。"
 
-#: includes/admin-page.php:2373
+#: includes/admin-page.php:2290
 msgid "API error:"
 msgstr "APIエラー："
 
-#: includes/admin-page.php:2378
-msgid "Invalid response from API"
-msgstr "APIからの応答が無効です"
+#: includes/admin-page.php:2312 includes/admin-page.php:2455
+msgid "API provider is missing."
+msgstr "APIプロバイダーが指定されていません。"
 
-#: includes/admin-page.php:2498
+#: includes/admin-page.php:2330
+msgid "API Provider, API Key or Custom API URL is missing or invalid."
+msgstr ""
+"APIプロバイダー、APIキー、またはカスタムAPI URLが欠落しているか無効です。"
+
+#: includes/admin-page.php:2459
 msgid "API key is missing."
 msgstr "APIキーが指定されていません。"
 
-#: includes/admin-page.php:2501
+#: includes/admin-page.php:2462
 msgid "Custom API URL is missing for the custom provider."
 msgstr "カスタムプロバイダーのAPI URLが指定されていません。"
 
-#: includes/admin-page.php:2598
+#: includes/admin-page.php:2559
 msgid "API and model are working. API settings have been saved."
 msgstr "APIとモデルは動作しています。API設定が保存されました。"
 
-#: includes/admin-page.php:2604
+#: includes/admin-page.php:2565
 msgid "API validation failed:"
 msgstr "API検証に失敗しました："
 
-#: includes/admin-page.php:2641
+#: includes/admin-page.php:2602
 msgid "Section parameter missing."
 msgstr "セクションパラメータがありません。"
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2645
+#: includes/admin-page.php:2606
 msgid "Invalid section: %s"
 msgstr "無効なセクション: %s"
 
-#: includes/admin-page.php:2656
+#: includes/admin-page.php:2617
 msgid "Language settings saved."
 msgstr "言語設定を保存しました。"
 
@@ -1288,7 +1280,7 @@ msgid "Custom API URL is required for the custom provider."
 msgstr "カスタムプロバイダーにはカスタムAPI URLが必要です。"
 
 #: includes/class-ai-settings-sanitizer.php:143
-#: includes/class-ai-translate-core.php:1534
+#: includes/class-ai-translate-core.php:1505
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
@@ -1328,8 +1320,16 @@ msgstr "カスタムモデルを選択する場合は、カスタムモデル名
 msgid "API key is required for the selected provider."
 msgstr "選択したプロバイダーにはAPIキーが必要です。"
 
+#. translators: %s: saved model ID
+#: includes/class-ai-translate-core.php:257
+msgid ""
+"The model \"%s\" is no longer offered by the provider. Pick another model."
+msgstr ""
+"モデル「%s」はプロバイダーで提供されなくなりました。別のモデルを選択してくだ"
+"さい。"
+
 #. translators: 1: saved model ID, 2: model used instead
-#: includes/class-ai-translate-core.php:269
+#: includes/class-ai-translate-core.php:262
 msgid ""
 "The model \"%1$s\" is no longer offered by the provider. Translations now "
 "use \"%2$s\". Save the settings to keep this choice, or pick another model."
@@ -1338,7 +1338,7 @@ msgstr ""
 "を使用しています。この選択を維持するには設定を保存するか、別のモデルを選択し"
 "てください。"
 
-#: includes/class-ai-translate-core.php:1459
+#: includes/class-ai-translate-core.php:1457
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1348,7 +1348,7 @@ msgstr ""
 "ないこと）、選択したプロバイダーのものであること、削除または失効していないこ"
 "とを確認してください。"
 
-#: includes/class-ai-translate-core.php:1462
+#: includes/class-ai-translate-core.php:1460
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1358,14 +1358,14 @@ msgstr ""
 "払い方法を追加してから、もう一度お試しください（APIの残高はChatGPT Plusなどの"
 "チャット契約とは別です）。"
 
-#: includes/class-ai-translate-core.php:1465
+#: includes/class-ai-translate-core.php:1463
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr ""
 "プロバイダーがリクエストを制限しています。しばらく待ってからもう一度お試しく"
 "ださい。"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1568
+#: includes/class-ai-translate-core.php:1536
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1376,7 +1376,7 @@ msgstr ""
 "deepseek-chat）。"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1654
+#: includes/class-ai-translate-core.php:1621
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
@@ -1393,6 +1393,14 @@ msgid "Security check failed (nonce). Refresh the page and try again."
 msgstr ""
 "セキュリティチェックに失敗しました（nonce）。ページを更新して再試行してくださ"
 "い。"
+
+#: includes/model-list.php:37
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "まず「設定 > コネクタ」で AI プロバイダーを接続してください。"
+
+#: includes/model-list.php:55
+msgid "Invalid response from API"
+msgstr "APIからの応答が無効です"
 
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"

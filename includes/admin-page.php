@@ -2257,19 +2257,37 @@ add_action('wp_ajax_ai_translate_get_api_key', function () {
     wp_send_json_success(['api_key' => $has_key ? KEY_MASK : '']);
 });
 
-/** Answer the model list request for the WordPress AI Client, which knows the models of its connectors. */
-function send_wp_ai_models(): void
+/** Answer the model list request when Anthropic gives no list on its OpenAI-compatible endpoint: offer known models. */
+function send_anthropic_models(): void
 {
-    $models = array_column(wp_ai_model_rows(), 'id');
-    if ($models === []) {
-        wp_send_json_error(['message' => __('Connect an AI provider under Settings > Connectors first.', 'ai-translate')]);
-    }
-    $always_thinking = array_filter($models, static fn(string $model): bool => AI_Translate_Core::measured_thinking_state(WP_AI_PROVIDER, $model) === 'always');
     wp_send_json_success([
-        'models' => $models,
-        'preferred' => find_preferred_model($models, AI_Translate_Core::default_models_for(WP_AI_PROVIDER)),
-        'always_thinking' => (object) array_fill_keys($always_thinking, null),
+        'models' => AI_Translate_Core::ANTHROPIC_FALLBACK_MODELS,
+        'preferred' => AI_Translate_Core::ANTHROPIC_FALLBACK_MODELS[0],
+        'always_thinking' => (object) [],
     ]);
+}
+
+/** Answer the model list request when the provider gave no list. */
+function send_model_list_error(Model_List_Exception $e, string $provider_key, bool $is_anthropic): void
+{
+    if (in_array($e->status, [401, 403], true)) {
+        wp_send_json_error(['message' => __('Invalid key', 'ai-translate') . ': ' . $e->detail]);
+    }
+    if ($is_anthropic) {
+        send_anthropic_models();
+    }
+    if ($e->status === 0) {
+        wp_send_json_error(['message' => $e->detail]);
+    }
+    if ($provider_key === 'custom') {
+        // Custom providers may not support the /models endpoint.
+        // This does not mean the API itself is broken — translation via /chat/completions may still work.
+        wp_send_json_error([
+            'message' => __('This provider does not support automatic model listing. Enter the model name manually.', 'ai-translate'),
+            'no_models_endpoint' => true,
+        ]);
+    }
+    wp_send_json_error(['message' => __('API error:', 'ai-translate') . ' ' . $e->detail]);
 }
 
 // --- AJAX handler voor dynamisch ophalen van modellen ---
@@ -2313,74 +2331,17 @@ add_action('wp_ajax_ai_translate_get_models', function () {
         return;
     }
 
-    if ($provider_key === WP_AI_PROVIDER) {
-        send_wp_ai_models();
-    }
-
-    $endpoint = rtrim($api_url, '/') . '/models';
-    $headers = [
-        'Authorization' => 'Bearer ' . $api_key,
-        'Content-Type'  => 'application/json',
-    ];
-    // OpenRouter requires Referer header
-    if ($provider_key === 'openrouter' || ($provider_key === 'custom' && strpos($api_url, 'openrouter.ai') !== false)) {
-        $headers['HTTP-Referer'] = 'https://github.com/gerard-kanters/ai-translate';
-        $headers['X-Title'] = 'AI Translate';
-    }
     $is_anthropic = $provider_key === 'custom' && AI_Translate_Core::is_anthropic_url($api_url);
-    if ($is_anthropic) {
-        $headers['x-api-key'] = $api_key;
-        $headers['anthropic-version'] = '2023-06-01';
+    $rows = [];
+    try {
+        $rows = fetch_model_rows($provider_key, $api_url, AI_Translate_Core::build_api_headers($api_key, $provider_key, ['custom_api_url' => $api_url]));
+    } catch (Model_List_Exception $e) {
+        send_model_list_error($e, $provider_key, $is_anthropic);
     }
-    $response = wp_remote_get($endpoint, [
-        'headers' => $headers,
-        'timeout' => 20,
-        'sslverify' => true,
-    ]);
-    // Anthropic does not always return a model list on its OpenAI-compatible endpoint: offer known models.
-    $anthropic_fallback = static function () {
-        wp_send_json_success([
-            'models' => AI_Translate_Core::ANTHROPIC_FALLBACK_MODELS,
-            'preferred' => AI_Translate_Core::ANTHROPIC_FALLBACK_MODELS[0],
-            'always_thinking' => (object) [],
-        ]);
-    };
-    if (is_wp_error($response)) {
-        if ($is_anthropic) {
-            $anthropic_fallback();
-        }
-        wp_send_json_error(['message' => $response->get_error_message()]);
-    }
-    $code = wp_remote_retrieve_response_code($response);
-    $body = wp_remote_retrieve_body($response);
-    if ($is_anthropic && $code !== 200 && $code !== 401 && $code !== 403) {
-        $anthropic_fallback();
-    }
-    if ($code !== 200) {
-        // Check if error is due to invalid API key (401, 403)
-        $isInvalidKey = ($code === 401 || $code === 403);
-        if ($isInvalidKey) {
-            $errorMessage = __('Invalid key', 'ai-translate') . ': ' . $body;
-            wp_send_json_error(['message' => $errorMessage]);
-        } elseif ($provider_key === 'custom') {
-            // Custom providers may not support the /models endpoint.
-            // This does not mean the API itself is broken — translation via /chat/completions may still work.
-            wp_send_json_error([
-                'message' => __('This provider does not support automatic model listing. Enter the model name manually.', 'ai-translate'),
-                'no_models_endpoint' => true,
-            ]);
-        } else {
-            wp_send_json_error(['message' => __('API error:', 'ai-translate') . ' ' . $body]);
-        }
-    }
-    $data = json_decode($body, true);
-    if (!isset($data['data']) || !is_array($data['data'])) {
-        wp_send_json_error(['message' => __('Invalid response from API', 'ai-translate')]);
-    }
-    AI_Translate_Core::store_live_models($provider_key, $data['data']);
-    $models = AI_Translate_Core::filter_admin_models($data['data'], $provider_key);
+    AI_Translate_Core::store_live_models($provider_key, $rows);
+    $models = AI_Translate_Core::filter_admin_models($rows, $provider_key);
     if ($is_anthropic && $models === []) {
-        $anthropic_fallback();
+        send_anthropic_models();
     }
 
     // Place preferred translation models first per provider.
@@ -2397,7 +2358,7 @@ add_action('wp_ajax_ai_translate_get_models', function () {
     // Models measured as always thinking (thinking on, and no parameter lowered it): the UI warns about these.
     $always_thinking = [];
     $wanted = array_flip($models);
-    foreach ($data['data'] as $row) {
+    foreach ($rows as $row) {
         if (!is_array($row) || !isset($row['id'], $wanted[$row['id']])) {
             continue;
         }
@@ -2412,7 +2373,7 @@ add_action('wp_ajax_ai_translate_get_models', function () {
     }
     // Prices per million tokens, only for models where the provider's list says what they cost.
     $prices = [];
-    foreach ($data['data'] as $row) {
+    foreach ($rows as $row) {
         if (!is_array($row) || !isset($row['id'], $wanted[$row['id']])) {
             continue;
         }

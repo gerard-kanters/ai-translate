@@ -148,11 +148,20 @@ function find_preferred_model(array $models, array $ids, array $patterns = []): 
     return null;
 }
 
-/** Option holding the last model list each provider returned: provider => ['ids' => string[], 'ts' => int]. */
+/** Option holding the last model list of each source (see model_source()): source => ['ids' => string[], 'ts' => int]. */
 const LIVE_MODELS_OPTION = 'ai_translate_live_models';
 
 /** A stored list older than this is no longer trusted (the refresh stopped working: assume nothing). */
 const LIVE_MODELS_MAX_AGE = 7 * DAY_IN_SECONDS;
+
+/**
+ * Where a model comes from: the provider, or with the WordPress AI Client the connector ("wordpress/openai").
+ * Each source has its own list, so a connector that does not answer keeps its previous one.
+ */
+function model_source(string $provider, string $model): string
+{
+    return $provider === WP_AI_PROVIDER ? $provider . '/' . wp_ai_split_model($model)[0] : $provider;
+}
 
 /**
  * Remember the unfiltered model IDs a provider just returned from /models.
@@ -165,7 +174,7 @@ function store_live_models(string $provider, array $rawModels): void
     foreach ($rawModels as $m) {
         $id = is_array($m) ? ($m['id'] ?? null) : $m;
         if (is_string($id) && $id !== '') {
-            $ids[] = $id;
+            $ids[model_source($provider, $id)][$id] = $id;
         }
     }
     // An empty list says nothing about which models exist: keep the previous one.
@@ -174,8 +183,23 @@ function store_live_models(string $provider, array $rawModels): void
     }
     $all = get_option(LIVE_MODELS_OPTION, []);
     $all = is_array($all) ? $all : [];
-    $all[$provider] = ['ids' => array_values(array_unique($ids)), 'ts' => time()];
+    foreach ($ids as $source => $list) {
+        $all[$source] = ['ids' => array_values($list), 'ts' => time()];
+    }
     update_option(LIVE_MODELS_OPTION, $all, false);
+}
+
+/**
+ * The models a source offered at its last refresh, [] when that list is missing or too old.
+ *
+ * @return string[]
+ */
+function live_models(string $source): array
+{
+    $all = get_option(LIVE_MODELS_OPTION, []);
+    $entry = is_array($all) && is_array($all[$source] ?? null) ? $all[$source] : [];
+    $fresh = is_array($entry['ids'] ?? null) && (time() - (int) ($entry['ts'] ?? 0)) <= LIVE_MODELS_MAX_AGE;
+    return $fresh ? $entry['ids'] : [];
 }
 
 /**
@@ -184,13 +208,6 @@ function store_live_models(string $provider, array $rawModels): void
  */
 function model_is_retired(string $provider, string $model): bool
 {
-    if ($model === '') {
-        return false;
-    }
-    $all = get_option(LIVE_MODELS_OPTION, []);
-    $entry = is_array($all) && isset($all[$provider]) && is_array($all[$provider]) ? $all[$provider] : null;
-    if ($entry === null || empty($entry['ids']) || !is_array($entry['ids']) || (time() - (int) ($entry['ts'] ?? 0)) > LIVE_MODELS_MAX_AGE) {
-        return false;
-    }
-    return !in_array($model, $entry['ids'], true);
+    $live = $model === '' ? [] : live_models(model_source($provider, $model));
+    return $live !== [] && !in_array($model, $live, true);
 }

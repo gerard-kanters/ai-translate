@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the AI Translate plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Translate 2.4.8\n"
+"Project-Id-Version: AI Translate 2.4.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-translate\n"
-"POT-Creation-Date: 2026-12-25T11:22:01+00:00\n"
+"POT-Creation-Date: 2026-12-25T11:39:52+00:00\n"
 "PO-Revision-Date: 2026-09-06 12:00+0000\n"
 "Last-Translator: NetCare <https://netcare.nl/>\n"
 "Language-Team: NetCare <https://netcare.nl/>\n"
@@ -39,11 +39,11 @@ msgstr "NetCare"
 msgid "https://netcare.nl/"
 msgstr "https://netcare.nl/"
 
-#: ai-translate.php:219
+#: ai-translate.php:220
 msgid "Rate on WordPress.org"
 msgstr "在 WordPress.org 上评分"
 
-#: ai-translate.php:305
+#: ai-translate.php:306
 msgid "Settings"
 msgstr "设置"
 
@@ -237,7 +237,7 @@ msgstr "模型加载成功。"
 msgid "No models found"
 msgstr "未找到模型"
 
-#: includes/admin-page.php:1025 includes/admin-page.php:2363
+#: includes/admin-page.php:1025 includes/admin-page.php:2274
 msgid "Invalid key"
 msgstr "无效密钥"
 
@@ -1137,58 +1137,50 @@ msgstr "缓存管理"
 msgid "Provider missing."
 msgstr "缺少提供商。"
 
-#: includes/admin-page.php:2265
-msgid "Connect an AI provider under Settings > Connectors first."
-msgstr "请先在“设置 > 连接”中连接 AI 提供商。"
-
-#: includes/admin-page.php:2294 includes/admin-page.php:2494
-msgid "API provider is missing."
-msgstr "缺少 API 提供商。"
-
-#: includes/admin-page.php:2312
-msgid "API Provider, API Key or Custom API URL is missing or invalid."
-msgstr "API 提供商、API 密钥或自定义 API URL 缺失或无效。"
-
-#: includes/admin-page.php:2369
+#: includes/admin-page.php:2286
 msgid ""
 "This provider does not support automatic model listing. Enter the model name "
 "manually."
 msgstr "此提供商不支持自动列出模型。请手动输入模型名称。"
 
-#: includes/admin-page.php:2373
+#: includes/admin-page.php:2290
 msgid "API error:"
 msgstr "API 错误："
 
-#: includes/admin-page.php:2378
-msgid "Invalid response from API"
-msgstr "来自 API 的响应无效"
+#: includes/admin-page.php:2312 includes/admin-page.php:2455
+msgid "API provider is missing."
+msgstr "缺少 API 提供商。"
 
-#: includes/admin-page.php:2498
+#: includes/admin-page.php:2330
+msgid "API Provider, API Key or Custom API URL is missing or invalid."
+msgstr "API 提供商、API 密钥或自定义 API URL 缺失或无效。"
+
+#: includes/admin-page.php:2459
 msgid "API key is missing."
 msgstr "缺少 API 密钥。"
 
-#: includes/admin-page.php:2501
+#: includes/admin-page.php:2462
 msgid "Custom API URL is missing for the custom provider."
 msgstr "自定义提供商缺少自定义 API URL。"
 
-#: includes/admin-page.php:2598
+#: includes/admin-page.php:2559
 msgid "API and model are working. API settings have been saved."
 msgstr "API 和模型正常工作。API 设置已保存。"
 
-#: includes/admin-page.php:2604
+#: includes/admin-page.php:2565
 msgid "API validation failed:"
 msgstr "API 验证失败："
 
-#: includes/admin-page.php:2641
+#: includes/admin-page.php:2602
 msgid "Section parameter missing."
 msgstr "缺少区块参数。"
 
 #. translators: %s: section identifier
-#: includes/admin-page.php:2645
+#: includes/admin-page.php:2606
 msgid "Invalid section: %s"
 msgstr "无效区块：%s"
 
-#: includes/admin-page.php:2656
+#: includes/admin-page.php:2617
 msgid "Language settings saved."
 msgstr "语言设置已保存。"
 
@@ -1239,7 +1231,7 @@ msgid "Custom API URL is required for the custom provider."
 msgstr "自定义提供商需要自定义 API URL。"
 
 #: includes/class-ai-settings-sanitizer.php:143
-#: includes/class-ai-translate-core.php:1534
+#: includes/class-ai-translate-core.php:1505
 msgid ""
 "Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini."
 msgstr ""
@@ -1276,8 +1268,14 @@ msgstr "选择自定义模型时，必须提供自定义模型名称。"
 msgid "API key is required for the selected provider."
 msgstr "所选提供商需要 API 密钥。"
 
+#. translators: %s: saved model ID
+#: includes/class-ai-translate-core.php:257
+msgid ""
+"The model \"%s\" is no longer offered by the provider. Pick another model."
+msgstr "提供商已不再提供模型“%s”。请选择其他模型。"
+
 #. translators: 1: saved model ID, 2: model used instead
-#: includes/class-ai-translate-core.php:269
+#: includes/class-ai-translate-core.php:262
 msgid ""
 "The model \"%1$s\" is no longer offered by the provider. Translations now "
 "use \"%2$s\". Save the settings to keep this choice, or pick another model."
@@ -1285,7 +1283,7 @@ msgstr ""
 "提供商已不再提供模型“%1$s”。翻译现在使用“%2$s”。请保存设置以保留此选择，或选"
 "择其他模型。"
 
-#: includes/class-ai-translate-core.php:1459
+#: includes/class-ai-translate-core.php:1457
 msgid ""
 "The provider rejected the API key. Check that the key is complete (no "
 "missing or extra characters), that it belongs to the selected provider, and "
@@ -1294,7 +1292,7 @@ msgstr ""
 "提供商拒绝了该 API 密钥。请检查密钥是否完整（没有缺失或多余的字符）、是否属于"
 "所选提供商，以及是否已被删除或撤销。"
 
-#: includes/class-ai-translate-core.php:1462
+#: includes/class-ai-translate-core.php:1460
 msgid ""
 "The API key is valid, but the account has no credit left. Add credit or a "
 "payment method at your provider (API credit is separate from a chat "
@@ -1303,12 +1301,12 @@ msgstr ""
 "API 密钥有效，但账户已没有余额。请在提供商处充值或添加付款方式（API 余额与 "
 "ChatGPT Plus 等聊天订阅是分开的），然后重试。"
 
-#: includes/class-ai-translate-core.php:1465
+#: includes/class-ai-translate-core.php:1463
 msgid "The provider is rate limiting requests. Wait a moment and try again."
 msgstr "提供商正在限制请求频率。请稍等片刻后重试。"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1568
+#: includes/class-ai-translate-core.php:1536
 msgid ""
 "Selected model \"%s\" is not a chat/completions model and cannot be used for "
 "translations. Choose a text chat model (for example: gpt-4o-mini, gpt-4.1-"
@@ -1318,7 +1316,7 @@ msgstr ""
 "如：gpt-4o-mini、gpt-4.1-mini、deepseek-chat）。"
 
 #. translators: %s is the selected model ID
-#: includes/class-ai-translate-core.php:1654
+#: includes/class-ai-translate-core.php:1621
 msgid ""
 "Selected model \"%s\" is not supported for chat-based translations. Choose a "
 "chat/completions model instead."
@@ -1331,6 +1329,14 @@ msgstr "权限不足，无法执行此操作。"
 #: includes/helpers.php:148
 msgid "Security check failed (nonce). Refresh the page and try again."
 msgstr "安全检查失败（nonce）。请刷新页面后重试。"
+
+#: includes/model-list.php:37
+msgid "Connect an AI provider under Settings > Connectors first."
+msgstr "请先在“设置 > 连接”中连接 AI 提供商。"
+
+#: includes/model-list.php:55
+msgid "Invalid response from API"
+msgstr "来自 API 的响应无效"
 
 #: includes/nav-menus.php:19 includes/nav-menus.php:28
 msgid "🌐 Language Switcher"

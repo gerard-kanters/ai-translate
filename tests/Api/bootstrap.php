@@ -15,7 +15,7 @@ require_once __DIR__ . '/stubs/wp-ai-client.php';
 
 $includes = dirname(__DIR__, 2) . '/includes/';
 foreach ([
-    'helpers', 'glossary', 'reasoning-helpers', 'zdr', 'api-keys', 'model-availability', 'wp-ai-client', 'class-ai-translate-core',
+    'helpers', 'glossary', 'reasoning-helpers', 'zdr', 'api-keys', 'model-availability', 'model-list', 'wp-ai-client', 'class-ai-translate-core',
     'class-ai-lang', 'class-ai-segment-store', 'class-ai-identical', 'class-ai-batch',
 ] as $file) {
     require_once $includes . $file . '.php';

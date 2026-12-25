@@ -3,7 +3,7 @@ Contributors: gkanters
 Tags: translation, multilingual, woocommerce, seo, artificial intelligence
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.4.8
+Stable tag: 2.4.9
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
@@ -190,9 +190,12 @@ Once a week the plugin downloads a small public file with the preferred model pe
 
 ## Changelog
 
-### 2.4.8
+### 2.4.9
 - New: on WordPress 7.0 and later you can choose "WordPress AI (Connectors)" as provider. Translations then use the AI providers you connected under Settings > Connectors, without a separate API key in this plugin.
+- Better: when a provider connected in WordPress stops offering your model, translations switch to another model of that same provider and the settings screen says so. Without a suitable replacement, the settings screen asks you to pick another model.
 - Better: the settings screen is translated completely again in all 11 languages, and many existing translations are corrected.
+
+### 2.4.8
 - Better: the glossary is now a simple list of names that are not translated, one per line, for all languages at once. Upper and lower case do not matter. Lines that repeated a name for every language are shortened to that name; lines with a real translation per language keep working.
 - Better: a text that is only such a name, like a menu item, is no longer sent to the AI.
 - Better: sentences with bold, italic or linked words are sent to the AI in reading order, which gives better translations.

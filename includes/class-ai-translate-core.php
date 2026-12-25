@@ -131,9 +131,6 @@ final class AI_Translate_Core
         return $retry;
     }
 
-    /** Providers that have a preferred (default) model list. */
-    private const DEFAULT_PROVIDERS = ['openai', 'openrouter', 'deepinfra', 'deepseek', 'groq'];
-
     /**
      * Preferred models per provider, best first, from includes/default-models.json.
      *
@@ -161,15 +158,15 @@ final class AI_Translate_Core
         return $lists[$provider] ?? [];
     }
 
-    /** The default (best) model of a provider, '' when there is none. */
-    private static function default_model(string $provider): string
+    /** Whether the plugin replaces a model of this provider that is no longer offered. */
+    private static function replaces_models(string $provider): bool
     {
-        return in_array($provider, self::DEFAULT_PROVIDERS, true) ? (self::default_model_lists()[$provider][0] ?? '') : '';
+        return self::default_models_for($provider) !== [];
     }
 
     /**
-     * The model to use for translating. A saved model that the plugin no longer offers (removed from the
-     * model list because it is not a text model or does not work) falls back to the provider's default.
+     * The model to use for translating. A saved model that the plugin does not offer (not a text model, or it
+     * does not work) or that the provider stopped offering is replaced by the best preferred model still offered.
      */
     public static function effective_model(string $provider, string $model): string
     {
@@ -177,22 +174,21 @@ final class AI_Translate_Core
             // Anthropic only has Claude models: a model left over from another API host cannot work.
             return stripos($model, 'claude') === 0 ? $model : self::ANTHROPIC_FALLBACK_MODELS[0];
         }
-        $default = self::default_model($provider);
-        if ($model === '' || $default === '') {
+        if ($model === '' || !self::replaces_models($provider)) {
             return $model;
         }
-        if (self::filter_admin_models([['id' => $model]], $provider) === []) {
-            return $default;
+        $usable = self::filter_admin_models([['id' => $model]], $provider) !== [];
+        if ($usable && !self::model_is_retired($provider, $model)) {
+            return $model;
         }
-        // The provider stopped offering the model (retired): use the first preferred model still offered.
-        if (self::model_is_retired($provider, $model)) {
-            foreach (self::default_model_lists()[$provider] as $candidate) {
-                if (!self::model_is_retired($provider, $candidate)) {
-                    return $candidate;
-                }
-            }
-        }
-        return $model;
+        // Only models of the same source: texts must not move to another company by themselves.
+        $source = \AITranslate\model_source($provider, $model);
+        $preferred = array_values(array_filter(
+            self::default_models_for($provider),
+            static fn(string $id): bool => \AITranslate\model_source($provider, $id) === $source
+        ));
+        return \AITranslate\find_preferred_model(\AITranslate\live_models($source), $preferred)
+            ?? ($usable ? $model : ($preferred[0] ?? $model));
     }
 
     /** Cron hook that refreshes the stored model list of the active provider. */
@@ -200,14 +196,14 @@ final class AI_Translate_Core
 
     public static function store_live_models(string $provider, array $rawModels): void
     {
-        if (self::default_model($provider) !== '') {
+        if (self::replaces_models($provider)) {
             \AITranslate\store_live_models($provider, $rawModels);
         }
     }
 
     public static function model_is_retired(string $provider, string $model): bool
     {
-        return self::default_model($provider) !== '' && \AITranslate\model_is_retired($provider, $model);
+        return self::replaces_models($provider) && \AITranslate\model_is_retired($provider, $model);
     }
 
     /** Cron callback for LIVE_MODELS_HOOK: fetch /models for the active provider and store the IDs. */
@@ -216,7 +212,7 @@ final class AI_Translate_Core
         \AITranslate\refresh_default_models(); // Weekly check inside; does nothing on the other days.
         $settings = self::settings(true);
         $provider = (string) ($settings['api_provider'] ?? '');
-        if (self::default_model($provider) === '') {
+        if (!self::replaces_models($provider)) {
             return;
         }
         $key = self::api_key_for($settings, $provider);
@@ -225,12 +221,10 @@ final class AI_Translate_Core
             return;
         }
         try {
-            $data = self::fetch_model_list($base, self::build_api_headers($key, $provider, []));
-        } catch (\Exception $e) {
+            $model = (string) ($settings['models'][$provider] ?? '');
+            self::store_live_models($provider, \AITranslate\fetch_model_rows($provider, $base, self::build_api_headers($key, $provider), $model));
+        } catch (\AITranslate\Model_List_Exception $e) {
             return; // Keep the previous list; it expires by itself.
-        }
-        if (isset($data['data']) && is_array($data['data'])) {
-            self::store_live_models($provider, $data['data']);
         }
     }
 
@@ -248,17 +242,20 @@ final class AI_Translate_Core
     }
 
     /**
-     * Notice for the admin when the saved model can no longer be used, naming what is used instead.
+     * Notice for the admin when the saved model can no longer be used, naming what is used instead (if anything).
      * Empty string when the saved model is fine.
      */
     public static function unavailable_model_notice(string $provider, string $saved): string
     {
-        if ($provider === '' || $saved === '' || self::default_model($provider) === '') {
+        if ($provider === '' || $saved === '' || !self::replaces_models($provider)) {
             return '';
         }
         $effective = self::effective_model($provider, $saved);
         if ($effective === $saved) {
-            return '';
+            return self::model_is_retired($provider, $saved)
+                /* translators: %s: saved model ID */
+                ? sprintf(__('The model "%s" is no longer offered by the provider. Pick another model.', 'ai-translate'), $saved)
+                : '';
         }
         return sprintf(
             /* translators: 1: saved model ID, 2: model used instead */
@@ -1469,33 +1466,6 @@ final class AI_Translate_Core
     }
 
     /**
-     * The decoded /models response of a provider.
-     *
-     * @throws \Exception When the provider gives no list.
-     */
-    private static function fetch_model_list(string $base, array $headers): array
-    {
-        $resp = wp_remote_get(rtrim($base, '/') . '/models', [
-            'headers' => $headers,
-            'timeout' => 15,
-            'sslverify' => true,
-        ]);
-        if (is_wp_error($resp)) {
-            throw new \Exception(esc_html($resp->get_error_message()));
-        }
-        $body = (string) wp_remote_retrieve_body($resp);
-        $code = (int) wp_remote_retrieve_response_code($resp);
-        if ($code !== 200) {
-            throw new \Exception(esc_html('HTTP ' . $code . ' ' . $body));
-        }
-        $data = json_decode($body, true);
-        if (!is_array($data)) {
-            throw new \Exception('Unknown response from API');
-        }
-        return $data;
-    }
-
-    /**
      * Validate API settings by performing a light request to the provider.
      * - For OpenAI-compatible APIs: GET /models with Bearer key.
      * - Optionally tests chat/completions endpoint with the selected model.
@@ -1535,21 +1505,18 @@ final class AI_Translate_Core
             throw new \Exception(esc_html__('Google API is not OpenAI compatible. Use Openrouter or Deepinfra for Gemini.', 'ai-translate'));
         }
 
-        $data = $provider_key === WP_AI_PROVIDER
-            ? ['data' => \AITranslate\wp_ai_model_rows(\AITranslate\wp_ai_split_model($model)[0])]
-            : self::fetch_model_list($base, self::build_api_headers($api_key, $provider_key, ['custom_api_url' => $custom_api_url]));
+        $chatHeaders = self::build_api_headers($api_key, $provider_key, ['custom_api_url' => $custom_api_url]);
+        $rows = \AITranslate\fetch_model_rows($provider_key, $base, $chatHeaders, $model);
 
         // If model is provided, check if it exists in the models list first
         if ($model !== '') {
             $modelFound = false;
             $modelData = null;
-            if (isset($data['data']) && is_array($data['data'])) {
-                foreach ($data['data'] as $m) {
-                    if (is_array($m) && isset($m['id']) && $m['id'] === $model) {
-                        $modelFound = true;
-                        $modelData = $m;
-                        break;
-                    }
+            foreach ($rows as $m) {
+                if (is_array($m) && isset($m['id']) && $m['id'] === $model) {
+                    $modelFound = true;
+                    $modelData = $m;
+                    break;
                 }
             }
             if (!$modelFound) {
@@ -1574,7 +1541,6 @@ final class AI_Translate_Core
 
             $endpointPath = self::get_model_endpoint_path($model, $provider_key);
             $chatEndpoint = rtrim($base, '/') . $endpointPath;
-            $chatHeaders = self::build_api_headers($api_key, $provider_key, ['custom_api_url' => $custom_api_url]);
             $chatBody = [
                 'model' => $model,
                 'messages' => [
