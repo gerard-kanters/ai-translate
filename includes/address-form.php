@@ -115,7 +115,9 @@ function address_form_prompt_line(string $form): string
  */
 function address_form_site_texts(): array
 {
-    $posts = array_filter([get_post((int) get_option('page_on_front'))]);
+    // get_post(0) would return the post that is being shown.
+    $front_page = (int) get_option('page_on_front');
+    $posts = $front_page > 0 ? array_filter([get_post($front_page)]) : [];
     foreach (['page', 'post'] as $type) {
         $posts = array_merge($posts, get_posts([
             'post_type' => $type,
