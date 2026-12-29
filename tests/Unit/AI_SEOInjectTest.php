@@ -184,6 +184,39 @@ final class AI_SEOInjectTest extends TestCase
         $this->assertSame('Zelf geschreven og-tekst', $this->attr($x, '//meta[@property="og:description"]', 'content'));
     }
 
+    private function cacheTranslation(string $source, string $lang, string $translated): void
+    {
+        $prop = new \ReflectionProperty(AI_SEO::class, 'metaTranslationCache');
+        $prop->setValue(null, $prop->getValue() + [$lang . '|' . md5($source) => $translated]);
+    }
+
+    public function test_existing_og_title_and_image_alt_are_translated(): void
+    {
+        $this->cacheTranslation('Over Ninia Lazaar', 'de', 'Über Ninia Lazaar');
+        $this->cacheTranslation('Ninia met viool', 'de', 'Ninia mit Geige');
+        $head = '<meta property="og:title" content="Over Ninia Lazaar"><meta property="og:image:alt" content="Ninia met viool">';
+
+        [, $x] = $this->render($head, 'de');
+
+        $this->assertSame(1, $x->query('//meta[@property="og:title"]')->length);
+        $this->assertSame('Über Ninia Lazaar', $this->attr($x, '//meta[@property="og:title"]', 'content'));
+        $this->assertSame('Ninia mit Geige', $this->attr($x, '//meta[@property="og:image:alt"]', 'content'));
+    }
+
+    public function test_existing_og_title_is_untouched_in_the_default_language(): void
+    {
+        [, $x] = $this->render('<meta property="og:title" content="Over Ninia Lazaar">', 'nl');
+
+        $this->assertSame('Over Ninia Lazaar', $this->attr($x, '//meta[@property="og:title"]', 'content'));
+    }
+
+    public function test_existing_og_title_is_prefetched_with_the_page(): void
+    {
+        $segments = AI_SEO::prefetch_segments('<html><head><meta property="og:title" content="Over Ninia Lazaar"></head><body></body></html>', 'de');
+
+        $this->assertContains('Over Ninia Lazaar', array_column($segments, 'text'));
+    }
+
     public function test_missing_canonical_is_added_as_self_reference_on_translated_page(): void
     {
         [, $x] = $this->render('<title>Home</title>', 'en');

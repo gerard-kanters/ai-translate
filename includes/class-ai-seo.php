@@ -400,19 +400,10 @@ final class AI_SEO
                 }
             }
             if ($isTranslatedLang) {
-                $existingOgImageAlt = $xpath->query('//meta[translate(@property, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")="og:image:alt"]');
-                if ($existingOgImageAlt && $existingOgImageAlt->length > 0) {
-                    $ogImageAltElem = $existingOgImageAlt->item(0);
-                    if ($ogImageAltElem instanceof \DOMElement) {
-                        $existingAlt = trim((string) $ogImageAltElem->getAttribute('content'));
-                        if ($existingAlt !== '') {
-                            $translatedAlt = self::maybeTranslateMeta($existingAlt, $default, $lang);
-                            if (is_string($translatedAlt) && $translatedAlt !== '') {
-                                $ogImageAltElem->setAttribute('content', trim($translatedAlt));
-                            }
-                        }
-                    }
+                if (!$ogTitleMissing) {
+                    self::translateExistingOg($xpath, 'og:title', $default, $lang);
                 }
+                self::translateExistingOg($xpath, 'og:image:alt', $default, $lang);
             }
             if ($ogUrlMissing && $ogUrl !== '') {
                 $meta = $doc->createElement('meta');
@@ -889,25 +880,11 @@ final class AI_SEO
             }
         }
 
-        $ogDescNodes = $xpath->query('//meta[translate(@property, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")="og:description"]');
-        if ($ogDescNodes && $ogDescNodes->length > 0) {
-            $item = $ogDescNodes->item(0);
-            if ($item instanceof \DOMElement) {
-                $c = trim((string) $item->getAttribute('content'));
-                if ($c !== '') {
-                    $texts[] = $c;
-                }
-            }
-        }
-
-        $ogAltNodes = $xpath->query('//meta[translate(@property, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")="og:image:alt"]');
-        if ($ogAltNodes && $ogAltNodes->length > 0) {
-            $item = $ogAltNodes->item(0);
-            if ($item instanceof \DOMElement) {
-                $c = trim((string) $item->getAttribute('content'));
-                if ($c !== '') {
-                    $texts[] = $c;
-                }
+        foreach (['og:title', 'og:description', 'og:image:alt'] as $prop) {
+            $elem = self::findOg($xpath, $prop);
+            $c = $elem !== null ? trim((string) $elem->getAttribute('content')) : '';
+            if ($c !== '') {
+                $texts[] = $c;
             }
         }
 
@@ -1110,11 +1087,47 @@ final class AI_SEO
      */
     private static function isOgMissing($xpath, $prop)
     {
+        return self::findOg($xpath, (string) $prop) === null;
+    }
+
+    /**
+     * First meta tag of an Open Graph property, or null when the page has none.
+     *
+     * @param \DOMXPath $xpath
+     * @param string $prop
+     * @return \DOMElement|null
+     */
+    private static function findOg(\DOMXPath $xpath, string $prop): ?\DOMElement
+    {
         // Search entire document, not just <head>. DOMDocument may move OG tags from
         // Jetpack/Yoast/RankMath to <body> when placeholder <div>s break <head> structure.
         $q = sprintf('//meta[translate(@property, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")="%s"]', strtolower($prop));
         $nodes = $xpath->query($q);
-        return !($nodes && $nodes->length > 0);
+        $elem = $nodes ? $nodes->item(0) : null;
+        return $elem instanceof \DOMElement ? $elem : null;
+    }
+
+    /**
+     * Translate the content of an Open Graph tag that a theme or SEO plugin printed. The page
+     * translation only replaces the <body>, so tags in <head> still hold the source text here.
+     *
+     * @param \DOMXPath $xpath
+     * @param string $prop
+     * @param string|null $default
+     * @param string|null $lang
+     * @return void
+     */
+    private static function translateExistingOg(\DOMXPath $xpath, string $prop, $default, $lang): void
+    {
+        $elem = self::findOg($xpath, $prop);
+        $content = $elem !== null ? trim((string) $elem->getAttribute('content')) : '';
+        if ($content === '') {
+            return;
+        }
+        $translated = trim(self::maybeTranslateMeta($content, $default, $lang));
+        if ($translated !== '') {
+            $elem->setAttribute('content', $translated);
+        }
     }
 
     /** Largest original file used for og:image; bigger files are often refused by social platforms. */
