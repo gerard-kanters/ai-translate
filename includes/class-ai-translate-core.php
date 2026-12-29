@@ -2141,7 +2141,7 @@ final class AI_Translate_Core
         - Maintain consistent terminology for recurring concepts throughout the site.
         - Translate technical terms using standard professional equivalents in %s, not literal translations.
         - Use appropriate tone for a personal website: friendly, informative, clear, and professional but not overly formal.
-        - For languages with gendered pronouns or formal/informal address (e.g., German \'Sie\' vs \'du\', French \'vous\' vs \'tu\', Chinese polite conventions), use the form most appropriate for a public professional site.
+        - %s
         
         SEGMENT-SPECIFIC GUIDELINES:
         - Menu items (segment.type = "menu"): Translate accurately and concisely (1-3 words). Preserve exact meaning. Translate the actual words provided, not generic substitutes. Make clear, concise, and natural in %s.
@@ -2169,6 +2169,7 @@ final class AI_Translate_Core
             $targetLangName,
             $targetLangName,
             $targetLangName,
+            address_form_prompt_line(site_address_form()),
             $targetLangName,
             $targetLangName,
             $titleHint,

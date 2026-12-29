@@ -19,6 +19,7 @@ require_once __DIR__ . '/stubs/wp-sitemap-stubs.php';
 $includes = dirname(__DIR__) . '/includes/';
 require_once $includes . 'helpers.php';
 require_once $includes . 'glossary.php';
+require_once $includes . 'address-form.php';
 require_once $includes . 'request-path.php';
 require_once $includes . 'routing-query.php';
 require_once $includes . 'reasoning-helpers.php';

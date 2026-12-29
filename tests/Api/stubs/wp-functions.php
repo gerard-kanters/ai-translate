@@ -164,6 +164,16 @@ function get_posts($args = []): array
     return [];
 }
 
+function get_post($id = null)
+{
+    return null;
+}
+
+function strip_shortcodes($text): string
+{
+    return (string) $text;
+}
+
 function wp_strip_all_tags($text): string
 {
     return trim(strip_tags((string) $text));
