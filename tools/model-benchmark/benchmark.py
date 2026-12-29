@@ -4,6 +4,9 @@ Model benchmark for AI Translate default models. Maintainer tool: not shipped wi
 
 Picks, per provider, the cheapest model that translates well in many languages and does not think.
 
+Models are measured once: screen and full only run models that were not screened before, and report
+compares them with the stored results.
+
 Stages (each resumes from the results cache, so a rerun costs nothing extra):
   candidates  list the models that survive the automatic filters (no cost)
   screen      3 calls per candidate: measures thinking, and drops clearly weak models
@@ -38,6 +41,10 @@ PROVIDERS = {
                  'key_file': '/root/.deepseek-benchmark-key', 'prices_in_list': False},
     'groq': {'base': 'https://api.groq.com/openai/v1', 'env': 'GROQ_API_KEY',
              'key_file': '/root/.groq-benchmark-key', 'prices_in_list': False},
+    # The OpenAI-compatible endpoint, as the plugin uses it. It never reports thinking tokens: they only
+    # show in the output token count, so in the cost. Only models listed in prices.json are measured.
+    'anthropic': {'base': 'https://api.anthropic.com/v1', 'env': 'ANTHROPIC_API_KEY',
+                  'key_file': '/root/.anthropic-benchmark-key', 'prices_in_list': False, 'priced_only': True},
 }
 PROVIDER = 'openrouter'
 BASE = PROVIDERS[PROVIDER]['base']
@@ -131,11 +138,20 @@ def list_prices(provider=None):
         return {}
 
 
+def auth_headers(key, base):
+    if not key:
+        return {}
+    headers = {'Authorization': 'Bearer ' + key}
+    if 'api.anthropic.com' in base:
+        headers.update({'x-api-key': key, 'anthropic-version': '2023-06-01'})
+    return headers
+
+
 def http(path, body=None, key=None, timeout=150, base=None):
     req = urllib.request.Request(
         (base or BASE) + path, data=json.dumps(body).encode() if body is not None else None,
         headers=dict({'User-Agent': 'ai-translate-model-benchmark/1.0', 'Content-Type': 'application/json'},
-                     **({'Authorization': 'Bearer ' + key} if key else {})))
+                     **auth_headers(key, base or BASE)))
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, json.loads(r.read().decode())
@@ -195,6 +211,8 @@ def candidates_plain(args):
     for m in rows:
         mid = m['id']
         if PLAIN_DROP.search(mid):
+            continue
+        if PROVIDERS[PROVIDER].get('priced_only') and mid not in prices:
             continue
         p = prices.get(mid) or {}
         keep.append({'id': mid, 'in': p.get('in'), 'out': p.get('out'), 'context': m.get('context_window')})
@@ -375,7 +393,8 @@ def chrf(hyps, refs):
 
 
 def score_records(recs):
-    """chrF++ per target language over the given call records, plus failure count."""
+    """chrF++ per target language over the given call records, plus failure count. Texts without a
+    reference only count for the failures."""
     per_lang = {}
     fail = total = 0
     for r in recs:
@@ -388,6 +407,8 @@ def score_records(recs):
                 hyp = trans[sid].strip()
             if not hyp:
                 fail += 1
+            if sid not in r['refs']:
+                continue
             per_lang.setdefault(tgt, ([], []))
             per_lang[tgt][0].append(hyp)
             per_lang[tgt][1].append(r['refs'][sid])
@@ -448,23 +469,34 @@ def screen_model(key, model, done, budget):
     return {'model': model, 'ok': True, 'param': extra, 'screen': weighted(scores), 'fail': fail, 'total': total}
 
 
+def known_screens():
+    """Stored screening results by model id. A model cut off by the budget does not count as known."""
+    try:
+        rows = json.load(open(results_path('screen.json')))
+    except (OSError, ValueError):
+        return {}
+    return {r['model']: r for r in rows if r.get('why') != 'budget'}
+
+
 def cmd_screen(args):
     key = load_key()
     done = load_results()
-    cands = candidates(args)
+    known = known_screens()
+    cands = [c for c in candidates(args) if c['id'] not in known]
     if args.only:
         cands = [c for c in cands if re.search(args.only, c['id'])]
-    print(len(cands), 'candidates; spent so far $%.3f of budget $%.2f' % (total_cost(done), args.budget))
+    print('%d known models skipped, %d new candidates; spent so far $%.3f of budget $%.2f' % (
+        len(known), len(cands), total_cost(done), args.budget))
     res = []
     with ThreadPoolExecutor(args.workers) as ex:
         futs = {ex.submit(screen_model, key, c['id'], done, args.budget): c for c in cands}
         for f in as_completed(futs):
             r = f.result()
-            r.update({'in': futs[f]['in'], 'out': futs[f]['out']})
+            r.update({'in': futs[f]['in'], 'out': futs[f]['out'], 'pending': r['ok']})
             res.append(r)
             print(('%-55s ' % r['model']) + (('screen %.1f fail %d/%d param %s' % (r['screen'], r['fail'], r['total'], r['param']))
                                             if r['ok'] else 'dropped: ' + r['why']), flush=True)
-    json.dump(res, open(results_path('screen.json'), 'w'), indent=1)
+    json.dump(list(known.values()) + res, open(results_path('screen.json'), 'w'), indent=1)
     ok = [r for r in res if r['ok']]
     print('screen done: %d usable, spent $%.3f' % (len(ok), total_cost(done)))
 
@@ -477,8 +509,9 @@ def survivors(args):
     if not ok:
         sys.exit('No usable screening results')
     best = max(r['screen'] for r in ok)
-    # Screening has only 24 sentences: keep a wide band, cheapest first, then cap.
-    keep = sorted([r for r in ok if r['screen'] >= best - args.band],
+    # Screening has only 24 sentences: keep a wide band, cheapest first, then cap. Only models screened
+    # since the last full stage are pending; the others keep their stored results.
+    keep = sorted([r for r in ok if r.get('pending') and r['screen'] >= best - args.band],
                   key=lambda r: r['out'] if r['out'] is not None else 9e9)
     return keep[:args.top]
 
@@ -508,12 +541,20 @@ def cmd_full(args):
     key = load_key()
     done = load_results()
     surv = survivors(args)
-    print(len(surv), 'finalists; spent so far $%.3f of budget $%.2f' % (total_cost(done), args.budget))
+    finished = set()
+    print(len(surv), 'new finalists; spent so far $%.3f of budget $%.2f' % (total_cost(done), args.budget))
     with ThreadPoolExecutor(args.workers) as ex:
         futs = {ex.submit(full_model, key, s, done, args.budget): s for s in surv}
         for f in as_completed(futs):
             r = f.result()
             print('%-55s %s' % (r['model'], 'done' if r['complete'] else 'stopped (budget)'), flush=True)
+            if r['complete']:
+                finished.add(r['model'])
+    rows = json.load(open(results_path('screen.json')))
+    for r in rows:
+        if r['model'] in finished:
+            r['pending'] = False
+    json.dump(rows, open(results_path('screen.json'), 'w'), indent=1)
     print('full done, spent $%.3f' % total_cost(done))
 
 

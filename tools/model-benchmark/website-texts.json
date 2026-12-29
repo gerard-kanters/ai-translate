@@ -1,0 +1,845 @@
+{
+ "source": "WordPress core and Twenty Twenty-Four language packs (GPL-2.0-or-later)",
+ "items": [
+  {
+   "id": "w0",
+   "text": "Home",
+   "refs": {
+    "nld_Latn": "Home",
+    "deu_Latn": "Start",
+    "fra_Latn": "Accueil",
+    "spa_Latn": "Inicio",
+    "ita_Latn": "Home",
+    "rus_Cyrl": "Главная",
+    "zho_Hans": "首页",
+    "jpn_Jpan": "ホーム",
+    "arb_Arab": "الرئيسية",
+    "hin_Deva": "होम",
+    "heb_Hebr": "ראשי"
+   }
+  },
+  {
+   "id": "w1",
+   "text": "Categories",
+   "refs": {
+    "nld_Latn": "Categorieën",
+    "deu_Latn": "Kategorien",
+    "fra_Latn": "Catégories",
+    "spa_Latn": "Categorías",
+    "ita_Latn": "Categorie",
+    "rus_Cyrl": "Рубрики",
+    "zho_Hans": "分类",
+    "jpn_Jpan": "カテゴリー",
+    "arb_Arab": "تصنيفات",
+    "hin_Deva": "श्रेणियाँ",
+    "heb_Hebr": "קטגוריות"
+   }
+  },
+  {
+   "id": "w2",
+   "text": "Log in",
+   "refs": {
+    "nld_Latn": "Login",
+    "deu_Latn": "Anmelden",
+    "fra_Latn": "Connexion",
+    "spa_Latn": "Acceder",
+    "ita_Latn": "Accedi",
+    "rus_Cyrl": "Войти",
+    "zho_Hans": "登录",
+    "jpn_Jpan": "ログイン",
+    "arb_Arab": "تسجيل الدخول",
+    "hin_Deva": "लॉग इन करें",
+    "heb_Hebr": "התחבר"
+   }
+  },
+  {
+   "id": "w3",
+   "text": "Lost your password?",
+   "refs": {
+    "nld_Latn": "Je wachtwoord vergeten?",
+    "deu_Latn": "Passwort vergessen?",
+    "fra_Latn": "Mot de passe oublié ?",
+    "spa_Latn": "¿Has olvidado tu contraseña?",
+    "ita_Latn": "Password dimenticata?",
+    "rus_Cyrl": "Забыли пароль?",
+    "zho_Hans": "忘记密码？",
+    "jpn_Jpan": "パスワードをお忘れですか ?",
+    "arb_Arab": "هل فقدت كلمة مرورك؟",
+    "hin_Deva": "क्या आपका पासवर्ड खो गया?",
+    "heb_Hebr": "שחזור סיסמה"
+   }
+  },
+  {
+   "id": "w4",
+   "text": "Remember Me",
+   "refs": {
+    "nld_Latn": "Onthoud mij",
+    "deu_Latn": "Angemeldet bleiben",
+    "fra_Latn": "Se souvenir de moi",
+    "spa_Latn": "Recuérdame",
+    "ita_Latn": "Ricordami",
+    "rus_Cyrl": "Запомнить меня",
+    "zho_Hans": "记住我",
+    "jpn_Jpan": "ログイン状態を保存する",
+    "arb_Arab": "تذكرني",
+    "hin_Deva": "मुझे याद रखें",
+    "heb_Hebr": "זכור אותי"
+   }
+  },
+  {
+   "id": "w5",
+   "text": "Leave a Reply",
+   "refs": {
+    "nld_Latn": "Geef een reactie",
+    "deu_Latn": "Schreibe einen Kommentar",
+    "fra_Latn": "Laisser un commentaire",
+    "spa_Latn": "Deja una respuesta",
+    "ita_Latn": "Lascia un commento",
+    "rus_Cyrl": "Добавить комментарий",
+    "zho_Hans": "发表回复",
+    "jpn_Jpan": "コメントを残す",
+    "arb_Arab": "اترك تعليقاً",
+    "hin_Deva": "जवाब दें",
+    "heb_Hebr": "כתיבת תגובה"
+   }
+  },
+  {
+   "id": "w6",
+   "text": "Post Comment",
+   "refs": {
+    "nld_Latn": "Reactie plaatsen",
+    "deu_Latn": "Kommentar abschicken",
+    "fra_Latn": "Laisser un commentaire",
+    "spa_Latn": "Publicar el comentario",
+    "ita_Latn": "Invia commento",
+    "rus_Cyrl": "Отправить комментарий",
+    "zho_Hans": "发表评论",
+    "jpn_Jpan": "コメントを送信",
+    "arb_Arab": "إرسال التعليق",
+    "hin_Deva": "टिप्पणी पोस्ट करें",
+    "heb_Hebr": "להגיב"
+   }
+  },
+  {
+   "id": "w7",
+   "text": "Older posts",
+   "refs": {
+    "nld_Latn": "Oudere berichten",
+    "deu_Latn": "Ältere Beiträge",
+    "fra_Latn": "Articles plus anciens",
+    "spa_Latn": "Entradas anteriores",
+    "ita_Latn": "Articoli meno recenti",
+    "rus_Cyrl": "Предыдущие записи",
+    "zho_Hans": "较旧文章",
+    "jpn_Jpan": "過去の投稿",
+    "arb_Arab": "مقالات أقدم",
+    "hin_Deva": "पुरानी पोस्ट",
+    "heb_Hebr": "פוסטים ישנים"
+   }
+  },
+  {
+   "id": "w8",
+   "text": "Search results",
+   "refs": {
+    "nld_Latn": "Zoekresultaten",
+    "deu_Latn": "Suchergebnisse",
+    "fra_Latn": "Résultats de recherche",
+    "spa_Latn": "Resultados de la búsqueda",
+    "ita_Latn": "Risultati della ricerca",
+    "rus_Cyrl": "Результаты поиска",
+    "zho_Hans": "搜索结果",
+    "jpn_Jpan": "検索結果",
+    "arb_Arab": "نتائج البحث",
+    "hin_Deva": "खोज परिणाम",
+    "heb_Hebr": "תוצאות חיפוש"
+   }
+  },
+  {
+   "id": "w9",
+   "text": "Page not found",
+   "refs": {
+    "nld_Latn": "Pagina niet gevonden",
+    "deu_Latn": "Seite nicht gefunden",
+    "fra_Latn": "Page non trouvée",
+    "spa_Latn": "Página no encontrada",
+    "ita_Latn": "Pagina non trovata",
+    "rus_Cyrl": "Страница не найдена",
+    "zho_Hans": "未找到页面",
+    "jpn_Jpan": "ページが見つかりませんでした",
+    "arb_Arab": "الصفحة غير موجودة.",
+    "hin_Deva": "पृष्ठ नहीं मिला",
+    "heb_Hebr": "העמוד לא נמצא"
+   }
+  },
+  {
+   "id": "w10",
+   "text": "Next page",
+   "refs": {
+    "nld_Latn": "Volgende pagina",
+    "deu_Latn": "Nächste Seite",
+    "fra_Latn": "Page suivante",
+    "spa_Latn": "Página siguiente",
+    "ita_Latn": "Pagina successiva",
+    "rus_Cyrl": "Следующая страница",
+    "zho_Hans": "下一页",
+    "jpn_Jpan": "次のページ",
+    "arb_Arab": "الصفحة التالية",
+    "hin_Deva": "अगला पृष्ठ",
+    "heb_Hebr": "העמוד הבא"
+   }
+  },
+  {
+   "id": "w11",
+   "text": "Close",
+   "refs": {
+    "nld_Latn": "Sluiten",
+    "deu_Latn": "Schließen",
+    "fra_Latn": "Fermer",
+    "spa_Latn": "Cerrar",
+    "ita_Latn": "Chiudi",
+    "rus_Cyrl": "Закрыть",
+    "zho_Hans": "关闭",
+    "jpn_Jpan": "閉じる",
+    "arb_Arab": "إغلاق",
+    "hin_Deva": "बंद करें",
+    "heb_Hebr": "סגור"
+   }
+  },
+  {
+   "id": "w12",
+   "text": "About us",
+   "refs": {
+    "nld_Latn": "Over ons",
+    "deu_Latn": "Über uns",
+    "fra_Latn": "À propos",
+    "spa_Latn": "Acerca de nosotros",
+    "ita_Latn": "Chi siamo",
+    "rus_Cyrl": "О нас",
+    "zho_Hans": "关于我们"
+   }
+  },
+  {
+   "id": "w13",
+   "text": "Our Services",
+   "refs": {
+    "nld_Latn": "Onze diensten",
+    "deu_Latn": "Unsere Dienstleistungen",
+    "fra_Latn": "Nos services",
+    "spa_Latn": "Nuestros servicios",
+    "ita_Latn": "I nostri servizi",
+    "rus_Cyrl": "Наши услуги",
+    "zho_Hans": "我们的服务"
+   }
+  },
+  {
+   "id": "w14",
+   "text": "Subscribe",
+   "refs": {
+    "nld_Latn": "Abonneren",
+    "deu_Latn": "Abonnieren",
+    "fra_Latn": "S’abonner",
+    "spa_Latn": "Suscribirse",
+    "ita_Latn": "Abbonati",
+    "rus_Cyrl": "Подписаться",
+    "zho_Hans": "订阅"
+   }
+  },
+  {
+   "id": "w15",
+   "text": "Download app",
+   "refs": {
+    "nld_Latn": "Download app",
+    "deu_Latn": "App herunterladen",
+    "fra_Latn": "Téléchargez l’application",
+    "spa_Latn": "Descargar aplicación",
+    "ita_Latn": "Scarica l'app",
+    "rus_Cyrl": "Скачать приложение",
+    "zho_Hans": "下载本站 App"
+   }
+  },
+  {
+   "id": "w16",
+   "text": "How it works",
+   "refs": {
+    "nld_Latn": "Hoe het werkt",
+    "deu_Latn": "So funktioniert es",
+    "fra_Latn": "Fonctionnement",
+    "spa_Latn": "Cómo funciona",
+    "ita_Latn": "Come funziona",
+    "rus_Cyrl": "Как это работает",
+    "zho_Hans": "它是如何工作的"
+   }
+  },
+  {
+   "id": "w17",
+   "text": "Reserve your spot",
+   "refs": {
+    "nld_Latn": "Reserveer je plaats",
+    "deu_Latn": "Platz reservieren",
+    "fra_Latn": "Réservez votre place",
+    "spa_Latn": "Reserva tu plaza",
+    "ita_Latn": "Prenota il tuo posto",
+    "rus_Cyrl": "Забронируйте себе место",
+    "zho_Hans": "预订您的位置"
+   }
+  },
+  {
+   "id": "w18",
+   "text": "Terms and Conditions",
+   "refs": {
+    "nld_Latn": "Voorwaarden en condities",
+    "deu_Latn": "Allgemeine Geschäftsbedingungen",
+    "fra_Latn": "Conditions générales",
+    "spa_Latn": "Términos y condiciones",
+    "ita_Latn": "Termini e condizioni",
+    "rus_Cyrl": "Правила и условия",
+    "zho_Hans": "条款"
+   }
+  },
+  {
+   "id": "w19",
+   "text": "Meet our team",
+   "refs": {
+    "nld_Latn": "Ontmoet ons team",
+    "deu_Latn": "Lerne unser Team kennen",
+    "fra_Latn": "Rencontrer notre équipe",
+    "spa_Latn": "Conoce a nuestro equipo",
+    "ita_Latn": "Incontra il nostro team",
+    "rus_Cyrl": "Познакомьтесь с командой",
+    "zho_Hans": "认识我们的团队"
+   }
+  },
+  {
+   "id": "w20",
+   "text": "Reply to Emma",
+   "refs": {
+    "nld_Latn": "Antwoord op Emma",
+    "deu_Latn": "Emma antworten",
+    "fra_Latn": "Répondre à Emma",
+    "spa_Latn": "Responder a Emma",
+    "ita_Latn": "Rispondi a Emma",
+    "rus_Cyrl": "Ответить Emma",
+    "zho_Hans": "回复给 Emma",
+    "jpn_Jpan": "Emma に返信",
+    "arb_Arab": "رد على Emma",
+    "hin_Deva": "Emma का जवाब दें",
+    "heb_Hebr": "להגיב לEmma"
+   }
+  },
+  {
+   "id": "w21",
+   "text": "Search Results for “Amsterdam”",
+   "refs": {
+    "nld_Latn": "Zoekresultaten voor “Amsterdam”",
+    "deu_Latn": "Suchergebnisse für „Amsterdam“",
+    "fra_Latn": "Résultats de recherche pour « Amsterdam »",
+    "spa_Latn": "Resultados de la búsqueda de «Amsterdam»",
+    "ita_Latn": "Risultati della ricerca per “Amsterdam”",
+    "rus_Cyrl": "Результаты поиска «Amsterdam»",
+    "zho_Hans": "「Amsterdam」的搜索结果",
+    "jpn_Jpan": "“Amsterdam” の検索結果",
+    "arb_Arab": "نتائج البحث عن “Amsterdam”",
+    "hin_Deva": "“Amsterdam” के लिए खोज परिणाम",
+    "heb_Hebr": "תוצאות חיפוש עבור \"Amsterdam\" ‏"
+   }
+  },
+  {
+   "id": "w22",
+   "text": "Required fields are marked <span class=\"required\">*</span>",
+   "refs": {
+    "nld_Latn": "Vereiste velden zijn gemarkeerd met <span class=\"required\">*</span>",
+    "deu_Latn": "Erforderliche Felder sind mit <span class=\"required\">*</span> markiert",
+    "fra_Latn": "Les champs obligatoires sont indiqués avec <span class=\"required\">*</span>",
+    "spa_Latn": "Los campos obligatorios están marcados con <span class=\"required\">*</span>",
+    "ita_Latn": "I campi obbligatori sono contrassegnati <span class=\"required\">*</span>",
+    "rus_Cyrl": "Обязательные поля помечены <span class=\"required\">*</span>",
+    "zho_Hans": "必填项已用 <span class=\"required\">*</span> 标注",
+    "jpn_Jpan": "<span class=\"required\">*</span> が付いている欄は必須項目です",
+    "arb_Arab": "الحقول الإلزامية مشار إليها بـ <span class=\"required\">*</span>",
+    "hin_Deva": "ज़रूरी फ़ील्ड <span class=\"required\">*</span> से चिह्नित हैं",
+    "heb_Hebr": "שדות החובה מסומנים <span class=\"required\">*</span>"
+   }
+  },
+  {
+   "id": "w23",
+   "text": "Your email address will not be published.",
+   "refs": {
+    "nld_Latn": "Je e-mailadres wordt niet gepubliceerd.",
+    "deu_Latn": "Deine E-Mail-Adresse wird nicht veröffentlicht.",
+    "fra_Latn": "Votre adresse e-mail ne sera pas publiée.",
+    "spa_Latn": "Tu dirección de correo electrónico no será publicada.",
+    "ita_Latn": "Il tuo indirizzo email non sarà pubblicato.",
+    "rus_Cyrl": "Ваш адрес email не будет опубликован.",
+    "zho_Hans": "您的邮箱地址不会被公开。",
+    "jpn_Jpan": "メールアドレスが公開されることはありません。",
+    "arb_Arab": "لن يتم نشر عنوان بريدك الإلكتروني.",
+    "hin_Deva": "आपका ईमेल पता प्रकाशित नहीं किया जाएगा।",
+    "heb_Hebr": "האימייל לא יוצג באתר."
+   }
+  },
+  {
+   "id": "w24",
+   "text": "Save my name, email, and website in this browser for the next time I comment.",
+   "refs": {
+    "nld_Latn": "Mijn naam, e-mail en site opslaan in deze browser voor de volgende keer wanneer ik een reactie plaats.",
+    "deu_Latn": "Name, E-Mail-Adresse und Website in diesem Browser für meinen nächsten Kommentar speichern.",
+    "fra_Latn": "Enregistrer mon nom, mon e-mail et mon site dans le navigateur pour mon prochain commentaire.",
+    "spa_Latn": "Guarda mi nombre, correo electrónico y web en este navegador para la próxima vez que comente.",
+    "ita_Latn": "Salva il mio nome, email e sito web in questo browser per la prossima volta che commento.",
+    "rus_Cyrl": "Сохранить моё имя, email и адрес сайта в этом браузере для последующих моих комментариев.",
+    "zho_Hans": "在此浏览器中保存我的显示名称、邮箱地址和网站地址，以便下次评论时使用。",
+    "jpn_Jpan": "次回のコメントで使用するためブラウザーに自分の名前、メールアドレス、サイトを保存する。",
+    "arb_Arab": "احفظ اسمي، بريدي الإلكتروني، والموقع الإلكتروني في هذا المتصفح لاستخدامها المرة المقبلة في تعليقي.",
+    "hin_Deva": "अगली बार जब मैं टिप्पणी करूँ, तो उसके लिए इस ब्राउज़र में मेरा नाम, ईमेल और वेबसाइट सेव करें।",
+    "heb_Hebr": "שמור בדפדפן זה את השם, האימייל והאתר שלי לפעם הבאה שאגיב."
+   }
+  },
+  {
+   "id": "w25",
+   "text": "You must be <a href=\"https://example.com/login\">logged in</a> to post a comment.",
+   "refs": {
+    "nld_Latn": "Je moet <a href=\"https://example.com/login\"> ingelogd zijn op</a> om een reactie te plaatsen.",
+    "deu_Latn": "Du musst <a href=\"https://example.com/login\">angemeldet</a> sein, um einen Kommentar abzugeben.",
+    "fra_Latn": "Vous devez <a href=\"https://example.com/login\">vous connecter</a> pour publier un commentaire.",
+    "spa_Latn": "Lo siento, debes estar <a href=\"https://example.com/login\">conectado</a> para publicar un comentario.",
+    "ita_Latn": "Devi essere <a href=\"https://example.com/login\">connesso</a> per inviare un commento.",
+    "rus_Cyrl": "Для отправки комментария вам необходимо <a href=\"https://example.com/login\">авторизоваться</a>.",
+    "zho_Hans": "要发表评论，您必须先<a href=\"https://example.com/login\">登录</a>。",
+    "jpn_Jpan": "コメントを投稿するには<a href=\"https://example.com/login\">ログイン</a>してください。",
+    "arb_Arab": "يجب أنت تكون <a href=\"https://example.com/login\">مسجل الدخول</a> لتضيف تعليقاً.",
+    "hin_Deva": "टिप्पणी पोस्ट करने के लिए आपको <a href=\"https://example.com/login\">लॉग इन</a> करना पड़ेगा।",
+    "heb_Hebr": "יש <a href=\"https://example.com/login\">להתחבר למערכת</a> כדי לכתוב תגובה."
+   }
+  },
+  {
+   "id": "w26",
+   "text": "Check your email for the confirmation link, then visit the <a href=\"https://example.com/login\">login page</a>.",
+   "refs": {
+    "nld_Latn": "Je e-mail controleren voor de bevestigingslink, bezoek vervolgens de <a href=\"https://example.com/login\">loginpagina</a>.",
+    "deu_Latn": "Überprüfe dein E-Mail-Postfach auf einen Bestätigungslink und rufe dann die <a href=\"https://example.com/login\">Anmeldeseite</a> auf.",
+    "fra_Latn": "Vérifiez vos e-mails pour le lien de confirmation puis rendez-vous sur la <a href=\"https://example.com/login\">page de connexion</a>.",
+    "spa_Latn": "Comprueba tu correo electrónico para el enlace de confirmación y, después, visita la <a href=\"https://example.com/login\">página de acceso</a>.",
+    "ita_Latn": "Controlla la tua email per il link di conferma, poi visita la <a href=\"https://example.com/login\">pagina di accesso</a>.",
+    "rus_Cyrl": "Проверьте вашу почту для ссылки с подтверждением, затем зайдите на <a href=\"https://example.com/login\">страницу входа</a>.",
+    "zho_Hans": "请在您的邮箱中查收确认链接，然后访问<a href=\"https://example.com/login\">登录页面</a>。",
+    "jpn_Jpan": "メールの確認リンクをクリックし、<a href=\"https://example.com/login\">ログインページ</a>を訪問してください。",
+    "arb_Arab": "تحقق من بريدك الإلكتروني للحصول على رابط التأكيد، ثم انتقل إلى <a href=\"https://example.com/login\">صفحة تسجيل الدخول</a>.",
+    "hin_Deva": "पुष्टि लिंक के लिए अपना ईमेल देखें, फिर <a href=\"https://example.com/login\">लॉगिन पृष्ठ</a> पर जाएँ।",
+    "heb_Hebr": "יש לבדוק את האימייל כדי ללחוץ על לינק האישור, ואז לבקר ב<a href=\"https://example.com/login\">עמוד ההתחברות</a>."
+   }
+  },
+  {
+   "id": "w27",
+   "text": "<strong>Error:</strong> The passwords do not match.",
+   "refs": {
+    "nld_Latn": "<strong>Fout:</strong> de wachtwoorden komen niet overeen.",
+    "deu_Latn": "<strong>Fehler:</strong> Die Passwörter stimmen nicht überein.",
+    "fra_Latn": "<strong>Erreur :</strong> les mots de passe ne correspondent pas.",
+    "spa_Latn": "<strong>Error:</strong> Las contraseñas no coinciden.",
+    "ita_Latn": "<strong>Errore:</strong> le password non coincidono.",
+    "rus_Cyrl": "<strong>Ошибка:</strong> Пароли не совпадают.",
+    "zho_Hans": "<strong>错误：</strong>密码不匹配。",
+    "jpn_Jpan": "<strong>エラー:</strong> パスワードが一致しません。",
+    "arb_Arab": "<strong>خطأ:</strong> كلمات المرور غير متطابقة.",
+    "hin_Deva": "<strong>त्रुटि:</strong> पासवर्ड मेल नहीं खा रहे हैं।",
+    "heb_Hebr": "<strong>שגיאה:</strong> הסיסמאות אינן תואמות."
+   }
+  },
+  {
+   "id": "w28",
+   "text": "<strong>Error:</strong> Your password reset link has expired. Please request a new link below.",
+   "refs": {
+    "nld_Latn": "<strong>Fout:</strong> je wachtwoord reset link is verlopen. Vraag een nieuwe link hieronder aan.",
+    "deu_Latn": "<strong>Fehler:</strong> Der Link zum Zurücksetzen des Passwortes ist abgelaufen. Bitte fordere unten einen neuen Link an.",
+    "fra_Latn": "<strong>Erreur :</strong> votre lien de réinitialisation de mot de passe a expiré. Veuillez demander un nouveau lien ci-dessous.",
+    "spa_Latn": "<strong>Error</strong>: Tu enlace de restablecimiento de contraseña ha caducado. Por favor, solicita a continuación un nuevo enlace.",
+    "ita_Latn": "<strong>Errore:</strong> il link per reimpostare tua password è scaduto. Richiedi un nuovo link qui sotto.",
+    "rus_Cyrl": "<strong>Ошибка:</strong> Ссылка сброса вашего пароля истекла. Запросите новую ссылку ниже.",
+    "zho_Hans": "<strong>错误：</strong>您的密码重置链接已过期，请在下方请求新链接。",
+    "jpn_Jpan": "<strong>エラー:</strong> パスワードリセットリンクの期限が切れています。以下で新しいリンクをリクエストしてください。",
+    "arb_Arab": "<strong>خطأ:</strong> انتهت صلاحية رابط إعادة تعيين كلمة المرور. الرجاء طلب رابط جديد أدناه.",
+    "hin_Deva": "<strong>त्रुटि:</strong> आपका पासवर्ड रीसेट लिंक समाप्त हो गया है। कृपया नीचे एक नए लिंक का अनुरोध करें।",
+    "heb_Hebr": "<strong>שגיאה:</strong> פג תוקף הקישור לאיפוס הסיסמה. ניתן לקבל קישור חדש בהמשך."
+   }
+  },
+  {
+   "id": "w29",
+   "text": "<strong>Error:</strong> Cookies are blocked or not supported by your browser. You must <a href=\"https://example.com/cookies\">enable cookies</a> to use WordPress.",
+   "refs": {
+    "nld_Latn": "<strong>Fout:</strong> cookies worden geblokkeerd of niet ondersteund door je browser. Je moet <a href=\"https://example.com/cookies\">cookies inschakelen</a> om WordPress te kunnen gebruiken.",
+    "deu_Latn": "<strong>Fehler:</strong> Cookies sind gesperrt oder werden von deinem Browser nicht unterstützt. Du musst <a href=\"https://example.com/cookies\">Cookies aktivieren</a>, um WordPress verwenden zu können.",
+    "fra_Latn": "<strong>Erreur :</strong> les cookies sont bloqués ou ne sont pas reconnus par votre navigateur. Vous devez <a href=\"https://example.com/cookies\">activer les cookies</a> pour utiliser WordPress.",
+    "spa_Latn": "<strong>Error</strong>: las cookies están bloqueadas o no permitidas por tu navegador. Para usar WordPress, debes <a href=\"https://example.com/cookies\">permitir las cookies</a>.",
+    "ita_Latn": "<strong>Errore:</strong> i cookie sono bloccati o non supportati dal tuo browser. Per utilizzare WordPress devi <a href=\"https://example.com/cookies\">abilitare i cookie</a>.",
+    "rus_Cyrl": "<strong>Ошибка</strong>: Cookies либо заблокированы, либо не поддерживаются вашим браузером. Чтобы использовать WordPress, нужно <a href=\"https://example.com/cookies\">разрешить cookies</a>.",
+    "zho_Hans": "<strong>错误：</strong>Cookies 被阻止或者您的浏览器不支持。要使用 WordPress，您必须<a href=\"https://example.com/cookies\">启用 cookies</a>。",
+    "jpn_Jpan": "<strong>エラー:</strong> Cookie がブロックされているか、お使いのブラウザーで未対応のようです。WordPress を使うには <a href=\"https://example.com/cookies\">Cookie を有効化</a>する必要があります。",
+    "arb_Arab": "<strong>خطأ:</strong> ملفات الكوكيز محظورة أو غير مدعومة من قبل متصفحك. يجب عليك <a href=\"https://example.com/cookies\">تفعيل الكوكيز</a> لاستخدام ووردبريس.",
+    "hin_Deva": "<strong>त्रुटि:</strong> कुकी ब्लॉक हैं या आपके ब्राउज़र में सपोर्टेड नहीं हैं। वर्डप्रेस का उपयोग करने के लिए आपको <a href=\"https://example.com/cookies\">कुकी सक्षम</a> करनी होंगी।",
+    "heb_Hebr": "<strong>שגיאה:</strong> העוגיות חסומות או לא נתמכות על ידי הדפדפן. יש <a href=\"https://example.com/cookies\">להפעיל עוגיות</a> כדי להשתמש בוורדפרס."
+   }
+  },
+  {
+   "id": "w30",
+   "text": "Please verify that the <strong>administration email</strong> for this website is still correct.",
+   "refs": {
+    "nld_Latn": "Bevestig dat het <strong>beheerders e-mailadres</strong> voor deze site nog steeds klopt.",
+    "deu_Latn": "Bitte überprüfe, ob die <strong>administrative E-Mail-Adresse</strong> für diese Website noch korrekt ist.",
+    "fra_Latn": "Veuillez vérifier que <strong>l’e-mail d’administration</strong> pour ce site est toujours correct.",
+    "spa_Latn": "Por favor, verifica que sigue siendo correcto el <strong>correo electrónico de administración</strong> de esta web.",
+    "ita_Latn": "Verifica che l'<strong>email di amministrazione</strong> di questo sito sia ancora corretta.",
+    "rus_Cyrl": "Пожалуйста, проверьте, корректен ли <strong>email администратора</strong> для этого сайта.",
+    "zho_Hans": "请确认此站点的<strong>管理员邮箱地址</strong>仍然正确。",
+    "jpn_Jpan": "このサイトの<strong>管理者メールアドレス</strong>が、現在も正しいことを確認してください。",
+    "arb_Arab": "يرجى التحقق من أنّ <strong>البريد الإلكتروني للإدارة</strong> لهذا الموقع لا يزال صحيحًا.",
+    "hin_Deva": "कृपया जाँच लें कि इस वेबसाइट का <strong>एडमिन ईमेल</strong> अब भी सही है।",
+    "heb_Hebr": "נא לאשר ש<strong>אימייל המנהל</strong> של אתר זה עדיין נכון."
+   }
+  },
+  {
+   "id": "w31",
+   "text": "Your comment is awaiting moderation. This is a preview; your comment will be visible after it has been approved.",
+   "refs": {
+    "nld_Latn": "Je reactie is in afwachting van moderatie. Dit is een voorbeeld; je reactie wordt zichtbaar nadat deze is goedgekeurd.",
+    "deu_Latn": "Dein Kommentar wartet auf Freischaltung. Dies ist eine Vorschau. Dein Kommentar wird sichtbar, nachdem er freigegeben wurde.",
+    "fra_Latn": "Votre commentaire est en attente de modération. Ceci est un aperçu, votre commentaire sera visible après sa validation.",
+    "spa_Latn": "Tu comentario está pendiente de moderación. Esto es una vista previa; tu comentario será visible cuando se haya aprobado.",
+    "ita_Latn": "Il tuo commento è in attesa di moderazione. Questa è un'anteprima; il tuo commento sarà visibile dopo esser stato approvato.",
+    "rus_Cyrl": "Ваш комментарий ожидает одобрения. Это его предварительный просмотр, комментарий станет видимым для всех после его одобрения.",
+    "zho_Hans": "您的评论正在等待审核。此为预览，您的评论将在获得批准后显示。",
+    "jpn_Jpan": "あなたのコメントは管理者の承認待ちです。これはプレビューで、コメントは承認後に表示されます。",
+    "arb_Arab": "تعليقك في انتظار المراجعة. هذه معاينة؛ سيكون تعليقك مرئيًا بعد الموافقة عليه.",
+    "hin_Deva": "आपकी टिप्पणी मॉडरेशन की प्रतीक्षा में है। यह एक प्रीव्यू है; आपकी टिप्पणी स्वीकृत होने के बाद दिखाई देगी।",
+    "heb_Hebr": "התגובה ממתינה לאישור. זוהי תצוגה מקדימה, התגובה תהיה גלויה לאחר אישורה."
+   }
+  },
+  {
+   "id": "w32",
+   "text": "Your session has expired. Please log in to continue where you left off.",
+   "refs": {
+    "nld_Latn": "Je sessie is verlopen. Log opnieuw in om verder te gaan waar je gebleven was.",
+    "deu_Latn": "Deine Sitzung ist abgelaufen. Bitte melde dich an, um fortzufahren.",
+    "fra_Latn": "Votre session a expiré. Veuillez vous reconnecter pour reprendre à la dernière page visitée.",
+    "spa_Latn": "Tu sesión ha caducado. Por favor, accede de nuevo para continuar donde lo dejaste.",
+    "ita_Latn": "La sessione è scaduta. Accedi di nuovo per continuare da dove eri rimasto.",
+    "rus_Cyrl": "Ваша сессия истекла. Пожалуйста, авторизуйтесь снова, чтобы продолжить работу.",
+    "zho_Hans": "您的会话已过期，请登录来继续您的工作。",
+    "jpn_Jpan": "セッションの有効期限が切れています。前回行った操作の時点からまた続けるにはログインしてください。",
+    "arb_Arab": "انتهت جلسة العمل الخاصة بك. الرجاء تسجيل الدخول للاستمرار من المكان الذي غادرته.",
+    "hin_Deva": "आपका सत्र समाप्त हो गया है। जहाँ आपने छोड़ा था वहीं से जारी रखने के लिए कृपया लॉग इन करें।",
+    "heb_Hebr": "פג תוקף ה-Session. נא להתחבר כדי להמשיך מאיפה שהפסקת."
+   }
+  },
+  {
+   "id": "w33",
+   "text": "Please enter your username or email address. You will receive an email message with instructions on how to reset your password.",
+   "refs": {
+    "nld_Latn": "Voer je gebruikersnaam of e-mailadres in. Je ontvangt een e-mailbericht met instructies over hoe je je wachtwoord kunt resetten.",
+    "deu_Latn": "Bitte gib deinen Benutzernamen oder deine E-Mail-Adresse ein. Du erhältst eine E-Mail mit Anweisungen, wie du dein Passwort zurücksetzen kannst.",
+    "fra_Latn": "Veuillez saisir votre identifiant ou votre adresse e-mail. Vous recevrez un e-mail contenant les instructions vous permettant de réinitialiser votre mot de passe.",
+    "spa_Latn": "Por favor, introduce tu nombre de usuario o dirección de correo electrónico. Recibirás un mensaje de correo electrónico con instrucciones sobre cómo restablecer tu contraseña.",
+    "ita_Latn": "Inserisci il tuo nome utente o il tuo indirizzo email. Riceverai un'email con le istruzioni su come reimpostare la tua password.",
+    "rus_Cyrl": "Введите ваше имя пользователя или адрес email. Вы получите email сообщение с инструкциями по сбросу пароля.",
+    "zho_Hans": "请输入您的用户名或邮箱地址。您会收到一封包含重设密码指引的邮件。",
+    "jpn_Jpan": "ユーザー名、またはメールアドレスを入力してください。パスワードのリセット手順が記されたメールが送信されます。",
+    "arb_Arab": "الرجاء إدخال اسم المستخدم أو عنوان البريد الإلكتروني. سوف تتلقى رسالة بريد إلكتروني مع تعليمات حول كيفية إعادة تعيين كلمة المرور الخاصة بك.",
+    "hin_Deva": "कृपया अपना यूज़रनेम या ईमेल पता दर्ज करें। आपको एक ईमेल संदेश मिलेगा, जिसमें पासवर्ड रीसेट करने के निर्देश होंगे।",
+    "heb_Hebr": "נא להזין שם משתמש או כתובת אימייל. הוראות לאיפוס הסיסמה ישלחו באימייל."
+   }
+  },
+  {
+   "id": "w34",
+   "text": "This content is password protected.",
+   "refs": {
+    "nld_Latn": "Deze inhoud is beschermd met een wachtwoord.",
+    "deu_Latn": "Dieser Inhalt ist passwortgeschützt.",
+    "fra_Latn": "Ce contenu est protégé par un mot de passe.",
+    "spa_Latn": "Este contenido está protegido por contraseña.",
+    "ita_Latn": "Questo contenuto è protetto da password.",
+    "rus_Cyrl": "Это содержимое защищено паролем.",
+    "zho_Hans": "此内容受密码保护。",
+    "jpn_Jpan": "このコンテンツはパスワードで保護されています。",
+    "arb_Arab": "هذا المحتوى محمي بكلمة مرور.",
+    "hin_Deva": "यह सामग्री पासवर्ड से सुरक्षित है।",
+    "heb_Hebr": "תוכן זה מוגן בסיסמה."
+   }
+  },
+  {
+   "id": "w35",
+   "text": "It looks like nothing was found at this location. Maybe try visiting <a href=\"https://example.com/\">example.com</a> directly?",
+   "refs": {
+    "nld_Latn": "Het ziet er naar uit dat er niets gevonden is op deze locatie. Probeer <a href=\"https://example.com/\">example.com</a> direct te bezoeken?",
+    "deu_Latn": "An diesem Ort wurde nichts gefunden. Möchtest du <a href=\"https://example.com/\">example.com</a> direkt aufrufen?",
+    "fra_Latn": "Il semble qu’il n’y ait rien à cette adresse. Essayez de vous rendre directement sur <a href=\"https://example.com/\">example.com</a>.",
+    "spa_Latn": "Parece que no hay nada en esta ubicación. ¿Estás tratando de visitar <a href=\"https://example.com/\">example.com</a> directamente?",
+    "ita_Latn": "Sembra che non sia stato trovato nulla a questo indirizzo. Vuoi provare a visitare <a href=\"https://example.com/\">example.com</a> direttamente?",
+    "rus_Cyrl": "По данному адресу ничего не найдено. Попробуйте перейти на сайт <a href=\"https://example.com/\">example.com</a>.",
+    "zho_Hans": "看起来在这个位置什么都没找到，试试直接访问 <a href=\"https://example.com/\">example.com</a>？",
+    "jpn_Jpan": "ここには何も見つからないようです。直接 <a href=\"https://example.com/\">example.com</a> へ移動しますか ?",
+    "arb_Arab": "يبدو أنه لم يتم العثور على شيء في هذا الموقع. لما لا تجرّب زيارة <a href=\"https://example.com/\">example.com</a> مباشرة؟",
+    "hin_Deva": "लगता है कि इस स्थान पर कुछ नहीं मिला। शायद सीधे <a href=\"https://example.com/\">example.com</a> पर जाकर देखें?",
+    "heb_Hebr": "לא נמצא דבר במיקום זה. אולי תנסה לבקר ישירות ב-<a href=\"https://example.com/\">example.com</a>?"
+   }
+  },
+  {
+   "id": "w36",
+   "text": "Join 900+ subscribers",
+   "refs": {
+    "nld_Latn": "Word lid van 900+ abonnees",
+    "deu_Latn": "Schließe dich mehr als 900 Abonnenten an",
+    "fra_Latn": "Rejoignez plus de 900 abonnés/abonnées",
+    "spa_Latn": "Únete a más de 900 suscriptores",
+    "ita_Latn": "Unisciti a più di 900 iscritti",
+    "rus_Cyrl": "Присоединяйтесь к 900+ подписчикам",
+    "zho_Hans": "加入 900 多名订阅者的行列"
+   }
+  },
+  {
+   "id": "w37",
+   "text": "Stay in the loop with everything you need to know.",
+   "refs": {
+    "nld_Latn": "Blijf op de hoogte van alles wat je moet weten.",
+    "deu_Latn": "Bleibe auf dem Laufenden mit allem, was du wissen musst.",
+    "fra_Latn": "Restez au courant de tout ce que vous devez savoir.",
+    "spa_Latn": "Mantente al día de todo lo que necesitas saber.",
+    "ita_Latn": "Tieniti al corrente con tutto ciò che devi sapere.",
+    "rus_Cyrl": "Оставайтесь в курсе всего, что вам нужно знать.",
+    "zho_Hans": "了解您需要知道的一切。"
+   }
+  },
+  {
+   "id": "w38",
+   "text": "Subscribe to the newsletter and stay connected with our community",
+   "refs": {
+    "nld_Latn": "Abonneer je op de nieuwsbrief en blijf op de hoogte van onze community",
+    "deu_Latn": "Abonniere unseren Newsletter und bleibe mit unserer Community verbunden",
+    "fra_Latn": "Abonnez-vous à la newsletter et restez en contact avec notre communauté.",
+    "spa_Latn": "Suscríbete al boletín y mantente conectado con nuestra comunidad",
+    "ita_Latn": "Iscriviti alla newslettere e resta in collegamento con la nostra community",
+    "rus_Cyrl": "Подпишитесь на рассылку и оставайтесь на связи с нашим сообществом",
+    "zho_Hans": "订阅时事通讯，与我们的社区保持联系"
+   }
+  },
+  {
+   "id": "w39",
+   "text": "A passion for creating spaces",
+   "refs": {
+    "nld_Latn": "Een passie voor het creëren van ruimtes",
+    "deu_Latn": "Eine Leidenschaft für die Gestaltung von Räumen",
+    "fra_Latn": "Une passion pour la création d’espaces",
+    "spa_Latn": "Pasión por crear espacios",
+    "ita_Latn": "Una passione per la creazione di spazi",
+    "rus_Cyrl": "Страсть к созданию пространств",
+    "zho_Hans": "创造空间的热情"
+   }
+  },
+  {
+   "id": "w40",
+   "text": "A commitment to innovation and sustainability",
+   "refs": {
+    "nld_Latn": "Toewijding aan innovatie en duurzaamheid",
+    "deu_Latn": "Ein Engagement für Innovation und Nachhaltigkeit",
+    "fra_Latn": "Un engagement en faveur de l’innovation et de la durabilité",
+    "spa_Latn": "Compromiso con la innovación y la sostenibilidad",
+    "ita_Latn": "Un impegno verso innovazione e sostenibilità",
+    "rus_Cyrl": "Приверженность инновациям и устойчивому развитию",
+    "zho_Hans": "致力于创新和可持续发展"
+   }
+  },
+  {
+   "id": "w41",
+   "text": "Guiding your business through the project",
+   "refs": {
+    "nld_Latn": "Je bedrijf begeleiden tijdens het project",
+    "deu_Latn": "Begleitung deines Unternehmens durch das Projekt",
+    "fra_Latn": "Guider votre entreprise tout au long du projet",
+    "spa_Latn": "Guiando a tu empresa a través del proyecto",
+    "ita_Latn": "Guidare il tuo business attraverso il progetto",
+    "rus_Cyrl": "Сопровождение вашего бизнеса в рамках проекта",
+    "zho_Hans": "指导企业完成项目"
+   }
+  },
+  {
+   "id": "w42",
+   "text": "We offer flexible options, which you can adapt to the different needs of each project.",
+   "refs": {
+    "nld_Latn": "We bieden flexibele opties die je kan aanpassen aan de verschillende behoeften van elk project.",
+    "deu_Latn": "Wir bieten flexible Optionen, die du an die unterschiedlichen Bedürfnisse jedes Projekts anpassen kannst.",
+    "fra_Latn": "Nous proposons des options flexibles, que vous pouvez adapter aux différents besoins de chaque projet.",
+    "spa_Latn": "Ofrecemos opciones flexibles, que puedes adaptar a las distintas necesidades de cada proyecto.",
+    "ita_Latn": "Offriamo opzioni flessibili, che puoi adattare alle diverse necessità di ogni progetto.",
+    "rus_Cyrl": "Мы предлагаем гибкие варианты, которые вы можете адаптировать к различным потребностям каждого проекта.",
+    "zho_Hans": "我们提供灵活的选择，您可以根据每个项目的不同需求进行调整。"
+   }
+  },
+  {
+   "id": "w43",
+   "text": "Access to 20 exclusive <em>Études Articles</em> per month.",
+   "refs": {
+    "nld_Latn": "Toegang tot 20 exclusieve <em>Études artikelen</em> per maand.",
+    "deu_Latn": "Zugang zu 20 exklusiven <em>Études-Artikeln</em> pro Monat.",
+    "fra_Latn": "Accès à 20 articles exclusifs d‘<em>Études</em> par mois.",
+    "spa_Latn": "Acceso a 20 exclusivos <em>artículos de Études</em> al mes.",
+    "ita_Latn": "Accedi a 20 esclusivi articoli di <em>Études</em> ogni mese.",
+    "rus_Cyrl": "Доступ к 20 эксклюзивным <em>статьям Études</em> в месяц.",
+    "zho_Hans": "每月获取 20 篇独家 Études<em>文章</em>。"
+   }
+  },
+  {
+   "id": "w44",
+   "text": "Exclusive access to the <em>Études</em> app for iOS and Android.",
+   "refs": {
+    "nld_Latn": "Exclusieve toegang tot de <em>Études</em> app voor iOS en Android.",
+    "deu_Latn": "Exklusiver Zugriff auf die <em>Études</em>-App für iOS und Android.",
+    "fra_Latn": "Accès exclusif à l’application <em>Études</em> pour iOS et Android.",
+    "spa_Latn": "Acceso exclusivo a la aplicación <em>Études</em> para iOS y Android.",
+    "ita_Latn": "Accesso esclusivo all'app <em>Études</em> per iOS e Android.",
+    "rus_Cyrl": "Эксклюзивный доступ к приложению <em>Études</em> для iOS и Android.",
+    "zho_Hans": "独家使用 iOS 和 Android 版<em>Études</em>应用程序。"
+   }
+  },
+  {
+   "id": "w45",
+   "text": "“Études has saved us thousands of hours of work and has unlocked insights we never thought possible.”",
+   "refs": {
+    "nld_Latn": "\"Études heeft ons duizenden uren werk bespaard en inzichten opgeleverd die we nooit voor mogelijk hadden gehouden.\"",
+    "deu_Latn": "„Études hat uns Tausende von Arbeitsstunden erspart und uns Einblicke verschafft, die wir nie für möglich gehalten hätten.“",
+    "fra_Latn": "« Études nous a fait gagner des milliers d’heures de travail et a révélé des perspectives auxquelles nous n’aurions jamais pensé possible. »",
+    "spa_Latn": "\"Études nos ha ahorrado miles de horas de trabajo y ha desbloqueado perspectivas que nunca creímos posibles\".",
+    "ita_Latn": "“Études ci ha fatto risparmiare migliaia di ore di lavoro, dandoci accesso a prospettive che finora non avevamo mai considerato possibili.”",
+    "rus_Cyrl": "«Études сэкономили нам тысячи часов работы и открыли новые идеи, которые мы никогда не считали возможными.»",
+    "zho_Hans": "\"Études 为我们节省了数千小时的工作时间，并让我们获得了从未想到过的洞察力\"。"
+   }
+  },
+  {
+   "id": "w46",
+   "text": "<em>Études</em> is not confined to the past—we are passionate about the cutting edge designs shaping our world today.",
+   "refs": {
+    "nld_Latn": "<em>Études</em> beperkt zich niet tot het verleden - wij zijn gepassioneerd door de baanbrekende ontwerpen die onze wereld vandaag de dag vormgeven.",
+    "deu_Latn": "<em>Études</em> ist nicht auf die Vergangenheit beschränkt – wir interessieren uns leidenschaftlich für die modernsten Designs, die unsere Welt heute prägen.",
+    "fra_Latn": "<em>Études</em> ne se limite pas au passé - nous sommes passionnés par les conceptions d’avant-garde qui façonnent le monde d’aujourd’hui.",
+    "spa_Latn": "<em>Études</em> no se limita al pasado: nos apasionan los diseños de vanguardia que dan forma a nuestro mundo actual.",
+    "ita_Latn": "<em>Études</em> non è confinata nel passato—abbiamo una passione per i design all'avanguardia che danno forma al nostro mondo oggi.",
+    "rus_Cyrl": "<em>Études</em> не ограничивается прошлым — мы увлечены передовыми разработками, формирующими наш мир сегодня.",
+    "zho_Hans": "<em>Études</em>不拘泥于过往，而是全情投入塑造当今的顶尖设计。"
+   }
+  },
+  {
+   "id": "w47",
+   "text": "I’m <em>Leia Acosta</em>, a passionate photographer who finds inspiration in capturing the fleeting beauty of life.",
+   "refs": {
+    "nld_Latn": "Ik ben <em>Leia Acosta</em>, een gepassioneerde fotografe die inspiratie vindt in het vastleggen van de vluchtige schoonheid van het leven.",
+    "deu_Latn": "Ich bin <em>Leia Acosta</em>, eine leidenschaftliche Fotografin, die sich davon inspirieren lässt, die flüchtige Schönheit des Lebens festzuhalten.",
+    "fra_Latn": "Je suis <em>Leia Acosta</em>, une photographe passionnée qui trouve son inspiration en capturant la beauté éphémère de la vie.",
+    "spa_Latn": "Soy <em>Leia Acosta</em>, una fotógrafa apasionada que encuentra inspiración en capturar la belleza fugaz de la vida.",
+    "ita_Latn": "Sono <em>Leia Acosta</em>, un'appassionata fotografa che trova ispirazione dal catturare la fuggevole bellezza della vita.",
+    "rus_Cyrl": "Я <em>Лея Акоста</em>, страстный фотограф, которая находит вдохновение в съемке мимолетной красоты жизни.",
+    "zho_Hans": "我是<em>莱亚</em>，一位充满热情的摄影师，从捕捉转瞬即逝的生命之美中寻找灵感。"
+   }
+  },
+  {
+   "id": "w48",
+   "text": "I write about finance, management and economy, my book “Money Studies” is out now.",
+   "refs": {
+    "nld_Latn": "Ik schrijf over financiën, management en economie, mijn boek \"Money Studies\" is nu uit.",
+    "deu_Latn": "Ich schreibe über Finanzen, Management und Wirtschaft, mein Buch „Money Studies“ ist jetzt erschienen.",
+    "fra_Latn": "J’écris sur la finance, la gestion et l’économie, mon livre intitulé « Money Studies » est maintenant disponible.",
+    "spa_Latn": "Escribo acerca de finanzas, gestión y economía, mi libro \"Money Studies\" ya está a la venta.",
+    "ita_Latn": "Scrivo di finanza, management ed economia, il mio libro “Money Studies” è appena stato pubblicato.",
+    "rus_Cyrl": "Я пишу о финансах, менеджменте и экономике, сейчас вышла моя книга «Money Studies».",
+    "zho_Hans": "我的著作《Money Studies》已经出版。"
+   }
+  },
+  {
+   "id": "w49",
+   "text": "With meticulous attention to detail and a commitment to excellence, we create spaces that inspire, elevate, and enrich the lives of those who inhabit them.",
+   "refs": {
+    "nld_Latn": "Met nauwgezette aandacht voor detail en een streven naar uitmuntendheid creëren we ruimtes die inspireren, verheffen en het leven verrijken van degenen die erin wonen.",
+    "deu_Latn": "Mit viel Liebe zum Detail und einem Streben nach Exzellenz schaffen wir Räume, die das Leben der Menschen, die sie bewohnen, inspirieren, aufwerten und bereichern.",
+    "fra_Latn": "Avec une attention méticuleuse aux détails et un engagement envers l’excellence, nous créons des espaces qui inspirent, élèvent et enrichissent la vie de ceux qui les habitent.",
+    "spa_Latn": "Con una meticulosa atención al detalle y un compromiso con la excelencia, creamos espacios que inspiran, elevan y enriquecen la vida de quienes los habitan.",
+    "ita_Latn": "Con meticolosa attenzione ai dettagli e una devozione all'eccellenza, creiamo spazi che ispirano, elevano e arricchiscono le vite di chi li abita.",
+    "rus_Cyrl": "С тщательным вниманием к деталям и стремлением к совершенству мы создаем пространства, которые вдохновляют, возвышают и обогащают жизнь тех, кто их населяет.",
+    "zho_Hans": "凭借对细节的一丝不苟和精益求精的承诺，我们创造的空间能够激发、提升和丰富居住者的生活。"
+   }
+  },
+  {
+   "id": "w50",
+   "text": "Our comprehensive suite of professional services caters to a diverse clientele, ranging from homeowners to commercial developers.",
+   "refs": {
+    "nld_Latn": "Ons uitgebreide pakket van professionele diensten richt zich op een gevarieerde klantenkring, variërend van huiseigenaren tot commerciële ontwikkelaars.",
+    "deu_Latn": "Unser umfassendes Angebot an professionellen Dienstleistungen richtet sich an einen breit gefächerten Kundenkreis, der von Hausbesitzern bis hin zu gewerblichen Bauträgern reicht.",
+    "fra_Latn": "Notre gamme complète de services professionnels s’adresse à une clientèle diversifiée, allant des propriétaires aux promotrices ou promoteurs commerciaux.",
+    "spa_Latn": "Nuestro amplio conjunto de servicios profesionales atiende a una clientela diversa, desde propietarios de viviendas hasta promotores comerciales.",
+    "ita_Latn": "La nostra gamma completa di servizi professionali si rivolge a una clientela eterogenea, che va dai proprietari di case agli operatori commerciali.",
+    "rus_Cyrl": "Наш комплексный набор профессиональных услуг обслуживает самую разную клиентуру: от домовладельцев до коммерческих застройщиков.",
+    "zho_Hans": "我们的专业服务包罗万象，可满足从业主到商业开发商等不同客户的需求。"
+   }
+  },
+  {
+   "id": "w51",
+   "text": "Études offers comprehensive consulting, management, design, and research solutions. Every architectural endeavor is an opportunity to shape the future.",
+   "refs": {
+    "nld_Latn": "Études biedt uitgebreide oplossingen op het gebied van advies, management, ontwerp en onderzoek. Elke architectonische inspanning is een kans om de toekomst vorm te geven.",
+    "deu_Latn": "Études bietet umfassende Beratungs-, Management-, Design- und Forschungslösungen. Jedes architektonische Vorhaben ist eine Chance, die Zukunft zu gestalten.",
+    "fra_Latn": "Études propose des solutions complètes de conseil, de gestion, de conception et de recherche. Chaque projet d’architecture est une opportunité de façonner l’avenir.",
+    "spa_Latn": "Études ofrece soluciones integrales de consultoría, gestión, diseño e investigación. Cada esfuerzo arquitectónico es una oportunidad para dar forma al futuro.",
+    "ita_Latn": "Études offre soluzioni complete di consulenza, gestione, progettazione e ricerca. Ogni progetto architettonico è un'opportunità per plasmare il futuro.",
+    "rus_Cyrl": "Études предлагает комплексные решения в области консалтинга, управления, дизайна и исследований. Каждое архитектурное начинание — это возможность формировать будущее.",
+    "zho_Hans": "Études 提供全面的咨询、管理、设计和研究解决方案。每一项建筑工作都是塑造未来的机会。"
+   }
+  },
+  {
+   "id": "w52",
+   "text": "The page you are looking for does not exist, or it has been moved. Please try searching using the form below.",
+   "refs": {
+    "nld_Latn": "De pagina die je zoekt bestaat niet of is verplaatst. Probeer te zoeken met behulp van het onderstaand formulier.",
+    "deu_Latn": "Die gesuchte Seite existiert nicht oder sie wurde verschoben. Bitte verwende das untenstehende Suchformular.",
+    "fra_Latn": "La page que vous recherchez n’existe pas ou a été déplacée. Veuillez essayer de rechercher à l’aide du formulaire ci-dessous.",
+    "spa_Latn": "La página que buscas no existe o se ha movido. Intenta buscarla utilizando el siguiente formulario.",
+    "ita_Latn": "La pagina che stai cercando non esiste o è stata spostata. Prova con una nuova ricerca usando il modulo qui sotto.",
+    "rus_Cyrl": "Страница, которую вы ищете, не существует или была перемещена. Пожалуйста, попробуйте выполнить поиск, используя форму ниже.",
+    "zho_Hans": "您要查找的页面不存在，或已被移动。请尝试使用下面的表格进行搜索。"
+   }
+  },
+  {
+   "id": "w53",
+   "text": "No posts were found.",
+   "refs": {
+    "nld_Latn": "Er zijn geen berichten gevonden.",
+    "deu_Latn": "Es wurden keine Beiträge gefunden.",
+    "fra_Latn": "Aucune publication n’a été trouvée.",
+    "spa_Latn": "No se han encontrado entradas.",
+    "ita_Latn": "Nessun articolo è stato trovato.",
+    "rus_Cyrl": "Записи не найдены.",
+    "zho_Hans": "没有被发现的文章。"
+   }
+  },
+  {
+   "id": "w54",
+   "text": "Useful Links",
+   "refs": {
+    "nld_Latn": "Bruikbare links",
+    "deu_Latn": "Nützliche Links",
+    "fra_Latn": "Liens utiles",
+    "spa_Latn": "Enlaces útiles",
+    "ita_Latn": "Link utili",
+    "rus_Cyrl": "Полезные ссылки",
+    "zho_Hans": "有用的链接"
+   }
+  },
+  {
+   "id": "w55",
+   "text": "Search the website",
+   "refs": {
+    "nld_Latn": "Zoek op deze site",
+    "deu_Latn": "Die Website durchsuchen",
+    "fra_Latn": "Rechercher sur ce site",
+    "spa_Latn": "Busca en la web",
+    "ita_Latn": "Cerca nel sito web",
+    "rus_Cyrl": "Поиск по сайту",
+    "zho_Hans": "搜索本站"
+   }
+  }
+ ]
+}

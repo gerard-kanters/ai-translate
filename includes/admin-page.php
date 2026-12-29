@@ -459,7 +459,8 @@ function warm_cache_batch($post_id, $base_path, $lang_codes)
             if (stripos($response_body, '<title>404') !== false || 
                 stripos($response_body, 'page not found') !== false ||
                 stripos($response_body, 'Fatal error') !== false ||
-                stripos($response_body, 'Parse error') !== false) {
+                stripos($response_body, 'Parse error') !== false ||
+                \AITranslate\AI_OB::is_error_response($response_body)) {
                 $is_error_page = true;
             }
         }

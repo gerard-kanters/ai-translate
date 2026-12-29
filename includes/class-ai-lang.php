@@ -7,6 +7,9 @@ namespace AITranslate;
  */
 final class AI_Lang
 {
+    /** How long the language preference cookie lives, in seconds. */
+    public const COOKIE_LIFETIME = 365 * DAY_IN_SECONDS;
+
     /** @var string|null */
     private static $current;
 
@@ -153,7 +156,7 @@ final class AI_Lang
         $sentLang = $lang;
 
         $secure = is_ssl();
-        $expire = time() + 30 * DAY_IN_SECONDS;
+        $expire = time() + self::COOKIE_LIFETIME;
         
         // Determine domain - use COOKIE_DOMAIN if set, otherwise derive from HTTP_HOST
         $domain = '';

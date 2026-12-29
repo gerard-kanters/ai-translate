@@ -390,7 +390,7 @@ add_action('wp_footer', function() {
                 if (lang) {
                     var host = window.location.hostname;
                     var cookieDomain = (host.indexOf('.') !== -1 && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) ? '.' + host : '';
-                    var cookieStr = 'ai_translate_lang=' + encodeURIComponent(lang) + '; path=/; max-age=2592000; SameSite=Lax; Secure';
+                    var cookieStr = 'ai_translate_lang=' + encodeURIComponent(lang) + '; path=/; max-age=<?php echo (int) \AITranslate\AI_Lang::COOKIE_LIFETIME; ?>; SameSite=Lax; Secure';
                     if (cookieDomain) { cookieStr += '; domain=' + cookieDomain; }
                     document.cookie = cookieStr;
                     // Also clear any cookie set without domain (plain hostname) to avoid duplicates

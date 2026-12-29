@@ -1332,7 +1332,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
                             updateCacheUI(langCode);
                             setTimeout(function () {
-                                window.location.reload();
+                                // Waits for a running Warm Cache, which a reload would abort.
+                                if (typeof window.aiTranslateReloadCacheTab === 'function') {
+                                    window.aiTranslateReloadCacheTab();
+                                } else {
+                                    window.location.reload();
+                                }
                             }, 3000);
                         } else {
                             var errorMsg = 'Error clearing cache';

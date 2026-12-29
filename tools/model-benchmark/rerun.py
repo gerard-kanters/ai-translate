@@ -13,6 +13,9 @@ the other 22 languages. The sample is new (48 sentences per language instead of 
   python rerun.py judge        judges the zh/ja/ko translations
   python rerun.py report       prints and stores the results
 
+The judges are the largest cost and are optional: report also works for models without judge scores. It
+then ranks every model on the 22 other languages only.
+
 Results and cache: /root/benchmark-out/rerun (everything resumes).
 """
 import argparse
@@ -46,13 +49,14 @@ MODELS = [
     ('openrouter', 'openai/gpt-5.6-luna'),
     ('openrouter', 'openai/gpt-4.1-mini'),
     ('openrouter', 'anthropic/claude-haiku-5.5'),
+    ('openrouter', 'deepseek/deepseek-v4.1-flash-1214'),
     ('deepseek', 'deepseek-flash'),
     ('deepseek', 'deepseek-v4-pro'),
     ('groq', 'openai/gpt-oss-120b'),
     ('groq', 'qwen/qwen3.8-27b'),
     ('groq', 'openai/gpt-oss-20b'),
 ]
-CONC = {'openrouter': 8, 'deepseek': 6, 'groq': 3}
+CONC = {'openrouter': 8, 'deepseek': 6, 'groq': 3, 'anthropic': 4}
 OR_BASE = b.PROVIDERS['openrouter']['base']
 _lock = threading.Lock()
 _cache = {}
@@ -168,13 +172,16 @@ def run_translate(job, budget):
     return 0
 
 
-def cmd_translate(args):
-    jobs = translate_jobs()
+def run_jobs(jobs, args):
     print('%d translation calls, %d cached, spent $%.2f, budget $%.2f' % (
         len(jobs), sum(1 for j in jobs if j['key'] in _cache), spent(), args.budget), flush=True)
     with ThreadPoolExecutor(args.workers) as ex:
         skipped = sum(ex.map(lambda j: run_translate(j, args.budget), jobs))
     print('translate done, skipped for budget: %d, spent $%.2f' % (skipped, spent()))
+
+
+def cmd_translate(args):
+    run_jobs(translate_jobs(), args)
 
 
 # ---------------------------------------------------------------- judging
@@ -399,37 +406,42 @@ def cmd_report(args):
                          secs=statistics.median(r['secs'] for r in ok) if ok else None,
                          think=statistics.mean(r.get('think', 0) for r in ok) if ok else 0, flags=flags,
                          judge_means={j: (statistics.mean(v) if v else None) for j, v in per_judge.items()}))
-    rows = [r for r in rows if r['cjk_mean'] is not None]
     if not rows:
         sys.exit('Nothing to report yet')
 
     def z(vals):
         m, sd = statistics.mean(vals), statistics.pstdev(vals) or 1
         return [(v - m) / sd for v in vals]
-    z22, zc = z([r['q22'] for r in rows]), z([r['cjk_mean'] for r in rows])
-    for r, a, c in zip(rows, z22, zc):
-        r['index'] = 0.85 * a + 0.15 * c  # CJK is 6 of 40 language weights
+    z22 = z([r['q22'] for r in rows])
+    if all(r['cjk_mean'] is not None for r in rows):
+        for r, a, c in zip(rows, z22, z([r['cjk_mean'] for r in rows])):
+            r['index'] = 0.85 * a + 0.15 * c  # CJK is 6 of 40 language weights
+    else:
+        print('Not every model has judge scores (shown as 0): index is based on q22 only')
+        for r, a in zip(rows, z22):
+            r['index'] = a
     rows.sort(key=lambda r: -r['index'])
     print('Round 2: new sample of 48 sentences per language. q22 = chrF++ over the 22 other languages; CJK = judge score 0-100')
     print('%-10s %-32s %5s | %4s %4s %4s %5s | %5s %5s %6s %5s %5s %6s' % (
         'provider', 'model', 'q22', 'zh', 'ja', 'ko', 'CJK', 'fail%', 'fid', '$/1000', 'secs', 'think', 'index'))
     for r in rows:
         print('%-10s %-32s %5.1f | %4.0f %4.0f %4.0f %5.0f | %5.1f %5.2f %6.3f %5.1f %5.0f %+6.2f' % (
-            r['prov'], r['model'], r['q22'], r['cjk']['zh'] or 0, r['cjk']['ja'] or 0, r['cjk']['ko'] or 0, r['cjk_mean'],
+            r['prov'], r['model'], r['q22'], r['cjk']['zh'] or 0, r['cjk']['ja'] or 0, r['cjk']['ko'] or 0, r['cjk_mean'] or 0,
             r['fail'] * 100, r['fid'], r['cost_per_1000'] or 0, r['secs'] or 0, r['think'], r['index']))
     print('\nCJK judge means per judge (a judge scoring its own family high is a bias signal):')
-    for r in rows:
+    judged = [r for r in rows if r['cjk_mean'] is not None]
+    for r in judged:
         print('  %-32s ' % r['model'] + '  '.join('%s %.0f' % (j.split('/')[-1], v or 0) for j, v in r['judge_means'].items())
               + ('   flags: %s' % r['flags'] if r['flags'] else ''))
     # judge agreement: Spearman on (model, language) means
     pts = {j: [] for j in JUDGES}
-    for r in rows:
+    for r in judged:
         for t in CJK:
             for j in JUDGES:
                 vals = [v[j][0] for k, v in js.items() if k[0] == r['prov'] and k[1] == r['model'] and k[2] == t and j in v]
                 pts[j].append(statistics.mean(vals) if vals else 0)
     print('\nJudge agreement (Spearman over model x language means):')
-    for i, a in enumerate(JUDGES):
+    for i, a in enumerate(JUDGES if len(judged) > 1 else []):
         for c in JUDGES[i + 1:]:
             print('  %s vs %s: %.2f' % (a.split('/')[-1], c.split('/')[-1], spearman(pts[a], pts[c])))
     json.dump(rows, open(os.path.join(OUT, 'report.json'), 'w'), indent=1)

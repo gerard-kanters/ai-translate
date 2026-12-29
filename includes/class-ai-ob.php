@@ -481,6 +481,12 @@ final class AI_OB
                 }
             }
 
+            // Versions up to 2.4.9 could store the WordPress error screen as a translated page.
+            if ($cached !== false && self::is_error_response($cached)) {
+                AI_Cache::delete($key);
+                $cached = false;
+            }
+
             // A page that was stored while the API failed holds the default-language text.
             // Throw it away so the page is translated again instead of until the cache expires.
             if ($cached !== false && self::looks_untranslated($cached, $html)) {
@@ -492,6 +498,13 @@ final class AI_OB
                 $processing = false;
                 return $this->serve_cached($cached, $html);
             }
+        }
+
+        // PHP or WordPress failed while rendering this page. The error is temporary; a stored
+        // translation of it would be served as a normal page until the cache expires.
+        if (self::is_error_response($html, (int) http_response_code())) {
+            $processing = false;
+            return $html;
         }
 
         // Implement cache locking to prevent race conditions from concurrent requests
@@ -960,6 +973,7 @@ final class AI_OB
         if ($stale !== false
             && stripos($stale, '</body>') !== false
             && stripos($stale, '</html>') !== false
+            && !self::is_error_response($stale)
             && !self::looks_untranslated($stale, $html)
         ) {
             return $this->serve_cached($stale, $html);
@@ -1014,6 +1028,21 @@ final class AI_OB
         return (string) preg_replace_callback('/<\/head>/i', static function ($mm) use ($meta) {
             return $meta . "\n" . $mm[0];
         }, $html, 1);
+    }
+
+    /**
+     * Whether the HTML is an error response instead of the requested page.
+     *
+     * After a fatal error WordPress appends its error screen to the part of the page that was
+     * already rendered, so the result is complete HTML that passes the structure checks.
+     *
+     * @param string $html
+     * @param int    $status HTTP status of the response; 0 when unknown.
+     * @return bool
+     */
+    public static function is_error_response($html, int $status = 0): bool
+    {
+        return $status >= 500 || strpos((string) $html, '<div class="wp-die-message">') !== false;
     }
 
     /**

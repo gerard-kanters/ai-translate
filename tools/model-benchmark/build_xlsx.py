@@ -76,7 +76,8 @@ for key, label in PROVIDERS:
         screen.append(dict(label=label, **s))
 
 # ------------------------------------------------------------------ round 2 data
-r2 = json.load(open(os.path.join(DATA, 'rerun', 'report.json')))
+# The workbook combines both scores, so it shows judged models only.
+r2 = [r for r in json.load(open(os.path.join(DATA, 'rerun', 'report.json'))) if r['cjk_mean'] is not None]
 rerun.load_cache()
 R2_NOTES = {
     ('openrouter', 'google/gemini-3.1-flash-lite'): 'Beste in beide rondes, snelst, denkt niet.',

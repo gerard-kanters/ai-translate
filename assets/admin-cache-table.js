@@ -16,38 +16,133 @@ jQuery(document).ready(function($) {
 
     /**
      * Show a message on the page instead of a browser dialog. Uses its own class rather than
-     * WordPress's .notice, which some sites hide with CSS. The message of an action that reloads
-     * the page afterwards is kept in sessionStorage and shown once the page has loaded.
+     * WordPress's .notice, which some sites hide with CSS. Replaces the messages already shown,
+     * unless keep is set.
      */
-    function notify(message, type) {
+    function notify(message, type, keep) {
         const $host = $('#cache').length ? $('#cache') : $('.wrap').first();
         const $note = $('<div class="ai-translate-notice" role="status"></div>')
             .addClass('ai-translate-notice--' + (type || 'success'))
             .append($('<span></span>').text(message))
             .append($('<button type="button" class="ai-translate-notice-dismiss" aria-label="Dismiss">&times;</button>'));
-        $host.find('.ai-translate-notice').remove();
+        if (!keep) {
+            $host.find('.ai-translate-notice').remove();
+        }
         $host.prepend($note);
         $note.on('click', '.ai-translate-notice-dismiss', function() {
             $note.remove();
         });
     }
 
-    function notifyAfterReload(message, type) {
-        try {
-            sessionStorage.setItem('aiTranslateNotice', JSON.stringify({ message: message, type: type || 'success' }));
-        } catch (e) {
-            notify(message, type);
+    // Delete and Warm actions that are still running. Reloading the page aborts their requests,
+    // so the page is only reloaded once the last one has ended.
+    let runningJobs = 0;
+    let reloadNeeded = false;
+    const jobMessages = [];
+
+    /**
+     * Register a Delete or Warm action; the first one clears the messages of earlier actions.
+     * The label is what endJob puts back on the button.
+     */
+    function startJob($button, label) {
+        $button.data('jobLabel', label);
+        if (runningJobs === 0 && !reloadNeeded) {
+            jobMessages.length = 0;
+            $('.ai-translate-notice').remove();
         }
+        runningJobs++;
+    }
+
+    /**
+     * End a Delete or Warm action: restore its button, show the result, and refresh the page when no other action is
+     * running. The messages are kept in sessionStorage and shown again after the reload.
+     */
+    function endJob($button, message, type, changed) {
+        const title = $button.closest('tr').find('strong').first().text().trim();
+        const text = title ? title + ': ' + message : message;
+        $button.prop('disabled', false).html($button.data('jobLabel'));
+        runningJobs--;
+        jobMessages.push({ message: text, type: type });
+        notify(text, type, true);
+
+        // Short delay so the result is visible; an action started meanwhile postpones the reload.
+        reloadNeeded = reloadNeeded || changed;
+        setTimeout(reloadWhenIdle, 600);
+    }
+
+    function reloadWhenIdle() {
+        if (runningJobs > 0 || !reloadNeeded) {
+            return;
+        }
+        try {
+            sessionStorage.setItem('aiTranslateNotice', JSON.stringify(jobMessages));
+        } catch (e) {
+            // sessionStorage unavailable: the messages are lost with the reload
+        }
+        location.reload();
+    }
+
+    // For admin-page.js, which reloads this tab after clearing the cache of a language.
+    window.aiTranslateReloadCacheTab = function() {
+        reloadNeeded = true;
+        reloadWhenIdle();
+    };
+
+    // Pages whose Warm Cache has not finished yet, kept in sessionStorage: the browser drives the
+    // warming language by language, so without this a reload would silently end it halfway.
+    const WARMING_KEY = 'aiTranslateWarming';
+
+    function unfinishedWarmings() {
+        try {
+            const ids = JSON.parse(sessionStorage.getItem(WARMING_KEY));
+            return Array.isArray(ids) ? ids : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function rememberWarming(postId, active) {
+        const ids = unfinishedWarmings().filter(function(id) {
+            return id !== postId;
+        });
+        if (active) {
+            ids.push(postId);
+        }
+        try {
+            sessionStorage.setItem(WARMING_KEY, JSON.stringify(ids));
+        } catch (e) {
+            // sessionStorage unavailable: warming works, but does not resume after a reload
+        }
+    }
+
+    /** Continue after a reload. Languages that are already cached are skipped by the server. */
+    function resumeWarmings() {
+        const ids = unfinishedWarmings();
+        $('.ai-translate-warm-cache').filter(function() {
+            return ids.includes($(this).data('post-id'));
+        }).trigger('click');
+    }
+
+    /** Show the number of cached languages in the row of a page. */
+    function setRowStatus($row, cached) {
+        const $status = $row.find('.ai-translate-status');
+        const total = parseInt($status.attr('data-total'), 10) || 0;
+        const count = Math.min(cached, total);
+        const state = count === 0 ? '0' : (count >= total ? '100' : 'partial');
+        const statusTmpl = aiTranslateCacheTable?.strings?.statusOf || '%1$s of %2$s';
+        $status.removeClass('ai-translate-status-0 ai-translate-status-100 ai-translate-status-partial')
+            .addClass('ai-translate-status-' + state)
+            .attr('data-cached', count)
+            .text(statusTmpl.replace('%1$s', count).replace('%2$s', total));
     }
 
     try {
         const pending = sessionStorage.getItem('aiTranslateNotice');
         if (pending) {
             sessionStorage.removeItem('aiTranslateNotice');
-            const parsed = JSON.parse(pending);
-            if (parsed && parsed.message) {
-                notify(parsed.message, parsed.type);
-            }
+            JSON.parse(pending).forEach(function(note) {
+                notify(note.message, note.type, true);
+            });
         }
     } catch (e) {
         // sessionStorage unavailable: nothing to show
@@ -75,6 +170,7 @@ jQuery(document).ready(function($) {
             return;
         }
         
+        startJob($button, originalText);
         $.ajax({
             url: ajaxUrl,
             method: 'POST',
@@ -89,26 +185,11 @@ jQuery(document).ready(function($) {
                     const $row = $button.closest('tr');
                     $row.css('background-color', '#d4edda');
                     
-                    // Update status indicator
-                    const $status = $row.find('.ai-translate-status');
-                    const total = $status.attr('data-total') || '0';
-                    const statusTmpl = aiTranslateCacheTable?.strings?.statusOf || '%1$s of %2$s';
-                    $status.removeClass('ai-translate-status-100 ai-translate-status-partial')
-                        .addClass('ai-translate-status-0')
-                        .attr('data-cached', '0')
-                        .text(statusTmpl.replace('%1$s', '0').replace('%2$s', total));
-                    
-                    // Show alert
-                    notifyAfterReload(response.data.message, 'success');
-                    
-                    // Reload page after short delay to update UI
-                    setTimeout(function() {
-                        location.reload();
-                    }, 600);
+                    setRowStatus($row, 0);
+                    endJob($button, response.data.message, 'success', true);
                 } else {
                     const errorMsg = (response.data && response.data.message) ? response.data.message : (response.data ? response.data : (aiTranslateCacheTable?.strings?.unknownError || 'Unknown error'));
-                    notify((aiTranslateCacheTable?.strings?.errorPrefix || 'Error: %s').replace('%s', errorMsg), 'error');
-                    $button.prop('disabled', false).html(originalText);
+                    endJob($button, (aiTranslateCacheTable?.strings?.errorPrefix || 'Error: %s').replace('%s', errorMsg), 'error', false);
                 }
             },
             error: function(jqXHR, textStatus, errorThrown) {
@@ -117,8 +198,7 @@ jQuery(document).ready(function($) {
                     error: errorThrown,
                     response: jqXHR.responseText
                 });
-                notify((aiTranslateCacheTable?.strings?.ajaxError || 'AJAX error: %s').replace('%s', textStatus + ' - ' + errorThrown), 'error');
-                $button.prop('disabled', false).html(originalText);
+                endJob($button, (aiTranslateCacheTable?.strings?.ajaxError || 'AJAX error: %s').replace('%s', textStatus + ' - ' + errorThrown), 'error', false);
             }
         });
     });
@@ -163,6 +243,11 @@ jQuery(document).ready(function($) {
             $button.html(spinner + progressTmpl.replace('%1$s', Math.min(done, total)).replace('%2$s', total));
         }
 
+        function end(message, type, changed) {
+            rememberWarming(postId, false);
+            endJob($button, message, type, changed);
+        }
+
         function finish() {
             if (finished) {
                 return;
@@ -180,16 +265,13 @@ jQuery(document).ready(function($) {
                     message += ' (+' + (totals.errors.length - 3) + ')';
                 }
             }
-            notifyAfterReload(message, totals.errors.length ? 'warning' : 'success');
-
-            // Reload page after short delay to update UI
-            setTimeout(function() {
-                location.reload();
-            }, 600);
+            setRowStatus($row, totals.warmed + totals.skipped);
+            end(message, totals.errors.length ? 'warning' : 'success', true);
         }
 
         // Start the next language, or finish when none are left and nothing is running.
         function pump() {
+            showProgress();
             while (running < poolSize && total !== null && nextOffset < total) {
                 request(nextOffset++, 0);
             }
@@ -221,12 +303,10 @@ jQuery(document).ready(function($) {
                         totals.skipped += data.skipped || 0;
                         totals.errors = totals.errors.concat(data.errors || []);
                         done++;
-                        showProgress();
                     } else if (total === null) {
                         // The first request failed (permissions, nonce, no languages): nothing to continue with.
                         const errorMsg = (response && response.data && response.data.message) ? response.data.message : (aiTranslateCacheTable?.strings?.unknownError || 'Unknown error');
-                        notify((aiTranslateCacheTable?.strings?.errorPrefix || 'Error: %s').replace('%s', errorMsg), 'error');
-                        $button.prop('disabled', false).html(originalText);
+                        end((aiTranslateCacheTable?.strings?.errorPrefix || 'Error: %s').replace('%s', errorMsg), 'error', false);
                         return;
                     } else {
                         const errorMsg = (response && response.data && response.data.message) ? response.data.message : (aiTranslateCacheTable?.strings?.unknownError || 'Unknown error');
@@ -252,8 +332,7 @@ jQuery(document).ready(function($) {
                         return;
                     }
                     if (total === null) {
-                        notify((aiTranslateCacheTable?.strings?.ajaxError || 'AJAX error: %s').replace('%s', textStatus + ' - ' + errorThrown), 'error');
-                        $button.prop('disabled', false).html(originalText);
+                        end((aiTranslateCacheTable?.strings?.ajaxError || 'AJAX error: %s').replace('%s', textStatus + ' - ' + errorThrown), 'error', false);
                         return;
                     }
                     totals.errors.push((aiTranslateCacheTable?.strings?.ajaxError || 'AJAX error: %s').replace('%s', textStatus + ' - ' + errorThrown));
@@ -264,6 +343,8 @@ jQuery(document).ready(function($) {
         }
 
         // The first request (language 0) reports the total; the pool fills up after it.
+        startJob($button, originalText);
+        rememberWarming(postId, true);
         nextOffset = 1;
         request(0, 0);
     });
@@ -626,5 +707,6 @@ jQuery(document).ready(function($) {
     
     // Initialize sorting on page load
     initTableSort();
+    resumeWarmings();
 });
 

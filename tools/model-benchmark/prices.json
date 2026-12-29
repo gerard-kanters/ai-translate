@@ -4,6 +4,9 @@
     "deepseek-flash": {"in": 0.30, "out": 1.20, "note": "DeepSeek-V4.1-Flash-1017; off-peak is half"},
     "deepseek-v4-pro": {"in": 1.32, "out": 3.96, "note": "DeepSeek-V4-Pro-0813; off-peak is half"}
   },
+  "anthropic": {
+    "claude-haiku-5-5": {"in": 0.10, "out": 0.50, "note": "prompts up to 100k tokens; checked 2026-12-29"}
+  },
   "groq": {
     "openai/gpt-oss-20b": {"in": 0.075, "out": 0.30},
     "openai/gpt-oss-120b": {"in": 0.15, "out": 0.60},

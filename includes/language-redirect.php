@@ -78,7 +78,7 @@ function ai_translate_redirect_target(string $url): string
 
 /**
  * The visitor's language preference from the cookie, or '' without a usable one. The cookie lives
- * for 30 days, so it can name a language the site no longer offers; following it would send the
+ * for a year, so it can name a language the site no longer offers; following it would send the
  * visitor to a 404 on every page.
  */
 function ai_translate_cookie_lang(): string
