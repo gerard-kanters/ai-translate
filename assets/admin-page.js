@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'deepinfra': {
             name: 'DeepInfra',
             url: 'https://api.deepinfra.com/v1/openai',
-            key_link: 'https://deepinfra.com/dashboard/api_keys'
+            key_link: 'https://deepinfra.com/dash/keys'
         },
         'wordpress': {
             name: 'WordPress AI (Connectors)',
