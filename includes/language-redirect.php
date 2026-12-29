@@ -99,6 +99,30 @@ const AI_TRANSLATE_BOT_UA_PATTERN = 'googlebot|googleother|google-inspectiontool
     . '|ahrefsbot|semrushbot|mj12bot|dotbot';
 
 /**
+ * Hosts of search engine result pages. Not every Google host: a link in Gmail or Google Docs is not a
+ * search result. The script below uses it as a JavaScript regex too: no "/".
+ */
+const AI_TRANSLATE_SEARCH_HOST_PATTERN = '^((www|m|cn|search|html|lite)\.)?(google|bing|duckduckgo|ecosia|qwant|startpage|yandex|baidu|naver|sogou|seznam)\.[a-z.]{2,7}$'
+    . '|^search\.brave\.com$|^([a-z]{1,2}\.)?search\.yahoo\.[a-z.]{2,6}$|^com\.google\.android\.googlequicksearchbox$';
+
+/**
+ * Whether a visitor who clicked a search result keeps the language of that result: a page without a
+ * language prefix is in the default language, whatever the cookie or the browser prefers. The homepage
+ * is excepted, because search engines show it to visitors of every language.
+ *
+ * @param string      $referrer     Referer header.
+ * @param string      $path         Request path.
+ * @param string|null $lang_in_path Language the path starts with.
+ */
+function ai_translate_keeps_search_result_lang(string $referrer, string $path, ?string $lang_in_path): bool
+{
+    if ($lang_in_path !== null || $path === '/') {
+        return false;
+    }
+    return (bool) preg_match('/' . AI_TRANSLATE_SEARCH_HOST_PATTERN . '/i', (string) wp_parse_url($referrer, PHP_URL_HOST));
+}
+
+/**
  * Inline script that follows the language cookie when a full-page cache served the page and PHP did
  * not run. Does the same as the server: only offered languages, below the WordPress sub-directory,
  * with query string and fragment. A script redirect replaces document.referrer by this site, so the
@@ -106,14 +130,17 @@ const AI_TRANSLATE_BOT_UA_PATTERN = 'googlebot|googleother|google-inspectiontool
  *
  * @param string[] $langs     Offered languages without the default language, lowercase.
  * @param string   $site_path WordPress sub-directory ("/moretti"), or ''.
+ * @param string   $default   Default language. A click on a search result goes to /{default}/..., where
+ *                            the server saves that language and strips the prefix.
  */
-function ai_translate_cookie_redirect_script(array $langs, string $site_path): string
+function ai_translate_cookie_redirect_script(array $langs, string $site_path, string $default = ''): string
 {
     if ($langs === []) {
         return '';
     }
     $langs_json = json_encode($langs, JSON_HEX_TAG);
     $base_json = json_encode($site_path, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES);
+    $default_json = json_encode(strtolower($default), JSON_HEX_TAG);
     return '<script>
 (function(){
   var langs=' . $langs_json . ',base=' . $base_json . ';
@@ -127,8 +154,9 @@ function ai_translate_cookie_redirect_script(array $langs, string $site_path): s
   var ua=navigator.userAgent||"";
   if(/' . AI_TRANSLATE_BOT_UA_PATTERN . '/i.test(ua))return;
   try{
-    var ref=document.referrer;
-    if(ref&&new URL(ref).host!==location.host)sessionStorage.setItem("ai_translate_referrer",ref);
+    var ref=document.referrer,host=ref?new URL(ref).host:"";
+    if(path!=="/"&&/' . AI_TRANSLATE_SEARCH_HOST_PATTERN . '/i.test(host))lang=' . $default_json . '||lang;
+    if(host&&host!==location.host)sessionStorage.setItem("ai_translate_referrer",ref);
   }catch(e){}
   location.replace(location.origin+base+"/"+lang+path+location.search+location.hash);
 })();

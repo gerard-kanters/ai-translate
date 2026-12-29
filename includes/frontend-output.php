@@ -161,6 +161,15 @@ add_action('template_redirect', function () {
 
     $cookieLang = ai_translate_cookie_lang();
 
+    // A click on a search result counts as a choice for the language of that result (RULE 1 and 5 do not apply).
+    $referrer = isset($_SERVER['HTTP_REFERER']) ? sanitize_text_field(wp_unslash((string) $_SERVER['HTTP_REFERER'])) : '';
+    if ($defaultLang && ai_translate_keeps_search_result_lang($referrer, $reqPath, $langFromUrl)) {
+        if (!ai_translate_same_lang($cookieLang, (string) $defaultLang)) {
+            \AITranslate\AI_Lang::set_cookie((string) $defaultLang);
+        }
+        $cookieLang = strtolower((string) $defaultLang);
+    }
+
     // Ensure search requests have language-prefixed URL (before RULE 4 to prevent early return)
     // Check for search parameter 's' in query string
     $hasSearchParam = isset($_GET['s']) && trim(sanitize_text_field(wp_unslash((string) $_GET['s']))) !== '';
@@ -335,8 +344,8 @@ add_action('wp_head', function () {
     if (ai_translate_is_editor_context()) {
         return;
     }
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inline script; its two values are JSON-encoded with JSON_HEX_TAG
-    echo ai_translate_cookie_redirect_script(\AITranslate\AI_Prewarm::languages(), ai_translate_site_path());
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inline script; its values are JSON-encoded with JSON_HEX_TAG
+    echo ai_translate_cookie_redirect_script(\AITranslate\AI_Prewarm::languages(), ai_translate_site_path(), (string) \AITranslate\AI_Lang::default());
 }, -9999);
 
 /**

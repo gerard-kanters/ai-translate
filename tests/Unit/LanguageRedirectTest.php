@@ -29,11 +29,29 @@ final class LanguageRedirectTest extends TestCase
 
     public function test_the_redirect_script_knows_the_offered_languages_and_the_subfolder(): void
     {
-        $script = ai_translate_cookie_redirect_script(['de', 'fr'], '/moretti');
+        $script = ai_translate_cookie_redirect_script(['de', 'fr'], '/moretti', 'NL');
         $this->assertStringContainsString('langs=["de","fr"],base="/moretti"', $script);
         $this->assertStringContainsString('location.search+location.hash', $script);
         $this->assertStringContainsString('sessionStorage.setItem("ai_translate_referrer",ref)', $script, 'external referrer survives the redirect');
-        $this->assertSame('', ai_translate_cookie_redirect_script([], ''));
+        $this->assertStringContainsString('lang="nl"||lang', $script, 'a search result keeps its own language');
+        $this->assertSame('', ai_translate_cookie_redirect_script([], '', 'nl'));
+    }
+
+    public function test_a_click_on_a_search_result_keeps_the_language_of_that_result(): void
+    {
+        $search = [
+            'https://www.google.com/', 'https://www.google.co.uk/', 'https://google.nl/search?q=x', 'https://www.bing.com/',
+            'https://duckduckgo.com/', 'https://nl.search.yahoo.com/', 'https://search.brave.com/', 'https://yandex.ru/',
+            'android-app://com.google.android.googlequicksearchbox/',
+        ];
+        foreach ($search as $referrer) {
+            $this->assertTrue(ai_translate_keeps_search_result_lang($referrer, '/contact/', null), $referrer);
+        }
+        foreach (['', 'https://mail.google.com/', 'https://docs.google.com/', 'https://notgoogle.com/', 'https://example.com/?u=www.google.com'] as $referrer) {
+            $this->assertFalse(ai_translate_keeps_search_result_lang($referrer, '/contact/', null), $referrer);
+        }
+        $this->assertFalse(ai_translate_keeps_search_result_lang('https://www.google.com/', '/', null), 'homepage follows the visitor');
+        $this->assertFalse(ai_translate_keeps_search_result_lang('https://www.google.com/', '/de/kontakt/', 'de'), 'URL already has a language');
     }
 
     public function test_crawlers_are_recognized_and_visitors_are_not(): void

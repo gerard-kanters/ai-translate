@@ -191,6 +191,7 @@ Once a week the plugin downloads a small public file with the preferred model pe
 ## Changelog
 
 ### 2.4.9
+- Better: visitors who click a search result get the page in the language of that result, also when their browser or an earlier visit prefers another language. The homepage still opens in the visitor's own language.
 - New: on WordPress 7.0 and later you can choose "WordPress AI (Connectors)" as provider. Translations then use the AI providers you connected under Settings > Connectors, without a separate API key in this plugin.
 - Better: when a provider connected in WordPress stops offering your model, translations switch to another model of that same provider and the settings screen says so. Without a suitable replacement, the settings screen asks you to pick another model.
 - Better: translations address your visitors in one consistent way, formal or informal (for example "Sie" or "du" in German). The plugin follows the texts of your own site; if these do not show it, the tone in your Website Context. Pages that were already translated change after you clear the cache.
