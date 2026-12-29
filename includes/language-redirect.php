@@ -101,7 +101,8 @@ const AI_TRANSLATE_BOT_UA_PATTERN = 'googlebot|googleother|google-inspectiontool
 /**
  * Inline script that follows the language cookie when a full-page cache served the page and PHP did
  * not run. Does the same as the server: only offered languages, below the WordPress sub-directory,
- * with query string and fragment.
+ * with query string and fragment. A script redirect replaces document.referrer by this site, so the
+ * external referrer is kept in sessionStorage (ai_translate_referrer) for analytics to read.
  *
  * @param string[] $langs     Offered languages without the default language, lowercase.
  * @param string   $site_path WordPress sub-directory ("/moretti"), or ''.
@@ -125,6 +126,10 @@ function ai_translate_cookie_redirect_script(array $langs, string $site_path): s
   if(/^\/([a-z]{2})(?:\/|$)/i.test(path))return;
   var ua=navigator.userAgent||"";
   if(/' . AI_TRANSLATE_BOT_UA_PATTERN . '/i.test(ua))return;
+  try{
+    var ref=document.referrer;
+    if(ref&&new URL(ref).host!==location.host)sessionStorage.setItem("ai_translate_referrer",ref);
+  }catch(e){}
   location.replace(location.origin+base+"/"+lang+path+location.search+location.hash);
 })();
 </script>

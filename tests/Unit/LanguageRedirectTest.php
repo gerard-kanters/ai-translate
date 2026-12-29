@@ -32,6 +32,7 @@ final class LanguageRedirectTest extends TestCase
         $script = ai_translate_cookie_redirect_script(['de', 'fr'], '/moretti');
         $this->assertStringContainsString('langs=["de","fr"],base="/moretti"', $script);
         $this->assertStringContainsString('location.search+location.hash', $script);
+        $this->assertStringContainsString('sessionStorage.setItem("ai_translate_referrer",ref)', $script, 'external referrer survives the redirect');
         $this->assertSame('', ai_translate_cookie_redirect_script([], ''));
     }
 
