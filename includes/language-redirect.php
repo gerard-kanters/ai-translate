@@ -87,8 +87,16 @@ function ai_translate_cookie_lang(): string
     return \AITranslate\lang_is_offered($lang) ? $lang : '';
 }
 
-/** Crawlers that are never redirected to another language, by the server or by the script below. */
-const AI_TRANSLATE_BOT_UA_PATTERN = 'googlebot|googleother|bingbot|yandexbot|baiduspider|duckduckbot|slurp|facebot|ia_archiver';
+/**
+ * Crawlers that are never redirected to another language, by the server or by the script below:
+ * search engines, AI assistants, link previews and SEO tools. Names in full, because a bare "bot"
+ * also matches visitors (CUBOT phones). The script uses it as a JavaScript regex too: no "/".
+ */
+const AI_TRANSLATE_BOT_UA_PATTERN = 'googlebot|googleother|google-inspectiontool|adsbot-google|storebot-google|mediapartners-google'
+    . '|bingbot|yandexbot|baiduspider|duckduckbot|slurp|applebot|amazonbot|petalbot|ia_archiver'
+    . '|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|perplexitybot|perplexity-user|ccbot|bytespider'
+    . '|facebot|facebookexternalhit|meta-externalagent|linkedinbot|twitterbot|pinterestbot'
+    . '|ahrefsbot|semrushbot|mj12bot|dotbot';
 
 /**
  * Inline script that follows the language cookie when a full-page cache served the page and PHP did

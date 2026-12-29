@@ -35,6 +35,30 @@ final class LanguageRedirectTest extends TestCase
         $this->assertSame('', ai_translate_cookie_redirect_script([], ''));
     }
 
+    public function test_crawlers_are_recognized_and_visitors_are_not(): void
+    {
+        $pattern = '/' . AI_TRANSLATE_BOT_UA_PATTERN . '/i';
+        $crawlers = [
+            'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+            'Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)',
+            'AdsBot-Google (+http://www.google.com/adsbot.html)',
+            'Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)',
+            'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+        ];
+        foreach ($crawlers as $ua) {
+            $this->assertSame(1, preg_match($pattern, $ua), $ua);
+        }
+        $visitors = [
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36',
+            'Mozilla/5.0 (Linux; Android 11; CUBOT KINGKONG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36',
+            'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/480.0]',
+            'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [LinkedInApp]',
+        ];
+        foreach ($visitors as $ua) {
+            $this->assertSame(0, preg_match($pattern, $ua), $ua);
+        }
+    }
+
     public function test_languages_are_compared_case_insensitively(): void
     {
         $this->assertTrue(ai_translate_same_lang('NL', 'nl'));
